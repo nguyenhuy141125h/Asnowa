@@ -34,6 +34,14 @@ function mapURL(raw){
 }
 for(const [file,uri] of Object.entries(manifest.pages)){
   let html=fs.readFileSync(path.join(root,'.export-cache/html',file+'.html'),'utf8');
+  if(new URL(uri,'http://snowa.demo').pathname==='/admin/orders'){
+    const icons=['fa-receipt','fa-circle-check','fa-circle-xmark','fa-coins'];
+    let summaryIndex=0;
+    html=html.replace(/<article class="summary-card">([\s\S]*?)<\/article>/g,(card,content)=>{
+      const icon=icons[summaryIndex++];
+      return icon?`<article class="summary-card">${content}<span class="order-stat-icon" aria-hidden="true"><i class="fa-solid ${icon}"></i></span></article>`:card;
+    });
+  }
   html=html.replace(/<script>\s*window\.snowaAssetBase[\s\S]*?<\/script>/,'');
   html=html.replace(/\\\//g,'/');
   html=html.replace(/https?:\/\/[^\s"'<>\\)]+/g,mapURL);

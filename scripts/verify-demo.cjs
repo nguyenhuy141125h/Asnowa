@@ -30,6 +30,15 @@ async function main(){
     const navigate=async(file,reference=false)=>{await send('Page.navigate',{url:origin+'/'+file});await until(`location.pathname===${JSON.stringify('/'+file.split('?')[0])}&&document.readyState==='complete'${reference?'':"&&window.SnowaDemo?.ready"}`,file);await run('document.fonts.ready.then(()=>true)');await pause(80);};
     const viewport=async(width,height)=>send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<850});
     const screenshot=async name=>{const result=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});fs.writeFileSync(path.join(artifacts,name+'.png'),Buffer.from(result.data,'base64'));};
+    if(process.env.SNOWA_PREVIEW_PAGE){
+      const page=process.env.SNOWA_PREVIEW_PAGE;
+      for(const width of [1440,1024,768,390,320]){
+        await viewport(width,900);await navigate(page+'.html');await screenshot(page+'-'+width);
+        console.log(JSON.stringify(await run(`({width:innerWidth,overflow:document.documentElement.scrollWidth-innerWidth,cards:[...document.querySelectorAll('.summary-card')].map(c=>({label:c.querySelector('span')?.textContent,value:c.querySelector('strong')?.textContent,color:getComputedStyle(c.querySelector('strong')).color,icon:!!c.querySelector('i')}))})`)));
+      }
+      assert.deepEqual(errors,[],'Browser JavaScript errors');assert.deepEqual(badRequests.filter(r=>r.url.startsWith(origin)),[],'Local resource failures');
+      return;
+    }
     const pages=['index','sales','orders','reports','products','product-categories','toppings','inventory','create-inventory','inventory-receipt','inventory-receipts','inventory-issue','inventory-alerts','inventory-transactions','customers','promotions-admin','staff','managers','team','roles','pages','contacts','activity-logs','settings','profile','create-product','create-category','create-topping','edit-topping','create-promotion','create-staff','create-role','create-page','login','order-detail'];
     const checks=[];
     for(const width of [1440,390,320]){
