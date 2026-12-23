@@ -1,362 +1,462 @@
 <!doctype html>
 <html lang="vi">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>SNOWA · Danh mục sản phẩm</title>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link
-            href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap"
-            rel="stylesheet"
-        />
-        <link
-            rel="stylesheet"
-            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-        />
-        <link rel="stylesheet" href="./public/css/dashboard.css" />
-        <link rel="stylesheet" href="./public/css/pages.css" />
-        <link rel="stylesheet" href="./public/css/system-pages.css" />
-        <script defer src="./public/js/app.js?v=20261109-static-demo-v7"></script>
-        <link
-            rel="stylesheet"
-            href="./public/css/snowa-identity.css?v=20261105-management-forms-v2"
-        />
-        <link rel="stylesheet" href="./public/css/ui-refresh.css?v=20261109" />
-        <link
-            rel="stylesheet"
-            href="./public/css/category-page.css?v=20261109"
-        />
-    <link rel="stylesheet" href="./public/css/page-heading.css?v=20261109" />
-        <link rel="stylesheet" href="./public/css/app-shell.css?v=20261109-v4" />
-            <link rel="stylesheet" href="./public/css/readable-type.css?v=20261109-v1" />
-      <link rel="stylesheet" href="./public/css/module-themes.css?v=20261109-v3" />
+<head>
+<script>window.snowaDemoSource="/admin/categories";window.snowaAssetBase='./public/admin';window.snowaRoutes={"index.html":"./index.html","sales.html":"./sales.html","orders.html":"./orders.html","order-detail.html":"./order-detail.html","reports.html":"./reports.html","products.html":"./products.html","create-product.html":"./create-product.html","product-categories.html":"./product-categories.html","create-category.html":"./create-category.html","toppings.html":"./toppings.html","create-topping.html":"./create-topping.html","inventory.html":"./inventory.html","create-inventory.html":"./create-inventory.html","inventory-alerts.html":"./inventory-alerts.html","inventory-receipt.html":"./inventory-receipt.html","inventory-receipts.html":"./inventory-receipts.html","inventory-issue.html":"./inventory-issue.html","inventory-transactions.html":"./inventory-transactions.html","customers.html":"./customers.html","promotions-admin.html":"./promotions-admin.html","create-promotion.html":"./create-promotion.html","staff.html":"./staff.html","create-staff.html":"./create-staff.html","managers.html":"./managers.html","team.html":"./team.html","roles.html":"./roles.html","create-role.html":"./create-role.html","pages.html":"./pages.html","create-page.html":"./create-page.html","contacts.html":"./contacts.html","activity-logs.html":"./activity-logs.html","settings.html":"./settings.html","profile.html":"./profile.html","login.html":"./login.html","edit-product.html":"./edit-product.html","edit-category.html":"./edit-category.html","edit-staff.html":"./edit-staff.html","edit-topping.html":"./edit-topping.html","edit-role.html":"./edit-role.html","edit-page.html":"./edit-page.html","inventory-detail.html":"./inventory-detail.html","promotion-detail.html":"./promotion-detail.html"};</script>
+<script src="./public/js/laravel-demo-data.js"></script>
+<script src="./public/js/laravel-demo.js"></script>
 
-        <link rel="stylesheet" href="./public/css/reference-palette.css?v=20261109-v6" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#103c25">
+    <title>SNOWA · Danh mục sản phẩm</title>
+    <link rel="icon" type="image/png" href="./public/admin/images/favicon.png">
+    
+    
+    <link href="./public/vendor/fonts.css" rel="stylesheet">
+    <link rel="stylesheet" href="./public/vendor/fontawesome/css/all.min.css">
+    
+    <link rel="stylesheet" href="./public/admin/css/admin-common.css?v=20261214-select-opens-down-v2">
+        <link rel="stylesheet" href="./public/admin/css/category.css?v=20261207-inline-order-v1">
+    <link rel="stylesheet" href="./public/admin/css/category-sort-order.css?v=20261207-inline-order-v1">
+<link rel="stylesheet" href="./public/admin/css/list-row-edit.css?v=20261203-v1">
+    <link rel="stylesheet" href="./public/admin/css/admin-readability.css?v=20261209-search-focus-v2">
+    <link rel="stylesheet" href="./public/admin/css/mobile-responsive.css?v=20261203-helpdesk-drawer-v2">
+<link rel="stylesheet" href="./public/css/laravel-demo.css">
 </head>
-    <body class="page-product-categories">
-        <div class="dashboard-shell">
-            <aside class="sidebar">
-                <a class="brand" href="index.html" aria-label="SNOWA trang chủ"
-                    ><img
-                        class="brand-logo"
-                        src="./public/image/logo.webp"
-                        alt="SNOWA · Fresh Moments Cafe"
-                /></a>
-                <div class="sidebar-label">QUẢN LÝ CỬA HÀNG</div>
-                <nav class="side-nav" aria-label="Điều hướng chính">
-                    <a class="nav-link" href="index.html"
-                        ><i class="fa-solid fa-chart-pie" aria-hidden="true"></i
-                        ><span>Tổng quan</span></a
-                    >
-                    <a class="nav-link" href="sales.html"
-                        ><i
-                            class="fa-solid fa-cash-register"
-                            aria-hidden="true"
-                        ></i
-                        ><span>Bán hàng (POS)</span></a
-                    >
-                    <a class="nav-link" href="orders.html"
-                        ><i class="fa-solid fa-receipt" aria-hidden="true"></i
-                        ><span>Đơn hàng</span></a
-                    >
-                    <a class="nav-link" href="tables.html"
-                        ><i
-                            class="fa-solid fa-table-cells-large"
-                            aria-hidden="true"
-                        ></i
-                        ><span>Sơ đồ bàn</span></a
-                    >
-                    <a class="nav-link" href="products.html"
-                        ><i class="fa-solid fa-mug-hot" aria-hidden="true"></i
-                        ><span>Sản phẩm</span></a
-                    >
-                    <a
-                        class="nav-link active"
-                        href="product-categories.html"
-                        aria-current="page"
-                        ><i
-                            class="fa-solid fa-layer-group"
-                            aria-hidden="true"
-                        ></i
-                        ><span>Danh mục sản phẩm</span></a
-                    >
-                    <a class="nav-link" href="inventory.html"
-                        ><i
-                            class="fa-solid fa-boxes-stacked"
-                            aria-hidden="true"
-                        ></i
-                        ><span>Kho hàng</span></a
-                    >
-                    <a class="nav-link" href="customers.html"
-                        ><i class="fa-solid fa-users" aria-hidden="true"></i
-                        ><span>Khách hàng</span></a
-                    >
-                    <a class="nav-link" href="promotions-admin.html"
-                        ><i class="fa-solid fa-tags" aria-hidden="true"></i
-                        ><span>Khuyến mãi</span></a
-                    >
-                    <a class="nav-link" href="reports.html"
-                        ><i
-                            class="fa-solid fa-chart-column"
-                            aria-hidden="true"
-                        ></i
-                        ><span>Báo cáo</span></a
-                    >
-                    <a class="nav-link" href="staff.html"
-                        ><i
-                            class="fa-solid fa-user-group"
-                            aria-hidden="true"
-                        ></i
-                        ><span>Nhân viên</span></a
-                    >
-                    <a class="nav-link" href="settings.html"
-                        ><i class="fa-solid fa-gear" aria-hidden="true"></i
-                        ><span>Cài đặt</span></a
-                    >
-                </nav>
-                <div class="sidebar-bottom">
-                    <span>Fresh moments, every day</span>
-                </div>
-            </aside>
+<body class="page-product-categories">
+    <div class="dashboard-shell ">
+        <aside class="sidebar" id="admin-sidebar" aria-label="Menu quản lý cửa hàng">
+    <button class="sidebar-drawer-close" type="button" data-sidebar-close aria-label="Đóng menu điều hướng" title="Đóng menu">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+    <a class="brand" href="./index.html" aria-label="SNOWA trang chủ">
+        <img class="brand-logo" src="./public/admin/images/logo.webp" alt="SNOWA · Fresh Moments Cafe">
+    </a>
 
-            <main class="main-area">
-                <header class="topbar">
-                    <span class="breadcrumb"
-                        >Quản lý cửa hàng　›　Sản phẩm　›　<strong
-                            >Danh mục sản phẩm</strong
-                        ></span
-                    >
-                    <div class="topbar-actions">
-                        <span class="store-open"
-                            ><i
-                                class="fa-solid fa-circle"
-                                aria-hidden="true"
-                            ></i>
-                            Cửa hàng đang mở</span
-                        >
-                        <div class="admin-profile">
-                            <span class="avatar">A</span
-                            ><span
-                                ><strong>Quản trị viên</strong
-                                ><small>SNOWA Cafe</small></span
-                            >
-                        </div>
-                    </div>
-                </header>
+    <div class="sidebar-label">QUẢN LÝ CỬA HÀNG</div>
 
-                <div class="page-content category-page">
+    <nav class="side-nav" aria-label="Điều hướng chính">
+                <a class="nav-link "
+            href="./index.html" title="Tổng quan"
+            >
+            <i class="fa-solid fa-chart-pie" aria-hidden="true"></i>
+            <span>Tổng quan</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./sales.html" title="Bán hàng (POS)"
+            >
+            <i class="fa-solid fa-cash-register" aria-hidden="true"></i>
+            <span>Bán hàng (POS)</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./orders.html" title="Đơn hàng"
+            >
+            <i class="fa-solid fa-receipt" aria-hidden="true"></i>
+            <span>Đơn hàng</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./reports.html" title="Báo cáo"
+            >
+            <i class="fa-solid fa-chart-column" aria-hidden="true"></i>
+            <span>Báo cáo</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./products.html" title="Sản phẩm"
+            >
+            <i class="fa-solid fa-mug-hot" aria-hidden="true"></i>
+            <span>Sản phẩm</span>
+        </a>
+        
+                <a class="nav-link active"
+            href="./product-categories.html" title="Danh mục sản phẩm"
+             aria-current="page" >
+            <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+            <span>Danh mục sản phẩm</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./toppings.html" title="Topping"
+            >
+            <i class="fa-solid fa-ice-cream" aria-hidden="true"></i>
+            <span>Topping</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./inventory.html" title="Kho hàng"
+            >
+            <i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i>
+            <span>Kho hàng</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./customers.html" title="Khách hàng"
+            >
+            <i class="fa-solid fa-users" aria-hidden="true"></i>
+            <span>Khách hàng</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./promotions-admin.html" title="Khuyến mãi"
+            >
+            <i class="fa-solid fa-tags" aria-hidden="true"></i>
+            <span>Khuyến mãi</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./contacts.html" title="Liên hệ từ khách"
+            >
+            <i class="fa-solid fa-envelope-open-text" aria-hidden="true"></i>
+            <span>Liên hệ</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./pages.html" title="Bài viết"
+            >
+            <i class="fa-solid fa-newspaper" aria-hidden="true"></i>
+            <span>Bài viết</span>
+        </a>
+        
+                        <details class="nav-group" >
+            <summary class="nav-link nav-group-toggle " >
+                <i class="fa-solid fa-people-group" aria-hidden="true"></i>
+                <span>Đội ngũ</span>
+                <i class="fa-solid fa-chevron-down nav-group-chevron" aria-hidden="true"></i>
+            </summary>
+            <div class="nav-submenu">
+                <a class="" href="./staff.html?team=employees">Nhân viên</a>
+                <a class="" href="./managers.html">Quản lý</a>
+            </div>
+        </details>
+        
+                <a class="nav-link "
+            href="./activity-logs.html" title="Lịch sử thao tác"
+            >
+            <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+            <span>Lịch sử thao tác</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./settings.html" title="Cài đặt"
+            >
+            <i class="fa-solid fa-gear" aria-hidden="true"></i>
+            <span>Cài đặt</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./roles.html" title="Phân quyền"
+            >
+            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+            <span>Phân quyền</span>
+        </a>
+        
+        <a class="nav-link "
+            href="./profile.html" title="Thông tin cá nhân"
+            >
+            <i class="fa-solid fa-user-circle" aria-hidden="true"></i>
+            <span>Thông tin cá nhân</span>
+        </a>
+    </nav>
+
+    <footer class="sidebar-bottom">
+    <span>Fresh moments, every day</span>
+</footer>
+</aside>
+        <button class="sidebar-overlay" type="button" data-sidebar-overlay aria-label="Đóng menu điều hướng" hidden></button>
+        <main class="main-area">
+            <header class="topbar">
+    <button class="sidebar-toggle" type="button" data-sidebar-toggle aria-controls="admin-sidebar" aria-expanded="false" aria-label="Mở menu điều hướng" title="Mở menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+    </button>
+            <span class="breadcrumb">
+            <a href="./index.html">Quản lý cửa hàng</a>
+            <span aria-hidden="true">›</span>
+            <strong>Danh mục sản phẩm</strong>
+        </span>
+    
+    <div class="topbar-actions">
+        <a class="admin-profile" href="./profile.html" aria-label="Thông tin cá nhân của Quản trị viên">
+                            <span class="avatar" aria-hidden="true">Q</span>
+                        <span class="admin-profile-copy">
+                <strong>Quản trị viên</strong>
+                <small>SNOWA Cafe</small>
+            </span>
+        </a>
+
+        <form class="topbar-logout-form" method="POST" action="./demo-api/admin/logout" data-server-form>
+            <input type="hidden" name="_token" value="demo-only" autocomplete="off">            <button class="topbar-logout-button" type="submit" aria-label="Đăng xuất" title="Đăng xuất">
+                <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
+                <span>Đăng xuất</span>
+            </button>
+        </form>
+    </div>
+</header>
+                            <div class="page-content category-page">
                     <div class="page-heading category-page-heading app-page-heading">
-                        <div>
-                            
-                            <h1>
-                                <i
-                                    class="fa-solid fa-layer-group"
-                                    aria-hidden="true"
-                                ></i
-                                ><span>Danh mục sản phẩm</span>
-                            </h1>
-                            <p>
-                                Quản lý các nhóm món để thực đơn dễ tìm và dễ
-                                cập nhật.
-                            </p>
-                        </div>
-                        <div class="category-heading-actions">
-                            <a class="button-light" href="products.html"
-                                ><i
-                                    class="fa-solid fa-arrow-left"
-                                    aria-hidden="true"
-                                ></i>
-                                Sản phẩm</a
-                            ><button
-                                class="button-primary product-category-add"
-                                type="button"
-                                data-open-dialog="product-category-dialog"
-                            >
-                                <i
-                                    class="fa-solid fa-plus"
-                                    aria-hidden="true"
-                                ></i>
-                                Thêm danh mục
-                            </button>
-                        </div>
-                    </div>
+    <div class="category-heading-copy">
+        <span class="category-kicker"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Cấu trúc thực đơn</span>
+        <h1><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span>Danh mục sản phẩm</span></h1>
+        <p>Sắp xếp các nhóm món khoa học để nhân viên thao tác nhanh và khách hàng dễ lựa chọn.</p>
+    </div>
+    <div class="category-heading-actions">
+        <a class="button-primary" href="./create-category.html">
+            <i class="fa-solid fa-plus" aria-hidden="true"></i>Thêm danh mục
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+    </div>
+</div>
 
-                    <section
-                        class="category-summary"
-                        aria-label="Tổng quan danh mục"
-                    >
-                        <div class="category-summary-card">
-                            <span class="summary-icon"
-                                ><i
-                                    class="fa-solid fa-layer-group"
-                                    aria-hidden="true"
-                                ></i
-                            ></span>
-                            <div>
-                                <small>Tổng danh mục</small
-                                ><strong data-category-total>4</strong>
-                            </div>
-                        </div>
-                        <div class="category-summary-card">
-                            <span class="summary-icon"
-                                ><i
-                                    class="fa-solid fa-mug-hot"
-                                    aria-hidden="true"
-                                ></i
-                            ></span>
-                            <div>
-                                <small>Sản phẩm đã phân nhóm</small
-                                ><strong data-product-total>8</strong>
-                            </div>
-                        </div>
-                    </section>
 
-                    <div class="category-layout">
-                        <section
-                            class="category-list-panel"
-                            aria-labelledby="category-list-title"
-                        >
-                            <div class="category-list-heading">
-                                <div>
-                                    <h2 id="category-list-title">
-                                        Các danh mục hiện có
-                                    </h2>
-                                    <p>
-                                        Chọn biểu tượng bút để sửa tên hoặc mô
-                                        tả danh mục.
-                                    </p>
-                                </div>
-                                <span class="category-count-note"
-                                    >Quản lý thực đơn</span
-                                >
-                            </div>
-                            <div
-                                class="product-category-grid"
-                                id="product-category-grid"
-                                aria-live="polite"
-                            >
-                                <article class="product-category-card">
-                                    <span class="product-category-icon"
-                                        ><i
-                                            class="fa-solid fa-mug-hot"
-                                            aria-hidden="true"
-                                        ></i
-                                    ></span>
-                                    <div class="product-category-copy">
-                                        <strong>Cà phê</strong>
-                                        <p>Cà phê và thức uống matcha</p>
-                                        <span class="product-category-count"
-                                            >3 sản phẩm</span
-                                        >
-                                    </div>
-                                </article>
-                                <article class="product-category-card">
-                                    <span class="product-category-icon"
-                                        ><i
-                                            class="fa-solid fa-leaf"
-                                            aria-hidden="true"
-                                        ></i
-                                    ></span>
-                                    <div class="product-category-copy">
-                                        <strong>Trà</strong>
-                                        <p>Trà trái cây và trà tươi</p>
-                                        <span class="product-category-count"
-                                            >2 sản phẩm</span
-                                        >
-                                    </div>
-                                </article>
-                                <article class="product-category-card">
-                                    <span class="product-category-icon"
-                                        ><i
-                                            class="fa-solid fa-ice-cream"
-                                            aria-hidden="true"
-                                        ></i
-                                    ></span>
-                                    <div class="product-category-copy">
-                                        <strong>Bingsu</strong>
-                                        <p>Món đá bào mát lạnh</p>
-                                        <span class="product-category-count"
-                                            >1 sản phẩm</span
-                                        >
-                                    </div>
-                                </article>
-                                <article class="product-category-card">
-                                    <span class="product-category-icon"
-                                        ><i
-                                            class="fa-solid fa-cake-candles"
-                                            aria-hidden="true"
-                                        ></i
-                                    ></span>
-                                    <div class="product-category-copy">
-                                        <strong>Bánh</strong>
-                                        <p>Bánh ngọt dùng tại quán</p>
-                                        <span class="product-category-count"
-                                            >2 sản phẩm</span
-                                        >
-                                    </div>
-                                </article>
-                            </div>
-                        </section>
-                    </div>
+<div class="category-layout" data-ajax-results="categories">
+    <section class="category-list-panel" aria-labelledby="category-list-title">
+        <div class="category-list-heading">
+            <div class="category-list-title">
+                <span class="category-list-icon"><i class="fa-solid fa-table-cells-large" aria-hidden="true"></i></span>
+                <div>
+                    <h2 id="category-list-title">Các danh mục hiện có</h2>
+                    <p>Danh mục được ưu tiên theo thứ tự hiển thị đã thiết lập.</p>
                 </div>
-            </main>
+            </div>
+            <span class="category-count-note"><i class="fa-solid fa-layer-group" aria-hidden="true"></i>4 danh mục</span>
         </div>
+        <form class="category-toolbar" method="GET" action="./product-categories.html" role="search" data-server-form data-ajax-filter data-ajax-search>
+            <label class="category-search-field" for="category-search">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <input id="category-search" type="search" name="q" value="" placeholder="Tìm theo tên, đường dẫn hoặc mô tả…" autocomplete="off">
+            </label>
+            <input type="hidden" name="status" value="all">
+            <div class="category-status-filter">
+                <span class="category-filter-label">Trạng thái</span>
+                <details class="category-status-dropdown">
+                    <summary aria-label="Chọn trạng thái danh mục">
+                        <span>Tất cả trạng thái</span>
+                        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                    </summary>
+                    <div class="category-status-options" role="group" aria-label="Lọc theo trạng thái">
+                                                <a data-ajax-filter-link href="./product-categories.html?status=all"  aria-current="true" >
+                            <span>Tất cả trạng thái</span>
+                            <i class="fa-solid fa-check" aria-hidden="true"></i>                        </a>
+                                                <a data-ajax-filter-link href="./product-categories.html?status=active" >
+                            <span>Đang hiển thị</span>
+                                                    </a>
+                                                <a data-ajax-filter-link href="./product-categories.html?status=hidden" >
+                            <span>Đang ẩn</span>
+                                                    </a>
+                                            </div>
+                </details>
+            </div>
+            <button class="category-filter-submit" type="submit"><i class="fa-solid fa-sliders" aria-hidden="true"></i><span>Lọc danh mục</span></button>
+                    </form>
+                <div class="product-category-grid">
+                        <article class="category-row" data-sort-order="0" data-category-id="2">
+                <a class="category-row-image category-row-primary-link" href="./edit-category.html" aria-label="Sửa danh mục Cà phê">
+                                        <span class="product-category-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+                                    </a>
+                <a class="product-category-copy category-row-primary-link" href="./edit-category.html" aria-label="Sửa danh mục Cà phê">
+                    <strong>Cà phê</strong>
+                    <p>Đồ uống cà phê và matcha</p>
+                    <span class="category-slug"><i class="fa-solid fa-link" aria-hidden="true"></i>ca-phe</span>
+                </a>
+                <div class="category-row-meta">
+                    <div class="admin-status-control" data-status-control data-active="1"
+    data-active-label="Đang hiển thị" data-inactive-label="Đang ẩn"
+    data-deactivate-label="Ẩn danh mục" data-activate-label="Hiển thị"
+    data-active-icon="fa-circle-check" data-inactive-icon="fa-circle-pause">
+        <form method="POST" action="./demo-api/admin/status/category/2" data-ajax-status>
+        <input type="hidden" name="_token" value="demo-only" autocomplete="off">        <input type="hidden" name="_method" value="PATCH">        <button class="admin-status-badge is-clickable is-active" type="submit"
+            data-status-indicator data-status-button
+                        aria-label="Đang hiển thị. Nhấn để ẩn danh mục"
+            title="Ẩn danh mục">
+            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+            <span data-status-label>Đang hiển thị</span>
+        </button>
+    </form>
+        <span class="admin-status-feedback" data-status-feedback role="status" aria-live="polite"></span>
+</div>
+                                            <div class="category-order-control" data-category-order-control>
+                            <button class="category-row-order category-order-open" type="button" data-category-order-open title="Sửa thứ tự hiển thị" aria-label="Sửa thứ tự hiển thị cho Cà phê">
+                                <i class="fa-solid fa-arrow-down-1-9" aria-hidden="true"></i><span data-category-order-label>Thứ tự 0</span><i class="fa-solid fa-pen" aria-hidden="true"></i>
+                            </button>
+                            <form class="category-order-editor" method="POST" action="./demo-api/admin/categories/category/2/sort-order" data-category-order-form hidden>
+                                <input type="hidden" name="_token" value="demo-only" autocomplete="off">                                <input type="hidden" name="_method" value="PATCH">                                <label class="sr-only" for="category-sort-order-2">Thứ tự hiển thị cho Cà phê</label>
+                                <input id="category-sort-order-2" type="number" name="sort_order" min="0" max="2147483647" step="1" value="0" data-category-order-input>
+                                <button type="submit" aria-label="Lưu thứ tự" title="Lưu"><i class="fa-solid fa-check" aria-hidden="true"></i></button>
+                                <button type="button" data-category-order-cancel aria-label="Hủy sửa thứ tự" title="Hủy"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+                            </form>
+                            <span class="category-order-feedback" data-category-order-feedback role="status" aria-live="polite"></span>
+                        </div>
+                                    </div>
+                <div class="category-row-actions">
+                    <a class="category-action-edit" href="./edit-category.html" aria-label="Sửa danh mục Cà phê">
+                        <i class="fa-regular fa-pen-to-square" aria-hidden="true"></i><span>Sửa</span>
+                    </a>
+                    <form method="POST" action="./demo-api/admin/categories/category/2/delete" data-server-form onsubmit="return confirm('Bạn có chắc muốn xóa danh mục này không?')">
+                        <input type="hidden" name="_token" value="demo-only" autocomplete="off">                        <input type="hidden" name="_method" value="DELETE">                        <button class="category-action-delete" type="submit" aria-label="Xóa danh mục Cà phê">
+                            <i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>Xóa</span>
+                        </button>
+                    </form>
+                </div>
+            </article>
+                        <article class="category-row" data-sort-order="1" data-category-id="3">
+                <a class="category-row-image category-row-primary-link" href="./demo-snapshots/category-3.html" aria-label="Sửa danh mục Trà">
+                                        <span class="product-category-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+                                    </a>
+                <a class="product-category-copy category-row-primary-link" href="./demo-snapshots/category-3.html" aria-label="Sửa danh mục Trà">
+                    <strong>Trà</strong>
+                    <p>Các món trà</p>
+                    <span class="category-slug"><i class="fa-solid fa-link" aria-hidden="true"></i>tra</span>
+                </a>
+                <div class="category-row-meta">
+                    <div class="admin-status-control" data-status-control data-active="1"
+    data-active-label="Đang hiển thị" data-inactive-label="Đang ẩn"
+    data-deactivate-label="Ẩn danh mục" data-activate-label="Hiển thị"
+    data-active-icon="fa-circle-check" data-inactive-icon="fa-circle-pause">
+        <form method="POST" action="./demo-api/admin/status/category/3" data-ajax-status>
+        <input type="hidden" name="_token" value="demo-only" autocomplete="off">        <input type="hidden" name="_method" value="PATCH">        <button class="admin-status-badge is-clickable is-active" type="submit"
+            data-status-indicator data-status-button
+                        aria-label="Đang hiển thị. Nhấn để ẩn danh mục"
+            title="Ẩn danh mục">
+            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+            <span data-status-label>Đang hiển thị</span>
+        </button>
+    </form>
+        <span class="admin-status-feedback" data-status-feedback role="status" aria-live="polite"></span>
+</div>
+                                            <div class="category-order-control" data-category-order-control>
+                            <button class="category-row-order category-order-open" type="button" data-category-order-open title="Sửa thứ tự hiển thị" aria-label="Sửa thứ tự hiển thị cho Trà">
+                                <i class="fa-solid fa-arrow-down-1-9" aria-hidden="true"></i><span data-category-order-label>Thứ tự 1</span><i class="fa-solid fa-pen" aria-hidden="true"></i>
+                            </button>
+                            <form class="category-order-editor" method="POST" action="./demo-api/admin/categories/category/3/sort-order" data-category-order-form hidden>
+                                <input type="hidden" name="_token" value="demo-only" autocomplete="off">                                <input type="hidden" name="_method" value="PATCH">                                <label class="sr-only" for="category-sort-order-3">Thứ tự hiển thị cho Trà</label>
+                                <input id="category-sort-order-3" type="number" name="sort_order" min="0" max="2147483647" step="1" value="1" data-category-order-input>
+                                <button type="submit" aria-label="Lưu thứ tự" title="Lưu"><i class="fa-solid fa-check" aria-hidden="true"></i></button>
+                                <button type="button" data-category-order-cancel aria-label="Hủy sửa thứ tự" title="Hủy"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+                            </form>
+                            <span class="category-order-feedback" data-category-order-feedback role="status" aria-live="polite"></span>
+                        </div>
+                                    </div>
+                <div class="category-row-actions">
+                    <a class="category-action-edit" href="./demo-snapshots/category-3.html" aria-label="Sửa danh mục Trà">
+                        <i class="fa-regular fa-pen-to-square" aria-hidden="true"></i><span>Sửa</span>
+                    </a>
+                    <form method="POST" action="./demo-api/admin/categories/category/3/delete" data-server-form onsubmit="return confirm('Bạn có chắc muốn xóa danh mục này không?')">
+                        <input type="hidden" name="_token" value="demo-only" autocomplete="off">                        <input type="hidden" name="_method" value="DELETE">                        <button class="category-action-delete" type="submit" aria-label="Xóa danh mục Trà">
+                            <i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>Xóa</span>
+                        </button>
+                    </form>
+                </div>
+            </article>
+                        <article class="category-row" data-sort-order="3" data-category-id="4">
+                <a class="category-row-image category-row-primary-link" href="./demo-snapshots/category-4.html" aria-label="Sửa danh mục Bingsu">
+                                        <span class="product-category-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+                                    </a>
+                <a class="product-category-copy category-row-primary-link" href="./demo-snapshots/category-4.html" aria-label="Sửa danh mục Bingsu">
+                    <strong>Bingsu</strong>
+                    <p>Các món bingsu</p>
+                    <span class="category-slug"><i class="fa-solid fa-link" aria-hidden="true"></i>bingsu</span>
+                </a>
+                <div class="category-row-meta">
+                    <div class="admin-status-control" data-status-control data-active="1"
+    data-active-label="Đang hiển thị" data-inactive-label="Đang ẩn"
+    data-deactivate-label="Ẩn danh mục" data-activate-label="Hiển thị"
+    data-active-icon="fa-circle-check" data-inactive-icon="fa-circle-pause">
+        <form method="POST" action="./demo-api/admin/status/category/4" data-ajax-status>
+        <input type="hidden" name="_token" value="demo-only" autocomplete="off">        <input type="hidden" name="_method" value="PATCH">        <button class="admin-status-badge is-clickable is-active" type="submit"
+            data-status-indicator data-status-button
+                        aria-label="Đang hiển thị. Nhấn để ẩn danh mục"
+            title="Ẩn danh mục">
+            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+            <span data-status-label>Đang hiển thị</span>
+        </button>
+    </form>
+        <span class="admin-status-feedback" data-status-feedback role="status" aria-live="polite"></span>
+</div>
+                                            <div class="category-order-control" data-category-order-control>
+                            <button class="category-row-order category-order-open" type="button" data-category-order-open title="Sửa thứ tự hiển thị" aria-label="Sửa thứ tự hiển thị cho Bingsu">
+                                <i class="fa-solid fa-arrow-down-1-9" aria-hidden="true"></i><span data-category-order-label>Thứ tự 3</span><i class="fa-solid fa-pen" aria-hidden="true"></i>
+                            </button>
+                            <form class="category-order-editor" method="POST" action="./demo-api/admin/categories/category/4/sort-order" data-category-order-form hidden>
+                                <input type="hidden" name="_token" value="demo-only" autocomplete="off">                                <input type="hidden" name="_method" value="PATCH">                                <label class="sr-only" for="category-sort-order-4">Thứ tự hiển thị cho Bingsu</label>
+                                <input id="category-sort-order-4" type="number" name="sort_order" min="0" max="2147483647" step="1" value="3" data-category-order-input>
+                                <button type="submit" aria-label="Lưu thứ tự" title="Lưu"><i class="fa-solid fa-check" aria-hidden="true"></i></button>
+                                <button type="button" data-category-order-cancel aria-label="Hủy sửa thứ tự" title="Hủy"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+                            </form>
+                            <span class="category-order-feedback" data-category-order-feedback role="status" aria-live="polite"></span>
+                        </div>
+                                    </div>
+                <div class="category-row-actions">
+                    <a class="category-action-edit" href="./demo-snapshots/category-4.html" aria-label="Sửa danh mục Bingsu">
+                        <i class="fa-regular fa-pen-to-square" aria-hidden="true"></i><span>Sửa</span>
+                    </a>
+                    <form method="POST" action="./demo-api/admin/categories/category/4/delete" data-server-form onsubmit="return confirm('Bạn có chắc muốn xóa danh mục này không?')">
+                        <input type="hidden" name="_token" value="demo-only" autocomplete="off">                        <input type="hidden" name="_method" value="DELETE">                        <button class="category-action-delete" type="submit" aria-label="Xóa danh mục Bingsu">
+                            <i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>Xóa</span>
+                        </button>
+                    </form>
+                </div>
+            </article>
+                        <article class="category-row" data-sort-order="4" data-category-id="5">
+                <a class="category-row-image category-row-primary-link" href="./demo-snapshots/category-5.html" aria-label="Sửa danh mục Bánh">
+                                        <span class="product-category-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+                                    </a>
+                <a class="product-category-copy category-row-primary-link" href="./demo-snapshots/category-5.html" aria-label="Sửa danh mục Bánh">
+                    <strong>Bánh</strong>
+                    <p>Bánh và món tráng miệng</p>
+                    <span class="category-slug"><i class="fa-solid fa-link" aria-hidden="true"></i>banh</span>
+                </a>
+                <div class="category-row-meta">
+                    <div class="admin-status-control" data-status-control data-active="1"
+    data-active-label="Đang hiển thị" data-inactive-label="Đang ẩn"
+    data-deactivate-label="Ẩn danh mục" data-activate-label="Hiển thị"
+    data-active-icon="fa-circle-check" data-inactive-icon="fa-circle-pause">
+        <form method="POST" action="./demo-api/admin/status/category/5" data-ajax-status>
+        <input type="hidden" name="_token" value="demo-only" autocomplete="off">        <input type="hidden" name="_method" value="PATCH">        <button class="admin-status-badge is-clickable is-active" type="submit"
+            data-status-indicator data-status-button
+                        aria-label="Đang hiển thị. Nhấn để ẩn danh mục"
+            title="Ẩn danh mục">
+            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+            <span data-status-label>Đang hiển thị</span>
+        </button>
+    </form>
+        <span class="admin-status-feedback" data-status-feedback role="status" aria-live="polite"></span>
+</div>
+                                            <div class="category-order-control" data-category-order-control>
+                            <button class="category-row-order category-order-open" type="button" data-category-order-open title="Sửa thứ tự hiển thị" aria-label="Sửa thứ tự hiển thị cho Bánh">
+                                <i class="fa-solid fa-arrow-down-1-9" aria-hidden="true"></i><span data-category-order-label>Thứ tự 4</span><i class="fa-solid fa-pen" aria-hidden="true"></i>
+                            </button>
+                            <form class="category-order-editor" method="POST" action="./demo-api/admin/categories/category/5/sort-order" data-category-order-form hidden>
+                                <input type="hidden" name="_token" value="demo-only" autocomplete="off">                                <input type="hidden" name="_method" value="PATCH">                                <label class="sr-only" for="category-sort-order-5">Thứ tự hiển thị cho Bánh</label>
+                                <input id="category-sort-order-5" type="number" name="sort_order" min="0" max="2147483647" step="1" value="4" data-category-order-input>
+                                <button type="submit" aria-label="Lưu thứ tự" title="Lưu"><i class="fa-solid fa-check" aria-hidden="true"></i></button>
+                                <button type="button" data-category-order-cancel aria-label="Hủy sửa thứ tự" title="Hủy"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+                            </form>
+                            <span class="category-order-feedback" data-category-order-feedback role="status" aria-live="polite"></span>
+                        </div>
+                                    </div>
+                <div class="category-row-actions">
+                    <a class="category-action-edit" href="./demo-snapshots/category-5.html" aria-label="Sửa danh mục Bánh">
+                        <i class="fa-regular fa-pen-to-square" aria-hidden="true"></i><span>Sửa</span>
+                    </a>
+                    <form method="POST" action="./demo-api/admin/categories/category/5/delete" data-server-form onsubmit="return confirm('Bạn có chắc muốn xóa danh mục này không?')">
+                        <input type="hidden" name="_token" value="demo-only" autocomplete="off">                        <input type="hidden" name="_method" value="DELETE">                        <button class="category-action-delete" type="submit" aria-label="Xóa danh mục Bánh">
+                            <i class="fa-regular fa-trash-can" aria-hidden="true"></i><span>Xóa</span>
+                        </button>
+                    </form>
+                </div>
+            </article>
+                    </div>
 
-        <dialog
-            class="static-dialog"
-            id="product-category-dialog"
-            aria-labelledby="product-category-dialog-title"
-        >
-            <form data-category-form>
-                <div class="dialog-top">
-                    <h2 id="product-category-dialog-title">
-                        <i
-                            class="fa-solid fa-layer-group"
-                            aria-hidden="true"
-                        ></i>
-                        Thêm danh mục
-                    </h2>
-                    <button
-                        class="dialog-close"
-                        type="button"
-                        data-dialog-close
-                        aria-label="Đóng"
-                    >
-                        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-                    </button>
+            </section>
+</div>
                 </div>
-                <p class="dialog-hint">
-                    Danh mục chỉ hiển thị trong phiên trang hiện tại.
-                </p>
-                <input type="hidden" name="id" />
-                <div class="dialog-fields">
-                    <label
-                        >Tên danh mục<input
-                            name="name"
-                            maxlength="40"
-                            placeholder="Ví dụ: Nước ép"
-                            required /></label
-                    ><label
-                        >Mô tả ngắn<input
-                            name="description"
-                            maxlength="100"
-                            placeholder="Ví dụ: Nước ép trái cây tươi"
-                    /></label>
-                </div>
-                <div class="dialog-actions">
-                    <button
-                        class="button-light"
-                        type="button"
-                        data-dialog-close
-                    >
-                        Hủy</button
-                    ><button class="button-primary" type="submit">
-                        <i class="fa-solid fa-check" aria-hidden="true"></i> Lưu
-                        danh mục
-                    </button>
-                </div>
-            </form>
-        </dialog>
-    </body>
+                    </main>
+    </div>
+        <script src="./public/admin/js/category-sort-order.js?v=20261214-sort-order-only" defer></script>
+<script defer src="./public/admin/js/ajax-filters.js?v=20261125-form-action-fix"></script>    <script src="./public/admin/js/interface.js?v=20261203-mobile-drawer-v1" defer></script>
+    <script src="./public/admin/js/status-toggle.js?v=20261214-login-access-v1" defer></script>
+<span class="snowa-demo-label" title="Giao diện gốc Laravel · Dữ liệu mẫu">DEMO</span>
+</body>
 </html>

@@ -1,0 +1,265 @@
+/* A modern café editorial treatment for the SNOWA employee entrance. */
+:root {
+    --auth-forest: #103c25;
+    --auth-green: #236b3c;
+    --auth-green-hover: #19572f;
+    --auth-ink: #193728;
+    --auth-muted: #63776a;
+    --auth-line: #dce8df;
+}
+
+body {
+    grid-template-columns: minmax(0, 1.02fr) minmax(500px, 0.98fr);
+    background: #f7faf6;
+}
+
+.brand-panel {
+    isolation: isolate;
+    padding: clamp(32px, 4vw, 64px) clamp(34px, 5.5vw, 100px);
+    background:
+        url("../images/cafe-story-v2.webp") center / cover no-repeat,
+        var(--auth-forest);
+}
+.brand-panel::after {
+    inset: 0;
+    height: auto;
+    z-index: 0;
+    background:
+        linear-gradient(
+            180deg,
+            rgba(6, 37, 21, 0.7),
+            rgba(6, 37, 21, 0.3) 35%,
+            rgba(6, 37, 21, 0.88)
+        ),
+        linear-gradient(90deg, rgba(6, 37, 21, 0.6), rgba(6, 37, 21, 0.08));
+}
+.brand-panel > * {
+    z-index: 1;
+}
+.brand img {
+    width: clamp(150px, 11vw, 190px);
+    max-height: 60px;
+}
+.brand-copy {
+    max-width: 660px;
+    margin: auto 0 0;
+    padding: 70px 0 56px;
+}
+.brand-copy h1 {
+    margin: 20px 0 24px;
+    font-size: clamp(41px, 4.1vw, 72px);
+    line-height: 1.11;
+    letter-spacing: -0.055em;
+    text-wrap: balance;
+}
+.brand-copy h1 span {
+    color: #d3ebd0;
+}
+.brand-copy p {
+    max-width: 490px;
+    color: #edf5ec;
+    font-weight: 500;
+}
+.brand-note {
+    align-self: flex-start;
+    padding-top: 22px;
+    border-top: 1px solid #ffffff5c;
+    color: #eaf4e9;
+    font-weight: 600;
+}
+
+.form-side {
+    min-width: 0;
+    padding: 48px clamp(28px, 5vw, 96px);
+    background:
+        radial-gradient(circle at 95% 5%, #e9f2e8, transparent 34%),
+        radial-gradient(circle at 4% 94%, #eaf3ea, transparent 31%), #f7faf6;
+}
+.login-card {
+    position: relative;
+    width: min(100%, 510px);
+    padding: clamp(30px, 3.4vw, 52px);
+    border: 1px solid #e3ece3;
+    border-radius: 25px;
+    background: #fff;
+    box-shadow:
+        0 24px 70px rgba(16, 60, 37, 0.09),
+        0 4px 12px rgba(16, 60, 37, 0.035);
+}
+.login-heading {
+    margin-bottom: 34px;
+}
+.login-heading .eyebrow {
+    color: var(--auth-green);
+}
+.login-heading h2 {
+    margin: 14px 0 9px;
+    color: var(--auth-ink);
+    font-size: clamp(27px, 2.1vw, 34px);
+    line-height: 1.2;
+}
+.login-heading p {
+    max-width: 370px;
+    color: var(--auth-muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+.field {
+    margin-bottom: 19px;
+}
+.field label {
+    margin-bottom: 9px;
+    color: #2f4e39;
+    font-size: 12px;
+}
+.input-wrap > i {
+    left: 17px;
+    color: #6e8876;
+    font-size: 15px;
+}
+.input-wrap input {
+    height: 54px;
+    padding: 0 48px;
+    border-color: #d8e5da;
+    border-radius: 12px;
+    background: #fbfdfb;
+    font-size: 13px;
+    transition:
+        border-color 0.18s,
+        box-shadow 0.18s,
+        background 0.18s;
+}
+.input-wrap input::placeholder {
+    color: #8c9e90;
+}
+.input-wrap input:hover {
+    border-color: #a9c6af;
+}
+.input-wrap input:focus {
+    border-color: var(--auth-green);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(35, 107, 60, 0.11);
+}
+.reveal {
+    right: 9px;
+    display: grid;
+    place-items: center;
+    color: #6e8876;
+}
+.form-options {
+    margin: 2px 0 25px;
+}
+.remember {
+    color: #536a59;
+    cursor: pointer;
+}
+.remember input {
+    width: 16px;
+    height: 16px;
+}
+.submit {
+    height: 54px;
+    border-radius: 12px;
+    background: var(--auth-green);
+    box-shadow: 0 10px 22px rgba(35, 107, 60, 0.2);
+    transition:
+        background 0.18s,
+        transform 0.18s,
+        box-shadow 0.18s;
+}
+.submit:hover {
+    background: var(--auth-green-hover);
+    box-shadow: 0 13px 25px rgba(35, 107, 60, 0.26);
+    transform: translateY(-2px);
+}
+.divider {
+    margin: 27px 0 19px;
+}
+.security-note {
+    margin-top: 29px;
+    padding: 15px 16px;
+    border: 1px solid #dceadd;
+    border-radius: 11px;
+    background: #f0f7f0;
+    color: #55715c;
+}
+.copyright {
+    margin-top: 25px;
+}
+
+@media (max-width: 1060px) {
+    body {
+        grid-template-columns: minmax(0, 0.85fr) minmax(460px, 1.15fr);
+    }
+    .brand-panel {
+        padding: 32px 40px;
+    }
+    .brand-copy h1 {
+        font-size: clamp(36px, 4.5vw, 52px);
+    }
+    .form-side {
+        padding: 32px;
+    }
+}
+@media (max-width: 760px) {
+    body {
+        display: block;
+    }
+    .brand-panel {
+        display: none;
+    }
+    .form-side {
+        min-height: 100vh;
+        padding: 28px 20px;
+    }
+    .login-card {
+        max-width: 510px;
+        padding: 30px 26px;
+        border-radius: 20px;
+    }
+    .mobile-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0 0 28px;
+        color: var(--auth-forest);
+        font:
+            800 19px "Montserrat",
+            Arial,
+            sans-serif;
+        letter-spacing: 0.12em;
+        text-decoration: none;
+    }
+    .mobile-brand i {
+        display: grid;
+        place-items: center;
+        width: 35px;
+        height: 35px;
+        border-radius: 10px;
+        background: var(--auth-forest);
+        color: #fff;
+        font-size: 14px;
+    }
+}
+@media (max-width: 420px) {
+    .form-side {
+        padding: 14px;
+    }
+    .login-card {
+        padding: 28px 21px;
+        border-radius: 18px;
+    }
+    .login-heading {
+        margin-bottom: 27px;
+    }
+    .login-heading h2 {
+        font-size: 26px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0s !important;
+    }
+}

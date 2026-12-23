@@ -1,0 +1,143 @@
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body.print-page {
+    background: #edf1ed;
+    color: #111;
+    font: 13px/1.35 Arial, Helvetica, sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+.print-toolbar {
+    position: sticky;
+    z-index: 2;
+    top: 0;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px;
+    background: #fff;
+    box-shadow: 0 2px 9px #0001;
+}
+.print-toolbar button {
+    min-height: 38px;
+    padding: 0 15px;
+    border: 0;
+    border-radius: 7px;
+    background: #216b3d;
+    color: #fff;
+    font: 700 13px Arial, sans-serif;
+    cursor: pointer;
+}
+.print-toolbar .print-close { background: #e8eee9; color: #31533a; }
+.print-document {
+    width: 80mm;
+    margin: 18px auto;
+    padding: 3mm;
+    background: #fff;
+    box-shadow: 0 4px 18px #1c332018;
+}
+.print-sheet { width: 100%; padding: 1mm 0 3mm; }
+.receipt-brand { text-align: center; }
+.print-logo { display: block; max-width: 100%; height: auto; object-fit: contain; }
+.receipt-logo { width: 44mm; margin: 0 auto 4px; }
+.receipt-brand p { margin: 0 0 10px; font-size: 13px; font-weight: 800; letter-spacing: .1em; }
+.receipt-order-meta { display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-top: 1px dashed #555; border-bottom: 1px dashed #555; font-size: 13px; }
+.receipt-order-meta strong { font-size: 14px; }
+.receipt-facts { display: grid; grid-template-columns: auto 1fr; gap: 4px 8px; padding: 8px 0; font-size: 13px; }
+.receipt-facts span { color: #555; }
+.receipt-facts strong { text-align: right; }
+.receipt-rule { border-top: 1px dashed #555; margin: 5px 0; }
+.receipt-lines { display: grid; gap: 9px; padding: 4px 0; }
+.receipt-line { display: grid; gap: 4px; }
+.receipt-line-heading, .receipt-line-price, .receipt-subline { display: flex; justify-content: space-between; gap: 8px; }
+.receipt-line-heading > strong { min-width: 0; font-size: 15px; overflow-wrap: anywhere; }
+.receipt-line-heading > span { flex: 0 0 auto; font-size: 14px; font-weight: 700; }
+.receipt-gift-tag { display: inline-block; margin-left: 4px; padding: 1px 4px; border: 1px solid #a66c16; border-radius: 3px; color: #8a5910; font-size: 8px; font-weight: 800; vertical-align: 1px; }
+.receipt-line-price, .receipt-subline { color: #222; font-size: 12.5px; }
+.receipt-subline { padding-left: 7px; }
+.receipt-line-price > span:last-child, .receipt-subline > span:last-child { flex: 0 0 auto; white-space: nowrap; }
+.receipt-item-note { padding-left: 7px; color: #222; font-size: 11.5px; line-height: 1.35; overflow-wrap: anywhere; break-inside: avoid; page-break-inside: avoid; }
+.receipt-item-note strong { font-size: inherit; letter-spacing: .02em; }
+.receipt-totals { display: grid; gap: 8px; padding: 9px 0 12px; }
+.receipt-totals > div { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; line-height: 1.4; }
+.receipt-totals .receipt-grand-total { padding-top: 10px; margin-top: 4px; border-top: 1px solid #222; font-size: 15px; font-weight: 800; }
+.receipt-totals .receipt-payment-method { padding-top: 7px; margin-top: 2px; border-top: 1px dotted #aaa; }
+.receipt-thanks { display: grid; gap: 2px; padding: 12px 0 3px; border-top: 1px dashed #555; text-align: center; }
+.receipt-thanks strong { font-size: 14px; }
+.receipt-thanks span { color: #555; font-size: 11px; }
+.receipt-payment-qr { display:grid; justify-items:center; gap:8px; padding:12px 0 9px; border-top:1px dashed #555; text-align:center; }
+.receipt-payment-qr > strong { font-size:12px; letter-spacing:.02em; }
+.receipt-payment-qr > div { display:grid; place-items:center; width:38mm; min-height:38mm; padding:1mm; border:1px solid #ddd; border-radius:2mm; background:#fff; break-inside:avoid; page-break-inside:avoid; }
+.receipt-payment-qr canvas, .receipt-payment-qr img { display:block; width:36mm !important; height:36mm !important; image-rendering:pixelated; }
+.receipt-payment-qr > span { font-size:12px; font-weight:700; }
+.customer-receipt.has-payment-qr .receipt-logo { width: 35mm; margin-bottom: 2px; }
+.customer-receipt.has-payment-qr .receipt-brand p { margin: 0 0 5px; }
+.customer-receipt.has-payment-qr .receipt-order-meta { padding:5px 0; }
+.customer-receipt.has-payment-qr .receipt-facts { gap:3px 7px; padding:5px 0; }
+.customer-receipt.has-payment-qr .receipt-lines { gap:5px; padding:2px 0; }
+.customer-receipt.has-payment-qr .receipt-item-note { font-size:11.5px; }
+.customer-receipt.has-payment-qr .receipt-payment-qr { break-inside:avoid; page-break-inside:avoid; }
+.customer-receipt.has-payment-qr .receipt-thanks { break-inside:avoid; page-break-inside:avoid; gap:1px; padding:6px 0 1px; }
+.prep-header { padding-bottom: 8px; border-bottom: 1px dashed #666; }
+.prep-logo { width: 36mm; margin: 0 auto 7px; }
+.prep-kicker { display: block; text-align: center; font-size: 10px; font-weight: 700; letter-spacing: .14em; }
+.prep-order-code { display: block; margin: 5px 0 7px; font-size: 19px; line-height: 1.15; text-align: center; overflow-wrap: anywhere; }
+.prep-order-meta { display: flex; justify-content: space-between; gap: 8px; font-size: 10px; color: #333; }
+.prep-items { display: grid; }
+.prep-item { padding: 11px 0 10px; border-bottom: 1px dashed #999; break-inside: avoid; page-break-inside: avoid; }
+.prep-item-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; font-size: 15px; line-height: 1.25; font-weight: 700; }
+.prep-item-heading > span { min-width: 0; overflow-wrap: anywhere; }
+.prep-item-heading strong { flex: 0 0 auto; font-size: 16px; font-weight: 800; }
+.prep-gift-badge { display: inline-block; margin-left: 4px; font-size: 9px; vertical-align: 2px; }
+.prep-variant { margin-top: 3px; font-size: 11px; color: #333; }
+.prep-toppings, .prep-note, .prep-order-note { margin-top: 7px; }
+.prep-toppings > span { font-size: 11px; font-weight: 700; }
+.prep-toppings ul { display: grid; gap: 3px; margin: 3px 0 0; padding: 0; list-style: none; font-size: 11px; }
+.prep-toppings li { display: flex; justify-content: space-between; gap: 8px; }
+.prep-toppings li span { min-width: 0; overflow-wrap: anywhere; }
+.prep-toppings li strong { flex: 0 0 auto; }
+.prep-note p, .prep-order-note p { margin: 0; font-size: 11px; line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; }
+.prep-note strong, .prep-order-note strong { font-weight: 700; }
+.prep-order-note { padding-top: 8px; border-top: 1px dashed #999; }
+.prep-footer { padding: 10px 0 7mm; color: #333; font-size: 10px; text-align: center; }
+.print-both .print-sheet { break-after: page; page-break-after: always; }
+.print-both .print-sheet:last-child { break-after: auto; page-break-after: auto; }
+@page { size: auto; margin: 2mm; }
+@media screen {
+    .print-document.receipt-preview { zoom: 1.2; }
+    .print-document.print-both {
+        width: min(184mm, calc(100vw - 32px));
+        display: grid;
+        grid-template-columns: repeat(2, 80mm);
+        justify-content: center;
+        align-items: start;
+        gap: 8mm;
+        padding: 8mm;
+        background: transparent;
+        box-shadow: none;
+    }
+    .print-both .print-sheet {
+        width: 80mm;
+        margin: 0;
+        padding: 3mm;
+        background: #fff;
+        box-shadow: 0 4px 18px #1c332018;
+    }
+}
+@media print {
+    html, body { width: 100%; background: #fff !important; }
+    .print-logo { filter: grayscale(1) contrast(1.5); }
+    .print-toolbar { display: none !important; }
+    .print-document { width: 76mm; max-width: 100%; margin: 0 auto; padding: 0; box-shadow: none; }
+    .print-document.print-both { display: block; width: 76mm; max-width: 100%; margin: 0 auto; padding: 0; background: #fff; }
+    .print-sheet { break-inside: avoid; }
+    .print-both .print-sheet { width: 100%; margin: 0; padding: 1mm 0 3mm; box-shadow: none; }
+}
+@media screen and (max-width: 720px) {
+    .print-document.print-both { grid-template-columns: 80mm; }
+}
+@media screen and (max-width: 420px) {
+    .print-document { margin: 10px auto; }
+    .print-document.receipt-preview { zoom: 1; }
+}

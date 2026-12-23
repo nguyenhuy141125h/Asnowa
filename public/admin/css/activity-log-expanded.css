@@ -1,0 +1,59 @@
+html:has(body.page-activity-logs) { scrollbar-gutter: stable; }
+
+body.page-activity-logs .activity-page,
+body.page-activity-logs .activity-card,
+body.page-activity-logs .activity-table-wrap { min-width: 0; max-width: 100%; }
+
+body.page-activity-logs .activity-table { table-layout: fixed; }
+body.page-activity-logs .activity-table th:nth-child(1) { width: 19%; }
+body.page-activity-logs .activity-table th:nth-child(2) { width: 18%; }
+body.page-activity-logs .activity-table th:nth-child(3) { width: 11%; }
+body.page-activity-logs .activity-table th:nth-child(4) { width: 16%; }
+body.page-activity-logs .activity-table th:nth-child(5) { width: 36%; }
+body.page-activity-logs .activity-table td { overflow-wrap: anywhere; }
+body.page-activity-logs .activity-change { width: 100%; min-width: 0; }
+body.page-activity-logs .activity-change summary { overflow-wrap: anywhere; }
+
+.activity-change-list {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    margin-top: 12px;
+    overflow: hidden;
+    border: 1px solid #e2eae3;
+    border-radius: 11px;
+    background: #fbfdfb;
+}
+
+.activity-change .activity-change-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0;
+    padding: 10px 12px;
+}
+
+.activity-change-row + .activity-change-row { border-top: 1px solid #e8eee9; }
+.activity-change-label { color: #3e5d46; font-size: 13px; font-weight: 700; }
+.activity-change-values { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 9px; min-width: 0; overflow-wrap: anywhere; }
+.activity-change .activity-change-values { margin-top: 0; }
+.activity-value-old { color: #4f6254; }
+.activity-change-values > i { color: #607c66; font-size: 10px; }
+.activity-value-new { color: #245d36; font-weight: 700; }
+.activity-change-empty { margin: 10px 0 0; color: #4e6654; font-size: 13px; }
+
+.activity-action-stock_import { background: #e5f4e9; color: #1d6b3b; }
+.activity-action-stock_export { background: #fff1df; color: #9b5a13; }
+.activity-document-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 12px;
+    padding: 8px 11px;
+    border: 1px solid #c8decf;
+    border-radius: 9px;
+    color: #1d6538;
+    font-weight: 700;
+    text-decoration: none;
+}
+.activity-document-link:hover { background: #eef7f0; }

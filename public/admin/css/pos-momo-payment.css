@@ -1,0 +1,690 @@
+.pos-payment-options {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    flex-wrap: nowrap !important;
+}
+
+.pos-payment-options button {
+    min-width: 0;
+    gap: 7px;
+}
+
+.pos-momo-dialog {
+    width: min(440px, calc(100vw - 32px));
+    max-width: 440px;
+    padding: 0;
+    border: 1px solid #dce8dc;
+    border-radius: 20px;
+    color: #173e2a;
+    box-shadow: 0 24px 80px rgb(13 48 31 / 26%);
+}
+
+.pos-momo-dialog::backdrop {
+    background: rgb(15 39 27 / 58%);
+    backdrop-filter: blur(4px);
+}
+
+.pos-momo-content {
+    padding: 26px;
+}
+
+.pos-momo-content [hidden] {
+    display: none !important;
+}
+
+.pos-momo-success[hidden] {
+    display: none !important;
+}
+
+.pos-momo-success {
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    padding: 22px 4px 4px;
+    text-align: center;
+}
+
+.pos-momo-success-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    color: #fff;
+    background: #207444;
+    box-shadow: 0 8px 24px rgb(32 116 68 / 20%);
+    animation: pos-momo-success-pop 300ms ease-out both;
+}
+
+.pos-momo-success-mark i {
+    font-size: 36px;
+}
+
+@keyframes pos-momo-success-pop {
+    from { opacity: 0; transform: scale(.75); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pos-momo-success-mark { animation: none; }
+}
+
+.pos-momo-success h3 {
+    margin: 0;
+    color: #173e2a;
+    font-size: 21px;
+}
+
+.pos-momo-success p {
+    margin: 0;
+    color: #3d5a48;
+}
+
+.pos-momo-success-note {
+    max-width: 320px;
+    line-height: 1.5;
+}
+
+.pos-momo-redirect-success {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    text-align: center;
+}
+
+.pos-momo-redirect-success strong {
+    color: #17492d;
+    font-size: 18px;
+}
+
+.pos-momo-redirect-success > span:last-child {
+    color: #3d5a48;
+    font-size: 14px;
+}
+
+.pos-momo-success-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 5px;
+}
+
+.pos-momo-success-actions a {
+    min-height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 0 10px;
+    border: 1px solid #d9e5d9;
+    border-radius: 10px;
+    color: #245b38;
+    background: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.pos-momo-success-actions a.button-primary {
+    border-color: #216c41;
+    color: #fff;
+    background: #216c41;
+}
+
+.pos-momo-order-details {
+    grid-column: 1 / -1;
+}
+
+.pos-momo-finish {
+    min-height: 44px;
+    width: 100%;
+    justify-content: center;
+    margin-top: 4px;
+}
+
+.pos-momo-content .dialog-top h2 {
+    margin: 6px 0 0;
+    color: #153d29;
+}
+
+.pos-momo-content .dialog-hint {
+    margin: 18px 0;
+    text-align: center;
+}
+
+.pos-momo-dialog .pos-momo-content .dialog-hint.pos-momo-checkout-summary {
+    display: grid;
+    gap: 5px;
+    margin: 16px 0 !important;
+    padding: 12px 14px;
+    border: 1px solid #dce9de;
+    border-radius: 12px;
+    color: #365342 !important;
+    background: #f6faf7;
+    font-size: 14px !important;
+    line-height: 1.5;
+}
+
+.pos-momo-checkout-order strong {
+    color: #173e2a;
+    font-weight: 700;
+}
+
+.pos-momo-checkout-amount strong {
+    color: #17633b;
+    font-size: 20px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.pos-momo-qr {
+    width: 240px;
+    height: 240px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto;
+    padding: 12px;
+    border: 1px solid #e0e9df;
+    border-radius: 16px;
+    background: #fff;
+}
+
+.pos-momo-qr img,
+.pos-momo-qr canvas {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.pos-momo-qr-empty {
+    gap: 10px;
+    align-content: center;
+    color: #47745b;
+    background: #f2f8f3;
+    text-align: center;
+}
+
+.pos-momo-qr-empty i {
+    font-size: 46px;
+}
+
+.pos-momo-status {
+    min-height: 24px;
+    margin: 16px 0;
+    color: #244b34;
+    text-align: center;
+    font-weight: 600;
+}
+
+.pos-momo-countdown {
+    margin: 4px 0 0;
+    color: #405d4b;
+    text-align: center;
+    font-size: 14px;
+}
+
+.pos-momo-countdown strong {
+    display: inline-block;
+    min-width: 48px;
+    margin-left: 4px;
+    color: #173e2a;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+}
+
+.pos-momo-web-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: max-content;
+    max-width: 100%;
+    margin: 9px auto 0;
+    color: #1b6038;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.pos-momo-web-link:hover { color: #0e4627; }
+
+.pos-momo-countdown.is-expired,
+.pos-momo-countdown.is-expired strong {
+    color: #a33b31;
+}
+
+.pos-momo-status.is-failed {
+    color: #ad3d32;
+}
+
+.pos-momo-dialog [hidden] { display: none !important; }
+.pos-momo-bottom-actions.is-failed { grid-template-columns: 1fr; }
+.pos-momo-retry {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 42px;
+    margin: 0 0 10px;
+    border: 0;
+    border-radius: 10px;
+    background: #1e6b3d;
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+}
+.pos-momo-retry:hover { background: #15552f; }
+.pos-momo-retry:disabled { opacity: .65; cursor: wait; }
+.pos-momo-order-link {
+    display: block;
+    width: fit-content;
+    margin: 0 auto 12px;
+    color: #176b3a;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.pos-momo-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.pos-momo-actions a {
+    min-height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 16px;
+    border-radius: 10px;
+    text-decoration: none;
+}
+
+.pos-momo-actions .button-light {
+    border: 1px solid #d9e5d9;
+    color: #245b38;
+    background: #fff;
+}
+.pos-momo-print-link {
+    width: max-content;
+    min-height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 7px auto 0;
+    padding: 0 13px;
+    border: 1px solid #d9e5d9;
+    border-radius: 9px;
+    color: #245b38;
+    background: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+.pos-momo-print-link:hover { border-color:#90b89a; background:#f5faf5; }
+
+.pos-momo-bottom-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.pos-momo-bottom-actions .pos-momo-switch-cash,
+.pos-momo-bottom-actions .pos-momo-print-link {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    margin: 0;
+    padding: 7px 8px;
+    font-size: 12px;
+    line-height: 1.3;
+    text-align: center;
+}
+
+.pos-momo-switch-cash {
+    min-height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 12px auto 0;
+    padding: 0 14px;
+    border: 1px solid #d8e5d9;
+    border-radius: 9px;
+    color: #315c42 !important;
+    background: #fff !important;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.pos-momo-switch-cash:hover:not(:disabled) {
+    border-color: #94b89a;
+    background: #f2f8f3 !important;
+}
+
+.pos-momo-switch-cash:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+.pos-momo-switch-dialog {
+    width: min(420px, calc(100vw - 32px));
+    padding: 0;
+    border: 1px solid #dce8dc;
+    border-radius: 18px;
+    color: #173e2a;
+    box-shadow: 0 24px 80px rgb(13 48 31 / 26%);
+}
+
+.pos-momo-switch-dialog::backdrop {
+    background: rgb(15 39 27 / 58%);
+    backdrop-filter: blur(4px);
+}
+
+.pos-momo-switch-content {
+    padding: 26px;
+    text-align: center;
+}
+
+.pos-momo-switch-icon {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 12px;
+    border-radius: 14px;
+    color: #287147;
+    background: #edf6ee;
+    font-size: 18px;
+}
+
+.pos-momo-switch-content h2 {
+    margin: 0;
+    color: #173e2a;
+    font-size: 20px;
+}
+
+.pos-momo-switch-content p {
+    margin: 10px 0 20px;
+    color: #62786a;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.pos-momo-switch-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.pos-momo-switch-actions button {
+    min-height: 42px;
+    padding: 0 15px;
+    border-radius: 9px;
+    font: inherit;
+    font-weight: 600;
+}
+
+.pos-momo-footnote {
+    display: block;
+    margin-top: 16px;
+    color: #455e4d;
+    text-align: center;
+    line-height: 1.5;
+}
+
+body.page-sales .pos-momo-pending-summary {
+    margin: 16px 0 20px;
+    padding: 16px;
+    border: 1px solid #dce8dc;
+    border-radius: 14px;
+    background: #f7faf7;
+}
+
+body.page-sales [data-pos-momo-inline] .pos-momo-dialog {
+    position: static !important;
+    inset: auto !important;
+    width: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 14px 0 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    border: 0 !important;
+    border-top: 1px solid #dce8dc !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: #173e2a !important;
+    box-shadow: none !important;
+}
+
+body.page-sales [data-pos-momo-inline] .pos-momo-dialog::backdrop {
+    background: transparent !important;
+    backdrop-filter: none !important;
+}
+
+body.page-sales [data-pos-momo-inline] .pos-momo-content {
+    display: grid;
+    gap: 10px;
+    padding: 14px 0 0 !important;
+}
+
+body.page-sales [data-pos-momo-inline] .pos-momo-content .dialog-top {
+    margin: 0 !important;
+}
+
+body.page-sales [data-pos-momo-inline] .pos-momo-content .dialog-close {
+    display: none !important;
+}
+
+body.page-sales [data-pos-momo-inline] .pos-momo-content .dialog-hint.pos-momo-checkout-summary {
+    gap: 3px;
+    margin: 0 !important;
+    padding: 10px 12px;
+    font-size: 13px !important;
+}
+
+body.page-sales [data-pos-momo-inline] .pos-momo-qr {
+    width: min(204px, 100%);
+    height: auto;
+    aspect-ratio: 1;
+    padding: 8px;
+    max-width: 100%;
+}
+
+body.page-sales [data-pos-momo-inline] .pos-momo-bottom-actions,
+body.page-sales [data-pos-momo-inline] .pos-momo-success-actions {
+    grid-template-columns: 1fr;
+    gap: 7px;
+    margin-top: 2px;
+}
+
+body.page-sales [data-pos-momo-inline] .pos-momo-status,
+body.page-sales [data-pos-momo-inline] .pos-momo-footnote {
+    margin: 2px 0;
+}
+
+body.page-sales [data-pos-momo-inline] .pos-momo-pending-summary > p {
+    margin-top: 10px;
+    font-size: 11px;
+}
+
+body.page-sales .pos-momo-pending-order {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e2ebe2;
+}
+
+body.page-sales .pos-momo-pending-order > span:first-child {
+    color: #708176;
+    font-size: 12px;
+}
+
+body.page-sales .pos-momo-pending-order > strong {
+    color: #173e2a;
+    font-size: 14px;
+}
+
+body.page-sales .pos-momo-pending-service {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 10px 0 2px;
+    color: #5e7766;
+    font-size: 12px;
+}
+
+body.page-sales .pos-momo-pending-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 9px;
+    border-radius: 999px;
+    color: #805313;
+    background: #fff3db;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+body.page-sales .pos-momo-pending-items {
+    display: grid;
+    gap: 0;
+    max-height: min(36vh, 300px);
+    overflow: auto;
+}
+
+body.page-sales .pos-momo-pending-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #e7eee7;
+}
+
+body.page-sales .pos-momo-pending-item-copy {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+}
+
+body.page-sales .pos-momo-pending-item-copy strong {
+    overflow: hidden;
+    color: #173e2a;
+    font-size: 13px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body.page-sales .pos-momo-pending-item-copy small,
+body.page-sales .pos-momo-pending-quantity {
+    color: #738276;
+    font-size: 12px;
+}
+
+body.page-sales .pos-momo-pending-price {
+    color: #245b38;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+body.page-sales .pos-momo-pending-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 14px;
+    color: #244b34;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+body.page-sales .pos-momo-pending-total strong {
+    color: #17633b;
+    font-size: 18px;
+}
+
+body.page-sales .pos-momo-pending-summary > p {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 14px 0 0;
+    color: #718176;
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+body.page-sales .pos-momo-pending-summary > p[hidden] { display: none; }
+
+body.page-sales .pos-momo-pending-summary > p i {
+    margin-top: 2px;
+    color: #39835a;
+}
+
+body.page-sales .pos-product:disabled {
+    cursor: not-allowed;
+    opacity: .58;
+}
+
+body.page-sales .pos-cart-lines[hidden] {
+    display: none !important;
+}
+
+body.page-sales .pos-new-order:disabled {
+    cursor: wait;
+    opacity: .72;
+}
+
+@media (max-width: 600px) {
+    .pos-payment-options {
+        grid-template-columns: 1fr !important;
+    }
+
+    .pos-momo-content {
+        padding: 20px;
+    }
+
+    .pos-momo-bottom-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .pos-momo-qr {
+        width: 210px;
+        height: 210px;
+    }
+
+    body.page-sales .pos-momo-pending-order {
+        grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    body.page-sales .pos-momo-pending-badge {
+        grid-column: 1 / -1;
+        justify-self: start;
+    }
+
+    body.page-sales .pos-momo-pending-item {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 5px 10px;
+    }
+
+    body.page-sales .pos-momo-pending-price {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+    }
+}

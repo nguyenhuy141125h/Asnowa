@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<script>window.snowaDemoSource="/admin/login";window.snowaAssetBase='./public/admin';window.snowaRoutes={"index.html":"./index.html","sales.html":"./sales.html","orders.html":"./orders.html","order-detail.html":"./order-detail.html","reports.html":"./reports.html","products.html":"./products.html","create-product.html":"./create-product.html","product-categories.html":"./product-categories.html","create-category.html":"./create-category.html","toppings.html":"./toppings.html","create-topping.html":"./create-topping.html","inventory.html":"./inventory.html","create-inventory.html":"./create-inventory.html","inventory-alerts.html":"./inventory-alerts.html","inventory-receipt.html":"./inventory-receipt.html","inventory-receipts.html":"./inventory-receipts.html","inventory-issue.html":"./inventory-issue.html","inventory-transactions.html":"./inventory-transactions.html","customers.html":"./customers.html","promotions-admin.html":"./promotions-admin.html","create-promotion.html":"./create-promotion.html","staff.html":"./staff.html","create-staff.html":"./create-staff.html","managers.html":"./managers.html","team.html":"./team.html","roles.html":"./roles.html","create-role.html":"./create-role.html","pages.html":"./pages.html","create-page.html":"./create-page.html","contacts.html":"./contacts.html","activity-logs.html":"./activity-logs.html","settings.html":"./settings.html","profile.html":"./profile.html","login.html":"./login.html","edit-product.html":"./edit-product.html","edit-category.html":"./edit-category.html","edit-staff.html":"./edit-staff.html","edit-topping.html":"./edit-topping.html","edit-role.html":"./edit-role.html","edit-page.html":"./edit-page.html","inventory-detail.html":"./inventory-detail.html","promotion-detail.html":"./promotion-detail.html"};</script>
+<script src="./public/js/laravel-demo-data.js"></script>
+<script src="./public/js/laravel-demo.js"></script>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#103c25">
+    <title>SNOWA · Đăng nhập nhân viên</title>
+    <link rel="icon" type="image/png" href="./public/admin/images/favicon.png">
+    
+    
+    <link href="./public/vendor/fonts.css" rel="stylesheet">
+    <link rel="stylesheet" href="./public/vendor/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="./public/admin/css/auth.css">
+    <link rel="stylesheet" href="./public/admin/css/auth-editorial.css?v=20261112">
+<link rel="stylesheet" href="./public/css/laravel-demo.css">
+</head>
+<body>
+    <section class="brand-panel" aria-label="SNOWA">
+        <a class="brand" href="./index.html" aria-label="SNOWA · về trang chủ">
+            <img src="./public/admin/images/logo.webp" alt="SNOWA · Fresh Moments Cafe">
+        </a>
+        <div class="brand-copy">
+            <span class="eyebrow">Không gian dành cho đội ngũ</span>
+            <h1>Mỗi ngày làm việc, <span>một trải nghiệm tốt hơn.</span></h1>
+            <p>Đăng nhập để tiếp tục quản lý đơn hàng, ca làm và hoạt động tại cửa hàng SNOWA.</p>
+        </div>
+        <div class="brand-note">
+            <i class="fa-solid fa-leaf" aria-hidden="true"></i>
+            <span>Fresh moments, every day</span>
+        </div>
+    </section>
+    <main class="form-side">
+        <div class="login-card">
+            <a class="mobile-brand" href="./index.html"><i class="fa-solid fa-leaf" aria-hidden="true"></i><span>SNOWA</span></a>
+            <div class="login-heading">
+                <span class="eyebrow">Cổng nhân viên</span>
+                <h2>Chào mừng trở lại</h2>
+                <p>Nhập thông tin tài khoản do quản lý cửa hàng cấp.</p>
+            </div>
+                
+    <form id="employee-login" method="POST" action="./login.html">
+        <input type="hidden" name="_token" value="demo-only" autocomplete="off">
+        <div class="field">
+            <label for="employee-email">Email nhân viên</label>
+            <div class="input-wrap">
+                <i class="fa-regular fa-user" aria-hidden="true"></i>
+                <input id="employee-email" name="email" type="email" value=""
+                    autocomplete="username" placeholder="Ví dụ: nhanvien@snowa.vn" maxlength="255"
+                    required autofocus >
+            </div>
+                    </div>
+
+        <div class="field">
+            <label for="employee-password">Mật khẩu</label>
+            <div class="input-wrap">
+                <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                <input id="employee-password" name="password" type="password" autocomplete="current-password"
+                    placeholder="Nhập mật khẩu của bạn" required
+                    >
+                <button class="reveal" type="button" aria-label="Hiện mật khẩu" aria-pressed="false" aria-controls="employee-password">
+                    <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                </button>
+            </div>
+                    </div>
+
+        <div class="form-options">
+            <label class="remember" for="remember">
+                <input id="remember" type="checkbox" name="remember" value="1"                     >
+                Ghi nhớ tài khoản
+            </label>
+            <button class="text-button" id="forgot-password" type="button" aria-controls="login-message">Quên mật khẩu?</button>
+        </div>
+        
+        <button class="submit" type="submit">
+            <span data-submit-label>Đăng nhập</span>
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </button>
+        <div class="message" id="login-message" role="status" aria-live="polite" hidden></div>
+    </form>
+
+    <div class="divider">Hỗ trợ đăng nhập</div>
+    <a class="back-link" href="mailto:support@snowa.vn">
+        <i class="fa-regular fa-circle-question" aria-hidden="true"></i>
+        Liên hệ quản lý cửa hàng
+    </a>
+    <div class="security-note">
+        <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+        <span>Chỉ sử dụng tài khoản được cấp. Không chia sẻ mật khẩu hoặc lưu mật khẩu trên thiết bị dùng chung.</span>
+    </div>
+            <p class="copyright">© 2026 SNOWA · Fresh Moments Cafe</p>
+        </div>
+    </main>
+        <script src="./public/admin/js/login.js" defer></script>
+<span class="snowa-demo-label" title="Giao diện gốc Laravel · Dữ liệu mẫu">DEMO</span>
+</body>
+</html>

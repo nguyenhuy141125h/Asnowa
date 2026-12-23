@@ -38,6 +38,7 @@ body.page-promotions .promo-search input::placeholder { color: #a2aaa4; }
 body.page-promotions .promo-status-filter { padding: 0 12px; font: 700 12px 'Quicksand',Arial,sans-serif; }
 body.page-promotions .promo-cards { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
 body.page-promotions .promotion-card { --promo-color:#a95870; --promo-soft:#fbf0f3; position: relative; min-width: 0; overflow: hidden; padding: 18px 19px 0; border: 1px solid #e8e5e1; border-radius: 13px; background: linear-gradient(145deg,#fff 0%,#fff 76%,var(--promo-soft) 160%); transition: border-color .18s,box-shadow .18s,transform .18s; }
+body.page-promotions .promotion-cover { display: block; width: calc(100% + 38px); height: 154px; margin: -18px -19px 15px; object-fit: cover; background: #f2f0e9; }
 body.page-promotions .promotion-card:hover { transform: translateY(-2px); border-color: color-mix(in srgb,var(--promo-color) 35%,white); box-shadow: 0 10px 24px rgba(48,45,39,.08); }
 body.page-promotions .points-card { --promo-color:#7660a8; --promo-soft:#f1eef9; }
 body.page-promotions .birthday-card { --promo-color:#b87522; --promo-soft:#fff4e4; }
@@ -90,6 +91,7 @@ body.page-promotions .promotion-meta b { overflow: hidden; color: #4a5a4e; font-
   body.page-promotions .promo-status-filter { width: 100%; }
   body.page-promotions .promo-cards { grid-template-columns: 1fr; gap: 10px; }
   body.page-promotions .promotion-card { padding: 14px 13px 0; }
+  body.page-promotions .promotion-cover { width: calc(100% + 26px); height: 138px; margin: -14px -13px 13px; }
   body.page-promotions .promotion-main { margin: 13px 0; }
   body.page-promotions .promotion-main h3 { font-size: 14px; }
   body.page-promotions .promotion-meta { margin: 0 -13px; padding: 10px 13px; }

@@ -1,0 +1,70 @@
+.activity-page { max-width: 1580px; margin: 0 auto; padding: 34px 28px 60px; }
+.activity-heading { margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid #dce6dd; }
+.activity-eyebrow { color: #96621e; font-size: 12px; font-weight: 700; letter-spacing: .14em; }
+.activity-heading h1 { margin: 7px 0; color: #153d29; font-size: clamp(26px, 3vw, 34px); }
+.activity-heading p { margin: 0; color: #455f4c; }
+.activity-card { overflow: hidden; border: 1px solid #dce8de; border-radius: 18px; background: #fff; box-shadow: 0 10px 30px #183b2510; }
+body.page-activity-logs .activity-filters { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)) auto auto; align-items: end; gap: 12px; padding: 22px; border-bottom: 1px solid #e8eee9; }
+body.page-activity-logs .activity-filters label { display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; width: 100%; min-width: 0; color: #31543a; font-size: 14px; font-weight: 700; }
+body.page-activity-logs .activity-filters select,
+body.page-activity-logs .activity-filters input { box-sizing: border-box; width: 100%; min-width: 0; max-width: 100%; height: 42px; padding: 0 12px; border: 1px solid #d4e2d5 !important; border-radius: 10px !important; outline: none; background: #fff !important; color: #193d29 !important; font: 500 14px/1.2 "Quicksand", Arial, sans-serif !important; }
+body.page-activity-logs .activity-filters select {
+    display: flex;
+    align-items: center;
+    min-height: 42px;
+    padding-block: 0 !important;
+    line-height: normal !important;
+}
+body.page-activity-logs .activity-filters :is(select, input):focus { border-color: #428b59 !important; box-shadow: 0 0 0 3px #dbeee0; }
+body.page-activity-logs .activity-filters button,
+body.page-activity-logs .activity-filters > a { box-sizing: border-box; display: inline-grid; height: 42px; min-height: 42px; place-items: center; padding: 0 17px; border: 1px solid #1e6939; border-radius: 10px; background: #1e6939; color: #fff; font-weight: 700; text-decoration: none; white-space: nowrap; }
+body.page-activity-logs .activity-filters > a { border-color: #d4e2d5; background: #fff; color: #31543a; }
+.activity-table-wrap { overflow-x: auto; }
+.activity-table { width: 100%; min-width: 770px; border-collapse: collapse; text-align: left; }
+.activity-table th { padding: 15px 18px; background: #eff5f0; color: #365b41; font-size: 14px; }
+.activity-table td { padding: 15px 18px; border-top: 1px solid #e5ede6; color: #1e3d2b; font-size: 15px; font-weight: 500; vertical-align: top; }
+.activity-table td:nth-child(4) small { display: block; margin-top: 4px; color: #405e48; font-size: 13px; font-weight: 600; }
+.activity-time { white-space: nowrap; }
+.activity-action { display: inline-block; padding: 6px 10px; border-radius: 8px; font-weight: 700; }
+.activity-action-created { background: #e9f5ec; color: #236b3c; }
+.activity-action-updated { background: #e9f0fa; color: #426b98; }
+.activity-action-deleted { background: #fdebe8; color: #a53f34; }
+.activity-change summary { color: #155b31; cursor: pointer; font-weight: 700; }
+.activity-change div { margin-top: 12px; }
+.activity-change pre { max-width: 430px; margin: 6px 0 0; padding: 12px; overflow: auto; border-radius: 9px; background: #f5f8f5; color: #34503b; font: 12px/1.5 Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.activity-empty { padding: 45px 18px !important; text-align: center; color: #819085 !important; }
+body.page-activity-logs .activity-pagination { max-width:100%; padding:16px 22px; border-top:1px solid #e8eee9; }
+body.page-activity-logs .activity-pagination-nav { display:flex !important; align-items:center; justify-content:space-between; gap:14px 20px; min-width:0; }
+body.page-activity-logs .activity-pagination-summary { flex:0 1 auto; margin:0; color:#75877a; font-size:14px; line-height:1.5; white-space:normal; }
+body.page-activity-logs .activity-pagination-summary strong { color:#355b40; }
+body.page-activity-logs .activity-pagination-links { display:flex !important; flex:0 0 auto; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:6px; min-width:0; }
+body.page-activity-logs .activity-page-button,
+body.page-activity-logs .activity-page-number { display:inline-flex; align-items:center; justify-content:center; gap:7px; min-width:38px; height:38px; padding:0 11px; border:1px solid #d8e5da; border-radius:9px; background:#fff; color:#355b40; font-size:14px; font-weight:700; line-height:1; text-decoration:none; }
+body.page-activity-logs .activity-page-number.is-current { border-color:#216d43; background:#216d43; color:#fff; }
+body.page-activity-logs .activity-page-button:not(.is-disabled):hover,
+body.page-activity-logs .activity-page-number:not(.is-current):hover { border-color:#8dbb98; background:#f1f8f2; color:#1c6037; }
+body.page-activity-logs .activity-page-button.is-disabled { color:#a4b0a7; background:#f8faf8; cursor:not-allowed; }
+body.page-activity-logs .activity-page-ellipsis { padding:0 3px; color:#849187; }
+@media (max-width: 1200px) {
+    body.page-activity-logs .activity-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    body.page-activity-logs .activity-filters button,
+    body.page-activity-logs .activity-filters > a { grid-row: 3; }
+}
+@media (max-width: 700px) {
+    .activity-page { padding: 22px 14px 40px; }
+    body.page-activity-logs .activity-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 16px; }
+    body.page-activity-logs .activity-filters button,
+    body.page-activity-logs .activity-filters > a { grid-row: 4; }
+}
+@media (max-width: 420px) {
+    body.page-activity-logs .activity-filters { grid-template-columns: minmax(0, 1fr); }
+    body.page-activity-logs .activity-filters button { grid-row: 6; }
+    body.page-activity-logs .activity-filters > a { grid-row: 7; }
+}
+@media (max-width: 700px) {
+    body.page-activity-logs .activity-pagination { padding:14px; }
+    body.page-activity-logs .activity-pagination-nav { align-items:flex-start; flex-direction:column; }
+    body.page-activity-logs .activity-pagination-links { justify-content:flex-start; width:100%; }
+    body.page-activity-logs .activity-page-button,
+    body.page-activity-logs .activity-page-number { min-width:35px; height:36px; padding:0 8px; }
+}

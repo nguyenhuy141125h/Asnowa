@@ -1,0 +1,289 @@
+/* Menu introduction: keep the copy and image in one balanced viewport. */
+.menu-catalog .catalog-hero {
+    padding: 0;
+}
+
+.menu-catalog .catalog-hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+    align-items: center;
+    gap: clamp(32px, 4vw, 66px);
+    width: min(1160px, 84%);
+    margin-inline: auto;
+    padding-block: 42px;
+}
+
+.menu-catalog .catalog-hero-copy {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+}
+
+.menu-catalog .catalog-hero-copy h1 {
+    max-width: 520px;
+    margin: 0 0 18px;
+    font-size: clamp(36px, 3.2vw, 48px);
+    line-height: 1.15;
+    letter-spacing: -0.045em;
+}
+
+.menu-catalog .catalog-hero-copy > p:not(.eyebrow) {
+    max-width: 450px;
+    margin: 0 0 23px;
+    font-size: 16px;
+    line-height: 1.65;
+}
+
+.menu-catalog .catalog-hero-photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.55;
+    margin: 0;
+    border-radius: 18px;
+    box-shadow: 0 16px 36px #34452b14;
+}
+
+.menu-catalog .catalog-hero-photo img {
+    object-position: center;
+}
+
+.menu-catalog .catalog-hero-photo figcaption strong {
+    font-size: clamp(17px, 1.6vw, 21px);
+    line-height: 1.3;
+}
+
+.menu-catalog .catalog-wrap {
+    padding-top: 32px;
+}
+
+/* Product cards for the public menu. Keep these rules local to this page. */
+.menu-catalog .catalog-grid,
+.menu-catalog .catalog-grid-single {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.menu-catalog .catalog-group {
+    padding-block: 32px 36px;
+}
+
+.menu-catalog .catalog-group-heading {
+    margin-bottom: 20px;
+}
+
+.menu-catalog .catalog-card {
+    border-radius: 14px;
+    box-shadow: 0 4px 16px #34452b0d;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.menu-catalog .catalog-card:hover {
+    box-shadow: 0 12px 26px #34452b1c;
+    transform: translateY(-3px);
+}
+
+.menu-catalog .catalog-photo,
+.menu-catalog .catalog-grid-single .catalog-photo {
+    height: 178px;
+    flex: 0 0 178px;
+    border-radius: 0;
+}
+
+.menu-catalog .catalog-photo > img {
+    object-position: center;
+}
+
+.menu-catalog .catalog-view {
+    right: 10px;
+    bottom: 10px;
+    padding: 8px 12px;
+    font-size: 11px;
+}
+
+.menu-catalog .catalog-bestseller {
+    top: 8px;
+    left: 8px;
+    width: 68px;
+    height: 68px;
+}
+
+.menu-catalog .catalog-bestseller span {
+    font-size: 8px;
+}
+
+.menu-catalog .catalog-card-copy,
+.menu-catalog .catalog-grid-single .catalog-card-copy {
+    padding: 16px 16px 18px;
+}
+
+.menu-catalog .catalog-card-title {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 10px;
+    min-height: 0;
+}
+
+.menu-catalog .catalog-card-title > span {
+    min-width: 0;
+    gap: 5px;
+}
+
+.menu-catalog .catalog-card-title strong {
+    font-size: 17px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+body .menu-catalog .catalog-card-title em {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    justify-self: start;
+    width: fit-content;
+    padding: 4px 9px;
+    border: 1px solid #d9e4d1;
+    border-radius: 999px;
+    background: #eff4e9;
+    color: #38563d;
+    font-size: 13px !important;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+body .menu-catalog .catalog-card-title em::before {
+    width: 6px;
+    height: 6px;
+    flex: 0 0 6px;
+    border-radius: 50%;
+    background: #6d9465;
+    content: "";
+}
+
+body .menu-catalog .catalog-card-title b {
+    padding-top: 2px;
+    font-size: 15px !important;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+body .menu-catalog .catalog-desc {
+    min-height: 0;
+    margin-top: 11px;
+    font-size: 15px !important;
+    line-height: 1.5;
+}
+
+@media (max-width: 1100px) {
+    .menu-catalog .catalog-grid,
+    .menu-catalog .catalog-grid-single {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .menu-catalog .catalog-card-title {
+        grid-template-columns: 1fr;
+        gap: 7px;
+    }
+}
+
+@media (max-width: 900px) {
+    .menu-catalog .catalog-hero-inner {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 26px;
+        width: min(760px, 90%);
+        padding-block: 34px;
+    }
+
+    .menu-catalog .catalog-hero-copy {
+        text-align: center;
+    }
+
+    .menu-catalog .catalog-hero-copy h1,
+    .menu-catalog .catalog-hero-copy > p:not(.eyebrow) {
+        margin-inline: auto;
+    }
+
+    .menu-catalog .catalog-hero-copy h1 {
+        max-width: 650px;
+        font-size: clamp(34px, 5vw, 44px);
+    }
+
+    .menu-catalog .catalog-hero-photo {
+        height: clamp(235px, 38vw, 310px);
+        aspect-ratio: auto;
+    }
+}
+
+@media (max-width: 760px) {
+    .menu-catalog .catalog-hero-copy > p:not(.eyebrow) {
+        font-size: 14px;
+    }
+
+    .menu-catalog .catalog-wrap {
+        padding-top: 24px;
+    }
+
+    .menu-catalog .catalog-grid,
+    .menu-catalog .catalog-grid-single {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 14px;
+    }
+
+    .menu-catalog .catalog-photo,
+    .menu-catalog .catalog-grid-single .catalog-photo {
+        height: 158px;
+        flex-basis: 158px;
+    }
+
+    .menu-catalog .catalog-card-copy,
+    .menu-catalog .catalog-grid-single .catalog-card-copy {
+        padding: 13px;
+    }
+
+    .menu-catalog .catalog-card-title strong {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .menu-catalog .catalog-hero-inner {
+        gap: 22px;
+        padding-block: 28px;
+    }
+
+    .menu-catalog .catalog-hero-copy h1 {
+        font-size: clamp(30px, 8vw, 38px);
+    }
+
+    .menu-catalog .catalog-hero-copy > p:not(.eyebrow) {
+        margin-bottom: 18px;
+    }
+
+    .menu-catalog .catalog-hero-photo {
+        height: 240px;
+        border-radius: 14px;
+    }
+
+    .menu-catalog .catalog-grid,
+    .menu-catalog .catalog-grid-single {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 16px;
+    }
+
+    .menu-catalog .catalog-photo,
+    .menu-catalog .catalog-grid-single .catalog-photo {
+        height: 190px;
+        flex-basis: 190px;
+    }
+
+    .menu-catalog .catalog-card-title {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 10px;
+    }
+
+    .menu-catalog .catalog-card-title strong {
+        font-size: 17px;
+    }
+}

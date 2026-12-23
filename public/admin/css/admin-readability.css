@@ -1,0 +1,130 @@
+/* Readable type defaults for the full admin area. Loaded after page styles. */
+body:is([class^="page-"], .home-dashboard) .sidebar-label {
+    color: #d5e0d1 !important;
+    font-size: 12px !important;
+}
+
+body:is([class^="page-"], .home-dashboard) .nav-link {
+    font-size: 15px !important;
+}
+
+body:is([class^="page-"], .home-dashboard) .breadcrumb {
+    color: #657469;
+    font-size: 14px;
+}
+
+body:is([class^="page-"], .home-dashboard) .main-area :is(.page-content, .home-content) {
+    color: #2f4638;
+    font-size: 15px;
+}
+
+body:is([class^="page-"], .home-dashboard) .main-area :is(.page-content, .home-content) :is(p, label, .form-label) {
+    color: #405849;
+    font-size: max(14px, 1em);
+    line-height: 1.55;
+}
+
+body:is([class^="page-"], .home-dashboard) .main-area :is(.page-content, .home-content) small {
+    color: #637468;
+    font-size: max(13px, .95em) !important;
+    line-height: 1.45;
+}
+
+body:is([class^="page-"], .home-dashboard) .main-area :is(.page-content, .home-content) :is(th, td) {
+    font-size: max(13px, 1em) !important;
+}
+
+body:is([class^="page-"], .home-dashboard) .main-area :is(.page-content, .home-content) th {
+    color: #405a49;
+    font-weight: 700;
+}
+
+body:is([class^="page-"], .home-dashboard) .main-area :is(.page-content, .home-content) td {
+    color: #405548;
+}
+
+body:is([class^="page-"], .home-dashboard) .main-area :is(.page-content, .home-content) :is(input, select, textarea) {
+    color: #304a39;
+    font-size: max(14px, 1em) !important;
+}
+
+body:is([class^="page-"], .home-dashboard) .main-area :is(.page-content, .home-content) :is(input, select, textarea)::placeholder {
+    color: #718176;
+    opacity: 1;
+}
+
+/* Search bars already have an outer border; focus that border instead of drawing a second box on the input. */
+body :is(.inline-search, .pos-search, .staff-search, .topping-search, .pages-search) > input[type="search"] {
+    min-width: 0;
+    border: 0 !important;
+    border-radius: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+body :is(.inline-search, .pos-search, .staff-search, .topping-search, .pages-search) > input[type="search"]:focus {
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+}
+body :is(.inline-search, .pos-search, .staff-search, .topping-search, .pages-search):focus-within {
+    border-color: #4f9669 !important;
+    box-shadow: 0 0 0 3px rgba(51, 126, 75, .16) !important;
+}
+
+/* Keep stock figures and batch warnings legible throughout the inventory area. */
+body.page-inventory .main-area .page-content {
+    color: #213b2b;
+    font-weight: 500;
+}
+
+body.page-inventory .main-area .page-content :is(p, label, .form-label, dt) {
+    color: #3a5140;
+}
+
+body.page-inventory .main-area .page-content small:not(.inventory-expiry-badge) {
+    color: #4d6152;
+}
+
+body.page-inventory .main-area .page-content :is(th, td) {
+    color: #2c4734;
+    font-weight: 600;
+}
+
+body.page-inventory .main-area .page-content th {
+    color: #24422e;
+    font-weight: 750;
+}
+
+body.page-inventory .main-area .page-content :is(input, select, textarea):not(:disabled) {
+    color: #1d3929;
+}
+
+body.page-inventory .main-area .page-content :is(input, select, textarea)::placeholder {
+    color: #586b5c;
+}
+
+body.page-inventory .main-area .page-content :is(.data-table, .inventory-batches-wrap, .inventory-transactions-table, .receipt-table) a {
+    color: #155b34;
+    font-weight: 700;
+}
+
+body.page-inventory .main-area .page-content .inventory-expiry-badge.is-expired {
+    background: #fbe3dd;
+    color: #922f28;
+}
+
+body.page-inventory .main-area .page-content .inventory-expiry-badge.is-soon {
+    background: #ffefd1;
+    color: #85500f;
+}
+
+body.page-inventory .main-area .page-content .inventory-expiry-badge.is-valid {
+    background: #e4f3e8;
+    color: #1f6039;
+}
+
+body.page-inventory .main-area .page-content .inventory-expiry-badge.is-unknown {
+    background: #e9eeea;
+    color: #43584a;
+}

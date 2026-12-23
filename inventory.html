@@ -1,222 +1,449 @@
 <!doctype html>
 <html lang="vi">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>SNOWA · Kho hàng</title>
-        <link
-            rel="stylesheet"
-            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-        />
-        <link rel="stylesheet" href="./public/css/dashboard.css" />
-        <link rel="stylesheet" href="./public/css/pages.css" />
-        <link rel="stylesheet" href="./public/css/system-pages.css" />
-        <script defer src="./public/js/app.js"></script>
-        <link
-            rel="stylesheet"
-            href="./public/css/snowa-identity.css?v=20261105-management-forms-v2"
-        />
-        <link rel="stylesheet" href="./public/css/ui-refresh.css?v=20261109" />
-        <link
-            href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap"
-            rel="stylesheet"
-        />
-    <link rel="stylesheet" href="./public/css/page-heading.css?v=20261109" />
-        <link rel="stylesheet" href="./public/css/app-shell.css?v=20261109-v4" />
-            <link rel="stylesheet" href="./public/css/readable-type.css?v=20261109-v1" />
-            <link rel="stylesheet" href="./public/css/inventory.css?v=20261109-receipt-v1" />
-      <link rel="stylesheet" href="./public/css/module-themes.css?v=20261109-v3" />
+<head>
+<script>window.snowaDemoSource="/admin/inventory";window.snowaAssetBase='./public/admin';window.snowaRoutes={"index.html":"./index.html","sales.html":"./sales.html","orders.html":"./orders.html","order-detail.html":"./order-detail.html","reports.html":"./reports.html","products.html":"./products.html","create-product.html":"./create-product.html","product-categories.html":"./product-categories.html","create-category.html":"./create-category.html","toppings.html":"./toppings.html","create-topping.html":"./create-topping.html","inventory.html":"./inventory.html","create-inventory.html":"./create-inventory.html","inventory-alerts.html":"./inventory-alerts.html","inventory-receipt.html":"./inventory-receipt.html","inventory-receipts.html":"./inventory-receipts.html","inventory-issue.html":"./inventory-issue.html","inventory-transactions.html":"./inventory-transactions.html","customers.html":"./customers.html","promotions-admin.html":"./promotions-admin.html","create-promotion.html":"./create-promotion.html","staff.html":"./staff.html","create-staff.html":"./create-staff.html","managers.html":"./managers.html","team.html":"./team.html","roles.html":"./roles.html","create-role.html":"./create-role.html","pages.html":"./pages.html","create-page.html":"./create-page.html","contacts.html":"./contacts.html","activity-logs.html":"./activity-logs.html","settings.html":"./settings.html","profile.html":"./profile.html","login.html":"./login.html","edit-product.html":"./edit-product.html","edit-category.html":"./edit-category.html","edit-staff.html":"./edit-staff.html","edit-topping.html":"./edit-topping.html","edit-role.html":"./edit-role.html","edit-page.html":"./edit-page.html","inventory-detail.html":"./inventory-detail.html","promotion-detail.html":"./promotion-detail.html"};</script>
+<script src="./public/js/laravel-demo-data.js"></script>
+<script src="./public/js/laravel-demo.js"></script>
 
-        <link rel="stylesheet" href="./public/css/reference-palette.css?v=20261109-v6" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#103c25">
+    <title>SNOWA · Kho hàng</title>
+    <link rel="icon" type="image/png" href="./public/admin/images/favicon.png">
+    
+    
+    <link href="./public/vendor/fonts.css" rel="stylesheet">
+    <link rel="stylesheet" href="./public/vendor/fontawesome/css/all.min.css">
+    
+    <link rel="stylesheet" href="./public/admin/css/admin-common.css?v=20261214-select-opens-down-v2">
+    <link rel="stylesheet" href="./public/admin/css/inventory.css?v=20261209-alerts-link-v2"><link rel="stylesheet" href="./public/admin/css/list-row-edit.css?v=20261203-v1">    <link rel="stylesheet" href="./public/admin/css/admin-readability.css?v=20261209-search-focus-v2">
+    <link rel="stylesheet" href="./public/admin/css/mobile-responsive.css?v=20261203-helpdesk-drawer-v2">
+<link rel="stylesheet" href="./public/css/laravel-demo.css">
 </head>
-    <body class="page-inventory">
-        <div class="dashboard-shell">
-            <aside class="sidebar">
-                <a class="brand" href="index.html"
-                    ><img
-                        class="brand-logo"
-                        src="./public/image/logo.webp"
-                        alt="SNOWA · Fresh Moments Cafe"
-                /></a>
-                <div class="sidebar-label">QUẢN LÝ CỬA HÀNG</div>
-                <nav class="side-nav">
-                    <a class="nav-link" href="index.html"
-                        ><i class="fa-solid fa-chart-pie"></i
-                        ><span>Tổng quan</span></a
-                    ><a class="nav-link" href="sales.html"
-                        ><i class="fa-solid fa-cash-register"></i
-                        ><span>Bán hàng (POS)</span></a
-                    ><a class="nav-link" href="orders.html"
-                        ><i class="fa-solid fa-receipt"></i
-                        ><span>Đơn hàng</span></a
-                    ><a class="nav-link" href="tables.html"
-                        ><i class="fa-solid fa-table-cells-large"></i
-                        ><span>Sơ đồ bàn</span></a
-                    ><a class="nav-link" href="products.html"
-                        ><i class="fa-solid fa-mug-hot"></i
-                        ><span>Sản phẩm</span></a
-                    ><a class="nav-link" href="product-categories.html"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span>Danh mục sản phẩm</span></a><a class="nav-link active" href="inventory.html"
-                        ><i class="fa-solid fa-boxes-stacked"></i
-                        ><span>Kho hàng</span></a
-                    ><a class="nav-link" href="customers.html"
-                        ><i class="fa-solid fa-users"></i
-                        ><span>Khách hàng</span></a
-                    ><a class="nav-link" href="promotions-admin.html"
-                        ><i class="fa-solid fa-tags"></i
-                        ><span>Khuyến mãi</span></a
-                    ><a class="nav-link" href="reports.html"
-                        ><i class="fa-solid fa-chart-column"></i
-                        ><span>Báo cáo</span></a
-                    ><a class="nav-link" href="staff.html"
-                        ><i class="fa-solid fa-user-group"></i
-                        ><span>Nhân viên</span></a
-                    ><a class="nav-link" href="settings.html"
-                        ><i class="fa-solid fa-gear"></i><span>Cài đặt</span></a
-                    >
-                </nav>
-                <div class="sidebar-bottom">
-                    <span>Fresh moments, every day</span>
-                </div>
-            </aside>
-            <main class="main-area">
-                <header class="topbar">
-                    <span class="breadcrumb"
-                        >Quản lý cửa hàng　›　<strong>Kho hàng</strong></span
-                    >
-                    <div class="topbar-actions">
-                        <span class="store-open"
-                            ><i class="fa-solid fa-circle"></i> Cửa hàng đang
-                            mở</span
-                        ><button class="icon-button" aria-label="Thông báo">
-                            <i class="fa-regular fa-bell"></i>
-                        </button>
-                        <div class="admin-profile">
-                            <span class="avatar">A</span
-                            ><span
-                                ><strong>Quản trị viên</strong
-                                ><small>SNOWA Cafe</small></span
-                            >
-                        </div>
-                    </div>
-                </header>
-                <div class="page-content">
-                    <div class="page-heading app-page-heading">
-                        <div>
-                            
-                            </h1>
-                            <p>
-                                Quản lý kho hàng tại quán, cập nhật hoạt động
-                                trong ngày.
-                            </p>
-                        </div>
-                        <a
-                            class="button-primary"
-                            href="inventory-receipt.html"
-                            ><i class="fa-solid fa-arrow-down-to-line"></i> Tạo phiếu nhập</a
-                        >
-                    </div>
-                    <section class="page-kpis">
-                        <div class="page-kpi">
-                            <small>Nguyên liệu</small><strong>124</strong>
-                        </div>
-                        <div class="page-kpi">
-                            <small>Sắp hết hàng</small
-                            ><strong style="color: #b27432">8</strong>
-                        </div>
-                        <div class="page-kpi">
-                            <small>Đã hết hàng</small
-                            ><strong style="color: #bd503b">2</strong>
-                        </div>
-                        <div class="page-kpi">
-                            <small>Phiếu nhập hôm nay</small><strong>6</strong>
-                        </div>
-                    </section>
-                    <div class="inventory-stock-toolbar">
-                        <div>
-                            <h2>Tồn nguyên liệu</h2>
-                            <p>Số lượng hiện có và mức định mức cần duy trì.</p>
-                        </div>
-                        <label class="inline-search"
-                            ><i class="fa-solid fa-magnifying-glass"></i
-                            ><input placeholder="Tìm nguyên liệu..."
-                        /></label>
-                    </div>
-                    <section class="panel data-panel">
-                        <table class="data-table">
-                            <thead>
-                                <tr>
-                                    <th>Nguyên liệu</th>
-                                    <th>Đơn vị</th>
-                                    <th>Tồn kho</th>
-                                    <th>Định mức</th>
-                                    <th>Trạng thái</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>
-                                        Bột matcha
-                                    </td>
-                                    <td>Kg</td>
-                                    <td>1,2</td>
-                                    <td>0,5</td>
-                                    <td>
-                                        <span class="status-pill">Đủ hàng</span>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        Sữa tươi
-                                    </td>
-                                    <td>Lít</td>
-                                    <td>18</td>
-                                    <td>10</td>
-                                    <td>
-                                        <span class="status-pill">Đủ hàng</span>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        Đào ngâm
-                                    </td>
-                                    <td>Hũ</td>
-                                    <td>5</td>
-                                    <td>5</td>
-                                    <td>
-                                        <span class="status-pill warn"
-                                            >Sắp hết</span
-                                        >
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        Trân châu đen
-                                    </td>
-                                    <td>Kg</td>
-                                    <td>2</td>
-                                    <td>3</td>
-                                    <td>
-                                        <span class="status-pill warn"
-                                            >Sắp hết</span
-                                        >
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        Đường
-                                    </td>
-                                    <td>Kg</td>
-                                    <td>20</td>
-                                    <td>5</td>
-                                    <td>
-                                        <span class="status-pill">Đủ hàng</span>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </section>
-                </div>
-            </main>
+<body class="page-inventory">
+    <div class="dashboard-shell ">
+        <aside class="sidebar" id="admin-sidebar" aria-label="Menu quản lý cửa hàng">
+    <button class="sidebar-drawer-close" type="button" data-sidebar-close aria-label="Đóng menu điều hướng" title="Đóng menu">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+    <a class="brand" href="./index.html" aria-label="SNOWA trang chủ">
+        <img class="brand-logo" src="./public/admin/images/logo.webp" alt="SNOWA · Fresh Moments Cafe">
+    </a>
+
+    <div class="sidebar-label">QUẢN LÝ CỬA HÀNG</div>
+
+    <nav class="side-nav" aria-label="Điều hướng chính">
+                <a class="nav-link "
+            href="./index.html" title="Tổng quan"
+            >
+            <i class="fa-solid fa-chart-pie" aria-hidden="true"></i>
+            <span>Tổng quan</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./sales.html" title="Bán hàng (POS)"
+            >
+            <i class="fa-solid fa-cash-register" aria-hidden="true"></i>
+            <span>Bán hàng (POS)</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./orders.html" title="Đơn hàng"
+            >
+            <i class="fa-solid fa-receipt" aria-hidden="true"></i>
+            <span>Đơn hàng</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./reports.html" title="Báo cáo"
+            >
+            <i class="fa-solid fa-chart-column" aria-hidden="true"></i>
+            <span>Báo cáo</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./products.html" title="Sản phẩm"
+            >
+            <i class="fa-solid fa-mug-hot" aria-hidden="true"></i>
+            <span>Sản phẩm</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./product-categories.html" title="Danh mục sản phẩm"
+            >
+            <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+            <span>Danh mục sản phẩm</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./toppings.html" title="Topping"
+            >
+            <i class="fa-solid fa-ice-cream" aria-hidden="true"></i>
+            <span>Topping</span>
+        </a>
+        
+                <a class="nav-link active"
+            href="./inventory.html" title="Kho hàng"
+             aria-current="page" >
+            <i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i>
+            <span>Kho hàng</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./customers.html" title="Khách hàng"
+            >
+            <i class="fa-solid fa-users" aria-hidden="true"></i>
+            <span>Khách hàng</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./promotions-admin.html" title="Khuyến mãi"
+            >
+            <i class="fa-solid fa-tags" aria-hidden="true"></i>
+            <span>Khuyến mãi</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./contacts.html" title="Liên hệ từ khách"
+            >
+            <i class="fa-solid fa-envelope-open-text" aria-hidden="true"></i>
+            <span>Liên hệ</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./pages.html" title="Bài viết"
+            >
+            <i class="fa-solid fa-newspaper" aria-hidden="true"></i>
+            <span>Bài viết</span>
+        </a>
+        
+                        <details class="nav-group" >
+            <summary class="nav-link nav-group-toggle " >
+                <i class="fa-solid fa-people-group" aria-hidden="true"></i>
+                <span>Đội ngũ</span>
+                <i class="fa-solid fa-chevron-down nav-group-chevron" aria-hidden="true"></i>
+            </summary>
+            <div class="nav-submenu">
+                <a class="" href="./staff.html?team=employees">Nhân viên</a>
+                <a class="" href="./managers.html">Quản lý</a>
+            </div>
+        </details>
+        
+                <a class="nav-link "
+            href="./activity-logs.html" title="Lịch sử thao tác"
+            >
+            <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+            <span>Lịch sử thao tác</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./settings.html" title="Cài đặt"
+            >
+            <i class="fa-solid fa-gear" aria-hidden="true"></i>
+            <span>Cài đặt</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./roles.html" title="Phân quyền"
+            >
+            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+            <span>Phân quyền</span>
+        </a>
+        
+        <a class="nav-link "
+            href="./profile.html" title="Thông tin cá nhân"
+            >
+            <i class="fa-solid fa-user-circle" aria-hidden="true"></i>
+            <span>Thông tin cá nhân</span>
+        </a>
+    </nav>
+
+    <footer class="sidebar-bottom">
+    <span>Fresh moments, every day</span>
+</footer>
+</aside>
+        <button class="sidebar-overlay" type="button" data-sidebar-overlay aria-label="Đóng menu điều hướng" hidden></button>
+        <main class="main-area">
+            <header class="topbar">
+    <button class="sidebar-toggle" type="button" data-sidebar-toggle aria-controls="admin-sidebar" aria-expanded="false" aria-label="Mở menu điều hướng" title="Mở menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+    </button>
+            <span class="breadcrumb">
+            <a href="./index.html">Quản lý cửa hàng</a>
+            <span aria-hidden="true">›</span>
+            <strong>Kho hàng</strong>
+        </span>
+    
+    <div class="topbar-actions">
+        <a class="admin-profile" href="./profile.html" aria-label="Thông tin cá nhân của Quản trị viên">
+                            <span class="avatar" aria-hidden="true">Q</span>
+                        <span class="admin-profile-copy">
+                <strong>Quản trị viên</strong>
+                <small>SNOWA Cafe</small>
+            </span>
+        </a>
+
+        <form class="topbar-logout-form" method="POST" action="./demo-api/admin/logout" data-server-form>
+            <input type="hidden" name="_token" value="demo-only" autocomplete="off">            <button class="topbar-logout-button" type="submit" aria-label="Đăng xuất" title="Đăng xuất">
+                <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
+                <span>Đăng xuất</span>
+            </button>
+        </form>
+    </div>
+</header>
+                            <div class="page-content">
+    <div class="page-heading app-page-heading">
+        <div><h1><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i> Kho hàng</h1><p>Theo dõi nguyên liệu, tồn kho và các lần nhập xuất.</p></div>
+        <div class="inventory-heading-actions">
+            <a class="button-light inventory-alerts-link" href="./inventory-alerts.html"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Cảnh báo kho</a>
+            <a class="button-light" href="./create-inventory.html"><i class="fa-solid fa-plus" aria-hidden="true"></i> Thêm nguyên liệu</a>
+            <a class="button-light" href="./inventory-receipts.html">Phiếu nhập</a>
+            <a class="button-light" href="./inventory-transactions.html">Lịch sử kho</a>
+            <a class="button-light" href="./inventory-issue.html">Ghi nhận xuất kho</a>
+            <a class="button-primary" href="./inventory-receipt.html">Tạo phiếu nhập</a>
         </div>
-    </body>
+    </div>
+            <section class="page-kpis">
+        <div class="page-kpi"><small>Nguyên liệu hoạt động</small><strong>9</strong></div>
+        <div class="page-kpi"><small>Sắp hết hàng</small><strong>2</strong></div>
+        <div class="page-kpi"><small>Đã hết hàng</small><strong>2</strong></div>
+        <div class="page-kpi"><small>Phiếu nhập hôm nay</small><strong>2</strong></div>
+    </section>
+    <div class="inventory-stock-toolbar">
+        <div><h2>Tồn nguyên liệu</h2><p>Số lượng hiện có và ngưỡng cảnh báo.</p></div>
+        <form class="inline-search" method="GET" action="./inventory.html" data-server-form data-ajax-filter data-ajax-search><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" name="q" value="" placeholder="Tìm nguyên liệu..."></form>
+    </div>
+    <div data-ajax-results data-ajax-url="./inventory.html">
+    <section class="panel data-panel">
+        <table class="data-table">
+            <thead><tr><th>Nguy&#234;n li&#7879;u</th><th>&#272;&#417;n v&#7883;</th><th>T&#7891;n kho</th><th>&#272;&#7883;nh m&#7913;c</th><th>H&#7841;n g&#7847;n nh&#7845;t</th><th>L&#244; h&#7871;t h&#7841;n</th><th>Tr&#7841;ng th&#225;i</th><th>Thao t&#225;c</th></tr></thead>
+            <tbody>
+                                                                                            <tr data-inventory-row data-inventory-id="9">
+                                                                                <td><a class="inventory-row-primary-link" href="./demo-snapshots/inventory-9.html">Pudding trứng</a></td><td>phần</td><td>0</td><td>0</td>
+                    <td>
+                                                    <span>—</span>
+                                            </td>
+                    <td><span class="inventory-expiry-badge is-valid">Kh&#244;ng c&#243;</span></td>
+                    <td><span class="status-pill danger">Hết hàng</span></td>
+                    <td><div class="inventory-row-actions"><a class="inventory-action-button" href="./demo-snapshots/inventory-9.html"><i class="fa-regular fa-eye" aria-hidden="true"></i><span>Chi tiết</span></a><div class="admin-status-control is-compact" data-status-control data-active="1"
+    data-active-label="Đang theo dõi" data-inactive-label="Đã ngưng"
+    data-deactivate-label="Ngưng theo dõi" data-activate-label="Kích hoạt"
+    data-active-icon="fa-circle-check" data-inactive-icon="fa-circle-pause">
+        <form method="POST" action="./demo-api/admin/status/inventory/9" data-ajax-status>
+        <input type="hidden" name="_token" value="demo-only" autocomplete="off">        <input type="hidden" name="_method" value="PATCH">        <button class="admin-status-badge is-clickable is-active" type="submit"
+            data-status-indicator data-status-button
+                        aria-label="Đang theo dõi. Nhấn để ngưng theo dõi"
+            title="Ngưng theo dõi">
+            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+            <span data-status-label>Đang theo dõi</span>
+        </button>
+    </form>
+        <span class="admin-status-feedback" data-status-feedback role="status" aria-live="polite"></span>
+</div>
+</div></td>
+                </tr>
+                                                                                            <tr data-inventory-row data-inventory-id="8">
+                                                                                <td><a class="inventory-row-primary-link" href="./demo-snapshots/inventory-8.html">Kem cheese</a></td><td>g</td><td>0</td><td>13.000</td>
+                    <td>
+                                                    <span>—</span>
+                                            </td>
+                    <td><span class="inventory-expiry-badge is-valid">Kh&#244;ng c&#243;</span></td>
+                    <td><span class="status-pill danger">Hết hàng</span></td>
+                    <td><div class="inventory-row-actions"><a class="inventory-action-button" href="./demo-snapshots/inventory-8.html"><i class="fa-regular fa-eye" aria-hidden="true"></i><span>Chi tiết</span></a><div class="admin-status-control is-compact" data-status-control data-active="1"
+    data-active-label="Đang theo dõi" data-inactive-label="Đã ngưng"
+    data-deactivate-label="Ngưng theo dõi" data-activate-label="Kích hoạt"
+    data-active-icon="fa-circle-check" data-inactive-icon="fa-circle-pause">
+        <form method="POST" action="./demo-api/admin/status/inventory/8" data-ajax-status>
+        <input type="hidden" name="_token" value="demo-only" autocomplete="off">        <input type="hidden" name="_method" value="PATCH">        <button class="admin-status-badge is-clickable is-active" type="submit"
+            data-status-indicator data-status-button
+                        aria-label="Đang theo dõi. Nhấn để ngưng theo dõi"
+            title="Ngưng theo dõi">
+            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+            <span data-status-label>Đang theo dõi</span>
+        </button>
+    </form>
+        <span class="admin-status-feedback" data-status-feedback role="status" aria-live="polite"></span>
+</div>
+</div></td>
+                </tr>
+                                                                                            <tr data-inventory-row data-inventory-id="7">
+                                                                                <td><a class="inventory-row-primary-link" href="./demo-snapshots/inventory-7.html">Thạch đào</a></td><td>g</td><td>850</td><td>900</td>
+                    <td>
+                                                    <span>—</span>
+                                            </td>
+                    <td><span class="inventory-expiry-badge is-valid">Kh&#244;ng c&#243;</span></td>
+                    <td><span class="status-pill warn">Sắp hết</span></td>
+                    <td><div class="inventory-row-actions"><a class="inventory-action-button" href="./demo-snapshots/inventory-7.html"><i class="fa-regular fa-eye" aria-hidden="true"></i><span>Chi tiết</span></a><div class="admin-status-control is-compact" data-status-control data-active="1"
+    data-active-label="Đang theo dõi" data-inactive-label="Đã ngưng"
+    data-deactivate-label="Ngưng theo dõi" data-activate-label="Kích hoạt"
+    data-active-icon="fa-circle-check" data-inactive-icon="fa-circle-pause">
+        <form method="POST" action="./demo-api/admin/status/inventory/7" data-ajax-status>
+        <input type="hidden" name="_token" value="demo-only" autocomplete="off">        <input type="hidden" name="_method" value="PATCH">        <button class="admin-status-badge is-clickable is-active" type="submit"
+            data-status-indicator data-status-button
+                        aria-label="Đang theo dõi. Nhấn để ngưng theo dõi"
+            title="Ngưng theo dõi">
+            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+            <span data-status-label>Đang theo dõi</span>
+        </button>
+    </form>
+        <span class="admin-status-feedback" data-status-feedback role="status" aria-live="polite"></span>
+</div>
+</div></td>
+                </tr>
+                                                                                            <tr data-inventory-row data-inventory-id="6">
+                                                                                <td><a class="inventory-row-primary-link" href="./demo-snapshots/inventory-6.html">Trân châu đen</a></td><td>g</td><td>750</td><td>800</td>
+                    <td>
+                                                    <span>—</span>
+                                            </td>
+                    <td><span class="inventory-expiry-badge is-valid">Kh&#244;ng c&#243;</span></td>
+                    <td><span class="status-pill warn">Sắp hết</span></td>
+                    <td><div class="inventory-row-actions"><a class="inventory-action-button" href="./demo-snapshots/inventory-6.html"><i class="fa-regular fa-eye" aria-hidden="true"></i><span>Chi tiết</span></a><div class="admin-status-control is-compact" data-status-control data-active="1"
+    data-active-label="Đang theo dõi" data-inactive-label="Đã ngưng"
+    data-deactivate-label="Ngưng theo dõi" data-activate-label="Kích hoạt"
+    data-active-icon="fa-circle-check" data-inactive-icon="fa-circle-pause">
+        <form method="POST" action="./demo-api/admin/status/inventory/6" data-ajax-status>
+        <input type="hidden" name="_token" value="demo-only" autocomplete="off">        <input type="hidden" name="_method" value="PATCH">        <button class="admin-status-badge is-clickable is-active" type="submit"
+            data-status-indicator data-status-button
+                        aria-label="Đang theo dõi. Nhấn để ngưng theo dõi"
+            title="Ngưng theo dõi">
+            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+            <span data-status-label>Đang theo dõi</span>
+        </button>
+    </form>
+        <span class="admin-status-feedback" data-status-feedback role="status" aria-live="polite"></span>
+</div>
+</div></td>
+                </tr>
+                                                                                            <tr data-inventory-row data-inventory-id="5">
+                                                                                <td><a class="inventory-row-primary-link" href="./demo-snapshots/inventory-5.html">Xoài tươi</a></td><td>g</td><td>3.000</td><td>1.000</td>
+                    <td>
+                                                    <span>—</span>
+                                            </td>
+                    <td><span class="inventory-expiry-badge is-valid">Kh&#244;ng c&#243;</span></td>
+                    <td><span class="status-pill ">Đủ hàng</span></td>
+                    <td><div class="inventory-row-actions"><a class="inventory-action-button" href="./demo-snapshots/inventory-5.html"><i class="fa-regular fa-eye" aria-hidden="true"></i><span>Chi tiết</span></a><div class="admin-status-control is-compact" data-status-control data-active="1"
+    data-active-label="Đang theo dõi" data-inactive-label="Đã ngưng"
+    data-deactivate-label="Ngưng theo dõi" data-activate-label="Kích hoạt"
+    data-active-icon="fa-circle-check" data-inactive-icon="fa-circle-pause">
+        <form method="POST" action="./demo-api/admin/status/inventory/5" data-ajax-status>
+        <input type="hidden" name="_token" value="demo-only" autocomplete="off">        <input type="hidden" name="_method" value="PATCH">        <button class="admin-status-badge is-clickable is-active" type="submit"
+            data-status-indicator data-status-button
+                        aria-label="Đang theo dõi. Nhấn để ngưng theo dõi"
+            title="Ngưng theo dõi">
+            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+            <span data-status-label>Đang theo dõi</span>
+        </button>
+    </form>
+        <span class="admin-status-feedback" data-status-feedback role="status" aria-live="polite"></span>
+</div>
+</div></td>
+                </tr>
+                                                                                            <tr data-inventory-row data-inventory-id="4">
+                                                                                <td><a class="inventory-row-primary-link" href="./demo-snapshots/inventory-4.html">Đào ngâm</a></td><td>g</td><td>1.200</td><td>500</td>
+                    <td>
+                                                    <span>—</span>
+                                            </td>
+                    <td><span class="inventory-expiry-badge is-valid">Kh&#244;ng c&#243;</span></td>
+                    <td><span class="status-pill ">Đủ hàng</span></td>
+                    <td><div class="inventory-row-actions"><a class="inventory-action-button" href="./demo-snapshots/inventory-4.html"><i class="fa-regular fa-eye" aria-hidden="true"></i><span>Chi tiết</span></a><div class="admin-status-control is-compact" data-status-control data-active="1"
+    data-active-label="Đang theo dõi" data-inactive-label="Đã ngưng"
+    data-deactivate-label="Ngưng theo dõi" data-activate-label="Kích hoạt"
+    data-active-icon="fa-circle-check" data-inactive-icon="fa-circle-pause">
+        <form method="POST" action="./demo-api/admin/status/inventory/4" data-ajax-status>
+        <input type="hidden" name="_token" value="demo-only" autocomplete="off">        <input type="hidden" name="_method" value="PATCH">        <button class="admin-status-badge is-clickable is-active" type="submit"
+            data-status-indicator data-status-button
+                        aria-label="Đang theo dõi. Nhấn để ngưng theo dõi"
+            title="Ngưng theo dõi">
+            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+            <span data-status-label>Đang theo dõi</span>
+        </button>
+    </form>
+        <span class="admin-status-feedback" data-status-feedback role="status" aria-live="polite"></span>
+</div>
+</div></td>
+                </tr>
+                                                                                            <tr data-inventory-row data-inventory-id="3">
+                                                                                <td><a class="inventory-row-primary-link" href="./demo-snapshots/inventory-3.html">Cà phê rang xay</a></td><td>g</td><td>2.500</td><td>500</td>
+                    <td>
+                                                    <span>—</span>
+                                            </td>
+                    <td><span class="inventory-expiry-badge is-valid">Kh&#244;ng c&#243;</span></td>
+                    <td><span class="status-pill ">Đủ hàng</span></td>
+                    <td><div class="inventory-row-actions"><a class="inventory-action-button" href="./demo-snapshots/inventory-3.html"><i class="fa-regular fa-eye" aria-hidden="true"></i><span>Chi tiết</span></a><div class="admin-status-control is-compact" data-status-control data-active="1"
+    data-active-label="Đang theo dõi" data-inactive-label="Đã ngưng"
+    data-deactivate-label="Ngưng theo dõi" data-activate-label="Kích hoạt"
+    data-active-icon="fa-circle-check" data-inactive-icon="fa-circle-pause">
+        <form method="POST" action="./demo-api/admin/status/inventory/3" data-ajax-status>
+        <input type="hidden" name="_token" value="demo-only" autocomplete="off">        <input type="hidden" name="_method" value="PATCH">        <button class="admin-status-badge is-clickable is-active" type="submit"
+            data-status-indicator data-status-button
+                        aria-label="Đang theo dõi. Nhấn để ngưng theo dõi"
+            title="Ngưng theo dõi">
+            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+            <span data-status-label>Đang theo dõi</span>
+        </button>
+    </form>
+        <span class="admin-status-feedback" data-status-feedback role="status" aria-live="polite"></span>
+</div>
+</div></td>
+                </tr>
+                                                                                            <tr data-inventory-row data-inventory-id="2">
+                                                                                <td><a class="inventory-row-primary-link" href="./demo-snapshots/inventory-2.html">Bột matcha</a></td><td>g</td><td>2.000</td><td>500</td>
+                    <td>
+                                                    <span>—</span>
+                                            </td>
+                    <td><span class="inventory-expiry-badge is-valid">Kh&#244;ng c&#243;</span></td>
+                    <td><span class="status-pill ">Đủ hàng</span></td>
+                    <td><div class="inventory-row-actions"><a class="inventory-action-button" href="./demo-snapshots/inventory-2.html"><i class="fa-regular fa-eye" aria-hidden="true"></i><span>Chi tiết</span></a><div class="admin-status-control is-compact" data-status-control data-active="1"
+    data-active-label="Đang theo dõi" data-inactive-label="Đã ngưng"
+    data-deactivate-label="Ngưng theo dõi" data-activate-label="Kích hoạt"
+    data-active-icon="fa-circle-check" data-inactive-icon="fa-circle-pause">
+        <form method="POST" action="./demo-api/admin/status/inventory/2" data-ajax-status>
+        <input type="hidden" name="_token" value="demo-only" autocomplete="off">        <input type="hidden" name="_method" value="PATCH">        <button class="admin-status-badge is-clickable is-active" type="submit"
+            data-status-indicator data-status-button
+                        aria-label="Đang theo dõi. Nhấn để ngưng theo dõi"
+            title="Ngưng theo dõi">
+            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+            <span data-status-label>Đang theo dõi</span>
+        </button>
+    </form>
+        <span class="admin-status-feedback" data-status-feedback role="status" aria-live="polite"></span>
+</div>
+</div></td>
+                </tr>
+                                                                                            <tr data-inventory-row data-inventory-id="1">
+                                                                                <td><a class="inventory-row-primary-link" href="./inventory-detail.html">sửa tươi</a></td><td>ml</td><td>12.900</td><td>3.000</td>
+                    <td>
+                                                    <span>—</span>
+                                            </td>
+                    <td><span class="inventory-expiry-badge is-valid">Kh&#244;ng c&#243;</span></td>
+                    <td><span class="status-pill ">Đủ hàng</span></td>
+                    <td><div class="inventory-row-actions"><a class="inventory-action-button" href="./inventory-detail.html"><i class="fa-regular fa-eye" aria-hidden="true"></i><span>Chi tiết</span></a><div class="admin-status-control is-compact" data-status-control data-active="1"
+    data-active-label="Đang theo dõi" data-inactive-label="Đã ngưng"
+    data-deactivate-label="Ngưng theo dõi" data-activate-label="Kích hoạt"
+    data-active-icon="fa-circle-check" data-inactive-icon="fa-circle-pause">
+        <form method="POST" action="./demo-api/admin/status/inventory/1" data-ajax-status>
+        <input type="hidden" name="_token" value="demo-only" autocomplete="off">        <input type="hidden" name="_method" value="PATCH">        <button class="admin-status-badge is-clickable is-active" type="submit"
+            data-status-indicator data-status-button
+                        aria-label="Đang theo dõi. Nhấn để ngưng theo dõi"
+            title="Ngưng theo dõi">
+            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+            <span data-status-label>Đang theo dõi</span>
+        </button>
+    </form>
+        <span class="admin-status-feedback" data-status-feedback role="status" aria-live="polite"></span>
+</div>
+</div></td>
+                </tr>
+                        </tbody>
+        </table>
+    </section>
+    <div class="inventory-transactions-footer"><span>9 nguyên liệu</span></div>
+    </div>
+</div>
+                    </main>
+    </div>
+        <script defer src="./public/admin/js/ajax-filters.js?v=20261125-form-action-fix"></script>    <script src="./public/admin/js/interface.js?v=20261203-mobile-drawer-v1" defer></script>
+    <script src="./public/admin/js/status-toggle.js?v=20261214-login-access-v1" defer></script>
+<span class="snowa-demo-label" title="Giao diện gốc Laravel · Dữ liệu mẫu">DEMO</span>
+</body>
 </html>

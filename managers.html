@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<script>window.snowaDemoSource="/admin/staff?team=managers";window.snowaAssetBase='./public/admin';window.snowaRoutes={"index.html":"./index.html","sales.html":"./sales.html","orders.html":"./orders.html","order-detail.html":"./order-detail.html","reports.html":"./reports.html","products.html":"./products.html","create-product.html":"./create-product.html","product-categories.html":"./product-categories.html","create-category.html":"./create-category.html","toppings.html":"./toppings.html","create-topping.html":"./create-topping.html","inventory.html":"./inventory.html","create-inventory.html":"./create-inventory.html","inventory-alerts.html":"./inventory-alerts.html","inventory-receipt.html":"./inventory-receipt.html","inventory-receipts.html":"./inventory-receipts.html","inventory-issue.html":"./inventory-issue.html","inventory-transactions.html":"./inventory-transactions.html","customers.html":"./customers.html","promotions-admin.html":"./promotions-admin.html","create-promotion.html":"./create-promotion.html","staff.html":"./staff.html","create-staff.html":"./create-staff.html","managers.html":"./managers.html","team.html":"./team.html","roles.html":"./roles.html","create-role.html":"./create-role.html","pages.html":"./pages.html","create-page.html":"./create-page.html","contacts.html":"./contacts.html","activity-logs.html":"./activity-logs.html","settings.html":"./settings.html","profile.html":"./profile.html","login.html":"./login.html","edit-product.html":"./edit-product.html","edit-category.html":"./edit-category.html","edit-staff.html":"./edit-staff.html","edit-topping.html":"./edit-topping.html","edit-role.html":"./edit-role.html","edit-page.html":"./edit-page.html","inventory-detail.html":"./inventory-detail.html","promotion-detail.html":"./promotion-detail.html"};</script>
+<script src="./public/js/laravel-demo-data.js"></script>
+<script src="./public/js/laravel-demo.js"></script>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#103c25">
+    <title>SNOWA · Quản lý</title>
+    <link rel="icon" type="image/png" href="./public/admin/images/favicon.png">
+    
+    
+    <link href="./public/vendor/fonts.css" rel="stylesheet">
+    <link rel="stylesheet" href="./public/vendor/fontawesome/css/all.min.css">
+    
+    <link rel="stylesheet" href="./public/admin/css/admin-common.css?v=20261214-select-opens-down-v2">
+        <link rel="stylesheet" href="./public/admin/css/staff.css?v=20261126-toast-v1">
+    <link rel="stylesheet" href="./public/admin/css/staff-profile.css?v=20261214-status-clarity-v1">
+    <link rel="stylesheet" href="./public/admin/css/list-row-edit.css?v=20261203-v1">
+    <link rel="stylesheet" href="./public/admin/css/admin-readability.css?v=20261209-search-focus-v2">
+    <link rel="stylesheet" href="./public/admin/css/mobile-responsive.css?v=20261203-helpdesk-drawer-v2">
+<link rel="stylesheet" href="./public/css/laravel-demo.css">
+</head>
+<body class="page-staff staff-dashboard staff-roster-page">
+    <div class="dashboard-shell ">
+        <aside class="sidebar" id="admin-sidebar" aria-label="Menu quản lý cửa hàng">
+    <button class="sidebar-drawer-close" type="button" data-sidebar-close aria-label="Đóng menu điều hướng" title="Đóng menu">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+    <a class="brand" href="./index.html" aria-label="SNOWA trang chủ">
+        <img class="brand-logo" src="./public/admin/images/logo.webp" alt="SNOWA · Fresh Moments Cafe">
+    </a>
+
+    <div class="sidebar-label">QUẢN LÝ CỬA HÀNG</div>
+
+    <nav class="side-nav" aria-label="Điều hướng chính">
+                <a class="nav-link "
+            href="./index.html" title="Tổng quan"
+            >
+            <i class="fa-solid fa-chart-pie" aria-hidden="true"></i>
+            <span>Tổng quan</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./sales.html" title="Bán hàng (POS)"
+            >
+            <i class="fa-solid fa-cash-register" aria-hidden="true"></i>
+            <span>Bán hàng (POS)</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./orders.html" title="Đơn hàng"
+            >
+            <i class="fa-solid fa-receipt" aria-hidden="true"></i>
+            <span>Đơn hàng</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./reports.html" title="Báo cáo"
+            >
+            <i class="fa-solid fa-chart-column" aria-hidden="true"></i>
+            <span>Báo cáo</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./products.html" title="Sản phẩm"
+            >
+            <i class="fa-solid fa-mug-hot" aria-hidden="true"></i>
+            <span>Sản phẩm</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./product-categories.html" title="Danh mục sản phẩm"
+            >
+            <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+            <span>Danh mục sản phẩm</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./toppings.html" title="Topping"
+            >
+            <i class="fa-solid fa-ice-cream" aria-hidden="true"></i>
+            <span>Topping</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./inventory.html" title="Kho hàng"
+            >
+            <i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i>
+            <span>Kho hàng</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./customers.html" title="Khách hàng"
+            >
+            <i class="fa-solid fa-users" aria-hidden="true"></i>
+            <span>Khách hàng</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./promotions-admin.html" title="Khuyến mãi"
+            >
+            <i class="fa-solid fa-tags" aria-hidden="true"></i>
+            <span>Khuyến mãi</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./contacts.html" title="Liên hệ từ khách"
+            >
+            <i class="fa-solid fa-envelope-open-text" aria-hidden="true"></i>
+            <span>Liên hệ</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./pages.html" title="Bài viết"
+            >
+            <i class="fa-solid fa-newspaper" aria-hidden="true"></i>
+            <span>Bài viết</span>
+        </a>
+        
+                        <details class="nav-group"  open >
+            <summary class="nav-link nav-group-toggle active"  aria-current="page" >
+                <i class="fa-solid fa-people-group" aria-hidden="true"></i>
+                <span>Đội ngũ</span>
+                <i class="fa-solid fa-chevron-down nav-group-chevron" aria-hidden="true"></i>
+            </summary>
+            <div class="nav-submenu">
+                <a class="" href="./staff.html?team=employees">Nhân viên</a>
+                <a class="active" href="./managers.html">Quản lý</a>
+            </div>
+        </details>
+        
+                <a class="nav-link "
+            href="./activity-logs.html" title="Lịch sử thao tác"
+            >
+            <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+            <span>Lịch sử thao tác</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./settings.html" title="Cài đặt"
+            >
+            <i class="fa-solid fa-gear" aria-hidden="true"></i>
+            <span>Cài đặt</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./roles.html" title="Phân quyền"
+            >
+            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+            <span>Phân quyền</span>
+        </a>
+        
+        <a class="nav-link "
+            href="./profile.html" title="Thông tin cá nhân"
+            >
+            <i class="fa-solid fa-user-circle" aria-hidden="true"></i>
+            <span>Thông tin cá nhân</span>
+        </a>
+    </nav>
+
+    <footer class="sidebar-bottom">
+    <span>Fresh moments, every day</span>
+</footer>
+</aside>
+        <button class="sidebar-overlay" type="button" data-sidebar-overlay aria-label="Đóng menu điều hướng" hidden></button>
+        <main class="main-area">
+            <header class="topbar">
+    <button class="sidebar-toggle" type="button" data-sidebar-toggle aria-controls="admin-sidebar" aria-expanded="false" aria-label="Mở menu điều hướng" title="Mở menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+    </button>
+            <span class="breadcrumb">
+            <a href="./index.html">Quản lý cửa hàng</a>
+            <span aria-hidden="true">›</span>
+            <strong>Quản lý</strong>
+        </span>
+    
+    <div class="topbar-actions">
+        <a class="admin-profile" href="./profile.html" aria-label="Thông tin cá nhân của Quản trị viên">
+                            <span class="avatar" aria-hidden="true">Q</span>
+                        <span class="admin-profile-copy">
+                <strong>Quản trị viên</strong>
+                <small>SNOWA Cafe</small>
+            </span>
+        </a>
+
+        <form class="topbar-logout-form" method="POST" action="./demo-api/admin/logout" data-server-form>
+            <input type="hidden" name="_token" value="demo-only" autocomplete="off">            <button class="topbar-logout-button" type="submit" aria-label="Đăng xuất" title="Đăng xuất">
+                <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
+                <span>Đăng xuất</span>
+            </button>
+        </form>
+    </div>
+</header>
+                            <div class="page-content staff-content">
+    <div class="staff-title-row app-page-heading">
+        <div><h1><i class="fa-solid fa-user-group" aria-hidden="true"></i><span>Quản lý cửa hàng</span></h1><p>Danh sách nhân sự có vị trí quản lý.</p></div>
+        <a class="button-primary staff-add" href="./create-staff.html?team=managers&return_tab=roster"><i class="fa-solid fa-plus" aria-hidden="true"></i> Tạo quản lý</a>
+    </div>
+    <nav class="staff-team-switcher" aria-label="Phân loại đội ngũ">
+        <a class="" href="./staff.html?team=employees">Nhân viên</a>
+        <a class="is-active" href="./managers.html">Quản lý</a>
+        <a class="" href="./team.html">Tất cả</a>
+    </nav>
+    <div class="staff-team-summary" aria-label="Tóm tắt đội ngũ">
+        <strong>1 hồ sơ</strong><span>1 đang làm</span><span>0 thử việc</span><span>0 tạm nghỉ</span>
+    </div>
+    <div class="staff-layout">
+        <section class="staff-list-panel panel" aria-label="Danh sách nhân viên" data-ajax-results="staff-roster" data-ajax-group="staff-roster-group">
+            <form class="staff-filters" method="GET" action="./staff.html" data-server-form data-ajax-filter data-ajax-search data-ajax-change>
+                <input type="hidden" name="team" value="managers">
+                <label class="staff-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" name="q" value="" placeholder="Tìm tên, SĐT hoặc mã nhân viên..." aria-label="Tìm nhân viên"></label>
+                <label class="select-wrap"><select name="position" aria-label="Lọc theo vị trí"><option value="all">Tất cả vị trí</option><option value="Quản lý" >Quản lý</option></select></label>
+                <label class="select-wrap"><select name="status" aria-label="Lọc theo trạng thái nhân sự"><option value="all">Tất cả trạng thái</option><option value="working" >Đang làm</option><option value="probation" >Thử việc</option><option value="leave" >Tạm nghỉ</option></select></label>
+                <div class="staff-filter-actions"><button class="button-primary" type="submit">Lọc</button></div>
+            </form>
+            <div class="staff-table-scroll"><table class="staff-table data-table">
+                <thead><tr><th>Mã NV</th><th>Nhân viên</th><th>Vị trí</th><th>Trạng thái làm việc</th><th>Quyền đăng nhập</th><th>Thao tác</th></tr></thead>
+                <tbody>
+                                                        <tr class="selected">
+                        <td>NV0002</td>
+                        <td><a class="staff-person staff-row-primary-link" href="./edit-staff.html?q=&position=all&status=all&page=1&selected=2&team=managers&tab=roster"><span class="staff-avatar">N</span><span class="staff-person-copy"><b>Nguyễn Minh Anh</b><small>0930000001</small></span></a></td>
+                        <td><span class="role-pill">Quản lý</span></td>
+
+                        <td><span class="status-pill is-working">Đang làm</span></td>
+                        <td><div class="admin-status-control staff-login-access" data-status-control data-active="1"
+    data-active-label="Được đăng nhập" data-inactive-label="Đã khóa"
+    data-deactivate-label="Khóa tài khoản" data-activate-label="Mở khóa tài khoản"
+    data-active-icon="fa-lock-open" data-inactive-icon="fa-lock">
+        <form method="POST" action="./demo-api/admin/staff/2/login-access" data-ajax-status>
+        <input type="hidden" name="_token" value="demo-only" autocomplete="off">        <input type="hidden" name="_method" value="PATCH">        <button class="admin-status-badge is-clickable is-active" type="submit"
+            data-status-indicator data-status-button
+                        aria-label="Được đăng nhập. Nhấn để khóa tài khoản"
+            title="Khóa tài khoản">
+            <i class="fa-solid fa-lock-open" aria-hidden="true"></i>
+            <span data-status-label>Được đăng nhập</span>
+        </button>
+    </form>
+        <span class="admin-status-feedback" data-status-feedback role="status" aria-live="polite"></span>
+</div>
+</td>
+                        <td><div class="staff-row-actions"><a class="staff-edit-link" href="./edit-staff.html?q=&position=all&status=all&page=1&selected=2&team=managers&tab=roster" aria-label="Sửa Nguyễn Minh Anh"><i class="fa-solid fa-pen" aria-hidden="true"></i> Sửa</a></div></td>
+                    </tr>
+                                </tbody>
+            </table></div>
+            <div class="staff-list-footer"><span>Hiển thị 1 / 1 nhân viên</span></div>
+        </section>
+
+        <aside class="staff-detail panel" aria-label="Chi tiết nhân viên" data-ajax-results="staff-detail" data-ajax-group="staff-roster-group">
+                                            <div class="staff-detail-heading"><span class="detail-avatar">N</span><div class="detail-name"><h2>Nguyễn Minh Anh</h2><span>NV0002</span><span class="status-pill is-working">Đang làm</span></div></div>
+                <h3 class="staff-detail-section-title">Thông tin nhân viên</h3>
+                <dl class="staff-profile-facts">
+                    <div class="staff-profile-fact"><dt>Vị trí</dt><dd>Quản lý</dd></div>
+                    <div class="staff-profile-fact"><dt>Vai trò hệ thống</dt><dd>Chưa được gán</dd></div>
+                    <div class="staff-profile-fact"><dt>Quyền đăng nhập</dt><dd>Được đăng nhập</dd></div>
+                    <div class="staff-profile-fact"><dt>SĐT</dt><dd>0930000001</dd></div>
+                    <div class="staff-profile-fact"><dt>Email</dt><dd>minh-anh@snowa.example</dd></div>
+                    <div class="staff-profile-fact"><dt>Ngày vào làm</dt><dd>01/06/2026</dd></div>
+                    <div class="staff-profile-fact"><dt>Ngày sinh</dt><dd>—</dd></div>
+                    <div class="staff-profile-fact"><dt>Hình thức</dt><dd>Toàn thời gian</dd></div>
+                </dl>
+                                <a class="button-light staff-detail-edit" href="./edit-staff.html?q=&position=all&status=all&page=1&selected=2&team=managers&tab=roster"><i class="fa-solid fa-pen" aria-hidden="true"></i> Chỉnh sửa thông tin</a>
+                    </aside>
+    </div>
+</div>
+                    </main>
+    </div>
+        <script defer src="./public/admin/js/ajax-filters.js?v=20261125-form-action-fix"></script>    <script src="./public/admin/js/interface.js?v=20261203-mobile-drawer-v1" defer></script>
+    <script src="./public/admin/js/status-toggle.js?v=20261214-login-access-v1" defer></script>
+<span class="snowa-demo-label" title="Giao diện gốc Laravel · Dữ liệu mẫu">DEMO</span>
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<base href="../">
+<script>window.snowaDemoSource="/admin/orders/detail/115";window.snowaAssetBase='./public/admin';window.snowaRoutes={"index.html":"./index.html","sales.html":"./sales.html","orders.html":"./orders.html","order-detail.html":"./order-detail.html","reports.html":"./reports.html","products.html":"./products.html","create-product.html":"./create-product.html","product-categories.html":"./product-categories.html","create-category.html":"./create-category.html","toppings.html":"./toppings.html","create-topping.html":"./create-topping.html","inventory.html":"./inventory.html","create-inventory.html":"./create-inventory.html","inventory-alerts.html":"./inventory-alerts.html","inventory-receipt.html":"./inventory-receipt.html","inventory-receipts.html":"./inventory-receipts.html","inventory-issue.html":"./inventory-issue.html","inventory-transactions.html":"./inventory-transactions.html","customers.html":"./customers.html","promotions-admin.html":"./promotions-admin.html","create-promotion.html":"./create-promotion.html","staff.html":"./staff.html","create-staff.html":"./create-staff.html","managers.html":"./managers.html","team.html":"./team.html","roles.html":"./roles.html","create-role.html":"./create-role.html","pages.html":"./pages.html","create-page.html":"./create-page.html","contacts.html":"./contacts.html","activity-logs.html":"./activity-logs.html","settings.html":"./settings.html","profile.html":"./profile.html","login.html":"./login.html","edit-product.html":"./edit-product.html","edit-category.html":"./edit-category.html","edit-staff.html":"./edit-staff.html","edit-topping.html":"./edit-topping.html","edit-role.html":"./edit-role.html","edit-page.html":"./edit-page.html","inventory-detail.html":"./inventory-detail.html","promotion-detail.html":"./promotion-detail.html"};</script>
+<script src="./public/js/laravel-demo-data.js"></script>
+<script src="./public/js/laravel-demo.js"></script>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#103c25">
+    <title>SNOWA · DH-MAU-BC-20261223-1</title>
+    <link rel="icon" type="image/png" href="./public/admin/images/favicon.png">
+    
+    
+    <link href="./public/vendor/fonts.css" rel="stylesheet">
+    <link rel="stylesheet" href="./public/vendor/fontawesome/css/all.min.css">
+    
+    <link rel="stylesheet" href="./public/admin/css/admin-common.css?v=20261214-select-opens-down-v2">
+    <link rel="stylesheet" href="./public/admin/css/orders-list.css">
+<link rel="stylesheet" href="./public/admin/css/order-detail.css?v=20261203-retry-payment-v1">
+<link rel="stylesheet" href="./public/admin/css/order-detail-redesign.css?v=20261207-type-v4">
+    <link rel="stylesheet" href="./public/admin/css/admin-readability.css?v=20261209-search-focus-v2">
+    <link rel="stylesheet" href="./public/admin/css/mobile-responsive.css?v=20261203-helpdesk-drawer-v2">
+<link rel="stylesheet" href="./public/css/laravel-demo.css">
+</head>
+<body class="page-order-detail">
+    <div class="dashboard-shell ">
+        <aside class="sidebar" id="admin-sidebar" aria-label="Menu quản lý cửa hàng">
+    <button class="sidebar-drawer-close" type="button" data-sidebar-close aria-label="Đóng menu điều hướng" title="Đóng menu">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+    <a class="brand" href="./index.html" aria-label="SNOWA trang chủ">
+        <img class="brand-logo" src="./public/admin/images/logo.webp" alt="SNOWA · Fresh Moments Cafe">
+    </a>
+
+    <div class="sidebar-label">QUẢN LÝ CỬA HÀNG</div>
+
+    <nav class="side-nav" aria-label="Điều hướng chính">
+                <a class="nav-link "
+            href="./index.html" title="Tổng quan"
+            >
+            <i class="fa-solid fa-chart-pie" aria-hidden="true"></i>
+            <span>Tổng quan</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./sales.html" title="Bán hàng (POS)"
+            >
+            <i class="fa-solid fa-cash-register" aria-hidden="true"></i>
+            <span>Bán hàng (POS)</span>
+        </a>
+        
+                <a class="nav-link active"
+            href="./orders.html" title="Đơn hàng"
+             aria-current="page" >
+            <i class="fa-solid fa-receipt" aria-hidden="true"></i>
+            <span>Đơn hàng</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./reports.html" title="Báo cáo"
+            >
+            <i class="fa-solid fa-chart-column" aria-hidden="true"></i>
+            <span>Báo cáo</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./products.html" title="Sản phẩm"
+            >
+            <i class="fa-solid fa-mug-hot" aria-hidden="true"></i>
+            <span>Sản phẩm</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./product-categories.html" title="Danh mục sản phẩm"
+            >
+            <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+            <span>Danh mục sản phẩm</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./toppings.html" title="Topping"
+            >
+            <i class="fa-solid fa-ice-cream" aria-hidden="true"></i>
+            <span>Topping</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./inventory.html" title="Kho hàng"
+            >
+            <i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i>
+            <span>Kho hàng</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./customers.html" title="Khách hàng"
+            >
+            <i class="fa-solid fa-users" aria-hidden="true"></i>
+            <span>Khách hàng</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./promotions-admin.html" title="Khuyến mãi"
+            >
+            <i class="fa-solid fa-tags" aria-hidden="true"></i>
+            <span>Khuyến mãi</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./contacts.html" title="Liên hệ từ khách"
+            >
+            <i class="fa-solid fa-envelope-open-text" aria-hidden="true"></i>
+            <span>Liên hệ</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./pages.html" title="Bài viết"
+            >
+            <i class="fa-solid fa-newspaper" aria-hidden="true"></i>
+            <span>Bài viết</span>
+        </a>
+        
+                        <details class="nav-group" >
+            <summary class="nav-link nav-group-toggle " >
+                <i class="fa-solid fa-people-group" aria-hidden="true"></i>
+                <span>Đội ngũ</span>
+                <i class="fa-solid fa-chevron-down nav-group-chevron" aria-hidden="true"></i>
+            </summary>
+            <div class="nav-submenu">
+                <a class="" href="./staff.html?team=employees">Nhân viên</a>
+                <a class="" href="./managers.html">Quản lý</a>
+            </div>
+        </details>
+        
+                <a class="nav-link "
+            href="./activity-logs.html" title="Lịch sử thao tác"
+            >
+            <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+            <span>Lịch sử thao tác</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./settings.html" title="Cài đặt"
+            >
+            <i class="fa-solid fa-gear" aria-hidden="true"></i>
+            <span>Cài đặt</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./roles.html" title="Phân quyền"
+            >
+            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+            <span>Phân quyền</span>
+        </a>
+        
+        <a class="nav-link "
+            href="./profile.html" title="Thông tin cá nhân"
+            >
+            <i class="fa-solid fa-user-circle" aria-hidden="true"></i>
+            <span>Thông tin cá nhân</span>
+        </a>
+    </nav>
+
+    <footer class="sidebar-bottom">
+    <span>Fresh moments, every day</span>
+</footer>
+</aside>
+        <button class="sidebar-overlay" type="button" data-sidebar-overlay aria-label="Đóng menu điều hướng" hidden></button>
+        <main class="main-area">
+            <header class="topbar">
+    <button class="sidebar-toggle" type="button" data-sidebar-toggle aria-controls="admin-sidebar" aria-expanded="false" aria-label="Mở menu điều hướng" title="Mở menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+    </button>
+            <span class="breadcrumb">
+            <a href="./index.html">Quản lý cửa hàng</a>
+            <span aria-hidden="true">›</span>
+            <strong>Chi tiết đơn hàng</strong>
+        </span>
+    
+    <div class="topbar-actions">
+        <a class="admin-profile" href="./profile.html" aria-label="Thông tin cá nhân của Quản trị viên">
+                            <span class="avatar" aria-hidden="true">Q</span>
+                        <span class="admin-profile-copy">
+                <strong>Quản trị viên</strong>
+                <small>SNOWA Cafe</small>
+            </span>
+        </a>
+
+        <form class="topbar-logout-form" method="POST" action="./demo-api/admin/logout" data-server-form>
+            <input type="hidden" name="_token" value="demo-only" autocomplete="off">            <button class="topbar-logout-button" type="submit" aria-label="Đăng xuất" title="Đăng xuất">
+                <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
+                <span>Đăng xuất</span>
+            </button>
+        </form>
+    </div>
+</header>
+                            
+<main class="page-content order-detail-v3">
+            
+    <header class="od3-header">
+        <div class="od3-title-block">
+            <a class="od3-back" href="./orders.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Đơn hàng</a>
+            <span class="od3-eyebrow">CHI TIẾT ĐƠN HÀNG</span>
+            <div class="od3-title-row">
+                <h1>DH-MAU-BC-20261223-1</h1>
+                <span class="od3-order-status is-completed">Hoàn thành</span>
+            </div>
+            <p>Tạo lúc 23/12/2026 · 05:59 · 3 món</p>
+        </div>
+                    <a class="od3-print-button" href="./order-detail.html?print=both&order=115"><i class="fa-solid fa-print" aria-hidden="true"></i> In cả hai phiếu</a>
+            </header>
+
+        <section class="od3-facts" aria-label="Thông tin đơn hàng">
+        <article class="od3-fact"><span class="od3-fact-icon"><i class="fa-regular fa-user" aria-hidden="true"></i></span><div><small>Khách hàng</small><strong>Hoàng Long</strong><span>0888000204</span></div></article>
+        <article class="od3-fact"><span class="od3-fact-icon"><i class="fa-solid fa-chair" aria-hidden="true"></i></span><div><small>Hình thức</small><strong>Tại quán</strong></div></article>
+        <article class="od3-fact"><span class="od3-fact-icon"><i class="fa-regular fa-id-badge" aria-hidden="true"></i></span><div><small>Nhân viên</small><strong>Quản trị viên</strong></div></article>
+    </section>
+
+    <div class="od3-content-grid">
+        <section class="od3-items-card" aria-labelledby="od3-items-title">
+            <div class="od3-section-heading"><div><span class="od3-eyebrow">ĐƠN ĐÃ GỌI</span><h2 id="od3-items-title">Món trong đơn</h2></div><span class="od3-item-count">3 món</span></div>
+            <div class="od3-item-columns" aria-hidden="true"><span></span><span>Đơn giá</span><span>Số lượng</span><span>Thành tiền</span></div>
+            <div class="od3-item-list">
+                                    <article class="od3-item">
+                        <div class="od3-item-identity">
+                            <span class="od3-item-placeholder" aria-hidden="true"><i class="fa-solid fa-utensils"></i></span>
+                            <div class="od3-item-copy">
+                                <strong>Coca-Cola lon </strong>
+                                <span>Tiêu chuẩn</span>
+                                                                                            </div>
+                        </div>
+                        <div class="od3-item-quantity"><span>12.000 ₫</span></div>
+                        <div class="od3-item-quantity"><span>×1</span></div>
+                        <strong class="od3-item-total">12.000 ₫</strong>
+                    </article>
+                                    <article class="od3-item">
+                        <div class="od3-item-identity">
+                            <span class="od3-item-placeholder" aria-hidden="true"><i class="fa-solid fa-utensils"></i></span>
+                            <div class="od3-item-copy">
+                                <strong>Bingsu xoài </strong>
+                                <span>Tiêu chuẩn</span>
+                                                                                            </div>
+                        </div>
+                        <div class="od3-item-quantity"><span>79.000 ₫</span></div>
+                        <div class="od3-item-quantity"><span>×2</span></div>
+                        <strong class="od3-item-total">158.000 ₫</strong>
+                    </article>
+                            </div>
+            <div class="od3-order-note"><i class="fa-regular fa-note-sticky" aria-hidden="true"></i><div><small>Ghi chú đơn hàng</small><p>Đơn mẫu báo cáo · không phải giao dịch thực tế.</p></div></div>        </section>
+
+        <aside class="od3-payment-card" aria-labelledby="od3-payment-title">
+            <div class="od3-section-heading"><div><span class="od3-eyebrow">THANH TOÁN</span><h2 id="od3-payment-title">Tổng kết đơn</h2></div><span class="od3-payment-icon"><i class="fa-solid fa-receipt" aria-hidden="true"></i></span></div>
+            <div class="od3-amount-row"><span>Tạm tính</span><strong>170.000 ₫</strong></div>
+                                                <div class="od3-grand-total"><span>Tổng thanh toán</span><strong>170.000 ₫</strong></div>
+            <div class="od3-method-row"><span>Phương thức</span><strong>Chuyển khoản / MoMo QR</strong></div>
+            <div class="od3-paid-at"><i class="fa-regular fa-circle-check" aria-hidden="true"></i> Đã thanh toán lúc 23/12/2026 05:59</div>                                </aside>
+    </div>
+    </main>
+                    </main>
+    </div>
+        <script defer src="./public/admin/js/app-main.js?v=20261203-real-forms-v1"></script>
+    <script src="./public/admin/js/interface.js?v=20261203-mobile-drawer-v1" defer></script>
+    <script src="./public/admin/js/status-toggle.js?v=20261214-login-access-v1" defer></script>
+<span class="snowa-demo-label" title="Giao diện gốc Laravel · Dữ liệu mẫu">DEMO</span>
+</body>
+</html>

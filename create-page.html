@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<script>window.snowaDemoSource="/admin/pages/create";window.snowaAssetBase='./public/admin';window.snowaRoutes={"index.html":"./index.html","sales.html":"./sales.html","orders.html":"./orders.html","order-detail.html":"./order-detail.html","reports.html":"./reports.html","products.html":"./products.html","create-product.html":"./create-product.html","product-categories.html":"./product-categories.html","create-category.html":"./create-category.html","toppings.html":"./toppings.html","create-topping.html":"./create-topping.html","inventory.html":"./inventory.html","create-inventory.html":"./create-inventory.html","inventory-alerts.html":"./inventory-alerts.html","inventory-receipt.html":"./inventory-receipt.html","inventory-receipts.html":"./inventory-receipts.html","inventory-issue.html":"./inventory-issue.html","inventory-transactions.html":"./inventory-transactions.html","customers.html":"./customers.html","promotions-admin.html":"./promotions-admin.html","create-promotion.html":"./create-promotion.html","staff.html":"./staff.html","create-staff.html":"./create-staff.html","managers.html":"./managers.html","team.html":"./team.html","roles.html":"./roles.html","create-role.html":"./create-role.html","pages.html":"./pages.html","create-page.html":"./create-page.html","contacts.html":"./contacts.html","activity-logs.html":"./activity-logs.html","settings.html":"./settings.html","profile.html":"./profile.html","login.html":"./login.html","edit-product.html":"./edit-product.html","edit-category.html":"./edit-category.html","edit-staff.html":"./edit-staff.html","edit-topping.html":"./edit-topping.html","edit-role.html":"./edit-role.html","edit-page.html":"./edit-page.html","inventory-detail.html":"./inventory-detail.html","promotion-detail.html":"./promotion-detail.html"};</script>
+<script src="./public/js/laravel-demo-data.js"></script>
+<script src="./public/js/laravel-demo.js"></script>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#103c25">
+    <title>SNOWA · Thêm bài viết</title>
+    <link rel="icon" type="image/png" href="./public/admin/images/favicon.png">
+    
+    
+    <link href="./public/vendor/fonts.css" rel="stylesheet">
+    <link rel="stylesheet" href="./public/vendor/fontawesome/css/all.min.css">
+    
+    <link rel="stylesheet" href="./public/admin/css/admin-common.css?v=20261214-select-opens-down-v2">
+    <link rel="stylesheet" href="./public/admin/css/pages.css?v=20261125-v3">    <link rel="stylesheet" href="./public/admin/css/admin-readability.css?v=20261209-search-focus-v2">
+    <link rel="stylesheet" href="./public/admin/css/mobile-responsive.css?v=20261203-helpdesk-drawer-v2">
+<link rel="stylesheet" href="./public/css/laravel-demo.css">
+</head>
+<body class="page-admin-pages">
+    <div class="dashboard-shell ">
+        <aside class="sidebar" id="admin-sidebar" aria-label="Menu quản lý cửa hàng">
+    <button class="sidebar-drawer-close" type="button" data-sidebar-close aria-label="Đóng menu điều hướng" title="Đóng menu">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+    <a class="brand" href="./index.html" aria-label="SNOWA trang chủ">
+        <img class="brand-logo" src="./public/admin/images/logo.webp" alt="SNOWA · Fresh Moments Cafe">
+    </a>
+
+    <div class="sidebar-label">QUẢN LÝ CỬA HÀNG</div>
+
+    <nav class="side-nav" aria-label="Điều hướng chính">
+                <a class="nav-link "
+            href="./index.html" title="Tổng quan"
+            >
+            <i class="fa-solid fa-chart-pie" aria-hidden="true"></i>
+            <span>Tổng quan</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./sales.html" title="Bán hàng (POS)"
+            >
+            <i class="fa-solid fa-cash-register" aria-hidden="true"></i>
+            <span>Bán hàng (POS)</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./orders.html" title="Đơn hàng"
+            >
+            <i class="fa-solid fa-receipt" aria-hidden="true"></i>
+            <span>Đơn hàng</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./reports.html" title="Báo cáo"
+            >
+            <i class="fa-solid fa-chart-column" aria-hidden="true"></i>
+            <span>Báo cáo</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./products.html" title="Sản phẩm"
+            >
+            <i class="fa-solid fa-mug-hot" aria-hidden="true"></i>
+            <span>Sản phẩm</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./product-categories.html" title="Danh mục sản phẩm"
+            >
+            <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+            <span>Danh mục sản phẩm</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./toppings.html" title="Topping"
+            >
+            <i class="fa-solid fa-ice-cream" aria-hidden="true"></i>
+            <span>Topping</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./inventory.html" title="Kho hàng"
+            >
+            <i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i>
+            <span>Kho hàng</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./customers.html" title="Khách hàng"
+            >
+            <i class="fa-solid fa-users" aria-hidden="true"></i>
+            <span>Khách hàng</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./promotions-admin.html" title="Khuyến mãi"
+            >
+            <i class="fa-solid fa-tags" aria-hidden="true"></i>
+            <span>Khuyến mãi</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./contacts.html" title="Liên hệ từ khách"
+            >
+            <i class="fa-solid fa-envelope-open-text" aria-hidden="true"></i>
+            <span>Liên hệ</span>
+        </a>
+        
+                <a class="nav-link active"
+            href="./pages.html" title="Bài viết"
+             aria-current="page" >
+            <i class="fa-solid fa-newspaper" aria-hidden="true"></i>
+            <span>Bài viết</span>
+        </a>
+        
+                        <details class="nav-group" >
+            <summary class="nav-link nav-group-toggle " >
+                <i class="fa-solid fa-people-group" aria-hidden="true"></i>
+                <span>Đội ngũ</span>
+                <i class="fa-solid fa-chevron-down nav-group-chevron" aria-hidden="true"></i>
+            </summary>
+            <div class="nav-submenu">
+                <a class="" href="./staff.html?team=employees">Nhân viên</a>
+                <a class="" href="./managers.html">Quản lý</a>
+            </div>
+        </details>
+        
+                <a class="nav-link "
+            href="./activity-logs.html" title="Lịch sử thao tác"
+            >
+            <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+            <span>Lịch sử thao tác</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./settings.html" title="Cài đặt"
+            >
+            <i class="fa-solid fa-gear" aria-hidden="true"></i>
+            <span>Cài đặt</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./roles.html" title="Phân quyền"
+            >
+            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+            <span>Phân quyền</span>
+        </a>
+        
+        <a class="nav-link "
+            href="./profile.html" title="Thông tin cá nhân"
+            >
+            <i class="fa-solid fa-user-circle" aria-hidden="true"></i>
+            <span>Thông tin cá nhân</span>
+        </a>
+    </nav>
+
+    <footer class="sidebar-bottom">
+    <span>Fresh moments, every day</span>
+</footer>
+</aside>
+        <button class="sidebar-overlay" type="button" data-sidebar-overlay aria-label="Đóng menu điều hướng" hidden></button>
+        <main class="main-area">
+            <header class="topbar">
+    <button class="sidebar-toggle" type="button" data-sidebar-toggle aria-controls="admin-sidebar" aria-expanded="false" aria-label="Mở menu điều hướng" title="Mở menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+    </button>
+            <span class="breadcrumb">
+            <a href="./index.html">Quản lý cửa hàng</a>
+            <span aria-hidden="true">›</span>
+            <strong>Bài viết / Thêm mới</strong>
+        </span>
+    
+    <div class="topbar-actions">
+        <a class="admin-profile" href="./profile.html" aria-label="Thông tin cá nhân của Quản trị viên">
+                            <span class="avatar" aria-hidden="true">Q</span>
+                        <span class="admin-profile-copy">
+                <strong>Quản trị viên</strong>
+                <small>SNOWA Cafe</small>
+            </span>
+        </a>
+
+        <form class="topbar-logout-form" method="POST" action="./demo-api/admin/logout" data-server-form>
+            <input type="hidden" name="_token" value="demo-only" autocomplete="off">            <button class="topbar-logout-button" type="submit" aria-label="Đăng xuất" title="Đăng xuất">
+                <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
+                <span>Đăng xuất</span>
+            </button>
+        </form>
+    </div>
+</header>
+                            <div class="page-content pages-admin-page">
+    <header class="pages-heading pages-form-heading">
+        <div><span class="pages-eyebrow">NỘI DUNG WEBSITE</span><h1>Thêm bài viết</h1><p>Nhập nội dung cho mục Tin tức trên website SNOWA.</p></div>
+        <a class="pages-secondary admin-back-button" href="./pages.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Danh sách bài viết</a>
+    </header>
+    
+    <form class="pages-editor" method="POST" action="./pages.html" enctype="multipart/form-data" data-server-form>
+        <input type="hidden" name="_token" value="demo-only" autocomplete="off">         <div class="pages-editor-main">
+            <section class="pages-editor-card">
+                <div class="pages-editor-card-heading"><span>01</span><div><h2>Nội dung bài viết</h2><p>Thông tin tiêu đề và nội dung độc giả sẽ đọc.</p></div></div>
+                <div class="pages-fields">
+                    <label class="pages-field pages-field-wide"><span>Tiêu đề <b>*</b></span><input name="title" maxlength="180" value="" placeholder="Ví dụ: Một góc xanh để ngày chậm lại" required></label>
+                    <label class="pages-field">Đường dẫn<input name="slug" maxlength="200" value="" placeholder="Tự tạo từ tiêu đề"><small>Dùng chữ thường, số và dấu gạch ngang.</small></label>
+                    <label class="pages-field"><span>Chuyên mục <b>*</b></span><input name="category" maxlength="80" list="page-categories" value="CÂU CHUYỆN SNOWA" required><datalist id="page-categories"><option value="CÂU CHUYỆN SNOWA"><option value="HƯƠNG VỊ · MÓN ĐƯỢC YÊU THÍCH"><option value="KHÔNG GIAN SNOWA"><option value="HƯƠNG VỊ · TRÀ"><option value="TỪ BẾP SNOWA"><option value="HẸN GẶP BẠN · THẢO ĐIỀN"></datalist></label>
+                    <label class="pages-field pages-field-wide">Mô tả ngắn<textarea name="excerpt" rows="3" maxlength="1000" placeholder="Một đoạn giới thiệu ngắn hiển thị trong danh sách bài viết..."></textarea><small>Tối đa 1.000 ký tự. Đoạn này hiện ở danh sách và đầu trang bài viết.</small></label>
+                    <label class="pages-field pages-field-wide"><span>Nội dung <b>*</b></span><textarea class="pages-body-input" name="body" rows="24" maxlength="100000" placeholder="Viết nội dung bài viết..." required data-rich-editor></textarea><small>Dùng nút Ảnh trên thanh công cụ để chèn nhiều ảnh vào nội dung; ảnh bìa được quản lý riêng.</small></label>
+                    <label class="pages-field pages-field-wide">Trích dẫn nổi bật<textarea name="quote" rows="2" maxlength="1000" placeholder="Không bắt buộc"></textarea></label>
+                </div>
+            </section>
+            <section class="pages-editor-card">
+                <div class="pages-editor-card-heading"><span>02</span><div><h2>Trạng thái hiển thị</h2><p>Chọn trạng thái và thời gian hiển thị bài viết.</p></div></div>
+                <div class="pages-fields pages-publish-fields">
+                    <label class="pages-field">Trạng thái<select name="status"><option value="draft" selected>Đang ẩn</option><option value="published" >Đang hoạt động</option></select></label>
+                    <label class="pages-field">Ngày đăng<input type="datetime-local" name="published_at" value=""><small>Để trống để dùng thời điểm xuất bản.</small></label>
+                    <label class="pages-featured-option pages-field-wide"><input type="checkbox" name="is_featured" value="1" ><span class="pages-featured-icon"><i class="fa-solid fa-star"></i></span><span><strong>Đặt làm bài viết nổi bật</strong><small>Chỉ một bài viết được nổi bật trên trang Tin tức; chọn bài này sẽ bỏ nổi bật ở bài trước.</small></span><i class="fa-solid fa-circle-check pages-featured-check"></i></label>
+                </div>
+            </section>
+            <footer class="pages-form-actions"><a class="pages-secondary" href="./pages.html">Hủy</a><button class="pages-primary" type="submit"><i class="fa-solid fa-check"></i> Tạo bài viết</button></footer>
+        </div>
+        <aside class="pages-editor-aside">
+            <section class="pages-editor-card pages-cover-card">
+                <div class="pages-editor-card-heading"><span><i class="fa-regular fa-image"></i></span><div><h2>Ảnh bìa</h2><p>Ảnh đại diện bài viết trên trang Tin tức.</p></div></div>
+                <label class="pages-image-preview" for="page-image">
+                    <img data-page-image-preview src="" alt="Xem trước ảnh bìa"  hidden >
+                    <span data-page-image-placeholder ><i class="fa-regular fa-image"></i><strong>Chọn ảnh bìa</strong><small>JPG, PNG hoặc WEBP · tối đa 5 MB</small></span>
+                </label>
+                <input class="pages-image-input" id="page-image" type="file" name="image" accept="image/jpeg,image/png,image/webp" required data-page-image-input>
+                <label class="pages-field pages-caption-field">Chú thích ảnh<input name="image_caption" maxlength="255" value="" placeholder="Không bắt buộc"></label>
+                            </section>
+            <div class="pages-editor-tip"><i class="fa-solid fa-circle-info"></i><p>Bài viết đang hoạt động sẽ hiện ở trang Tin tức và trang chi tiết. Bài đang ẩn hoặc được đặt lịch trong tương lai sẽ chưa hiện với khách.</p></div>
+        </aside>
+    </form>
+</div>
+                    </main>
+    </div>
+        <script src="./public/vendor/tinymce/tinymce.min.js" referrerpolicy="origin"></script>
+<script>
+const editor_config = {
+    selector: '[data-rich-editor]',
+    height: 480,
+    menubar: true,
+    relative_urls: false,
+    remove_script_host: false,
+    convert_urls: false,
+    plugins: 'advlist autolink lists link image charmap preview hr anchor pagebreak searchreplace wordcount visualblocks visualchars code fullscreen insertdatetime media nonbreaking save table directionality emoticons template textpattern',
+    toolbar: 'insertfile undo redo | styleselect | bold italic underline | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | link image media | code',
+    block_formats: 'Đoạn văn=p; Tiêu đề lớn=h2; Tiêu đề nhỏ=h3; Trích dẫn=blockquote',
+    content_style: 'html, body { background-color: #fff; } body { font-family: Montserrat, Arial, sans-serif; font-size: 15px; line-height: 1.8; color: #294432; } h2,h3 { color: #173d2b; } blockquote { border-left: 3px solid #8ab894; margin-left: 0; padding-left: 14px; color: #668070; } img { max-width: 100%; height: auto; }',
+    file_picker_types: 'image',
+    file_picker_callback: function (callback, value, meta) {
+        if (meta.filetype !== 'image') return;
+
+        const picker = document.createElement('input');
+        picker.type = 'file';
+        picker.accept = 'image/jpeg,image/png,image/webp,image/gif';
+        picker.addEventListener('change', async () => {
+            const file = picker.files?.[0];
+            if (!file) return;
+
+            const formData = new FormData();
+            formData.append('file', file);
+
+            try {
+                const response = await fetch("./demo-api/admin/pages/editor-images", {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRF-TOKEN': "qatX0oAuTatuRGibILg3Js1e3WjVZecVnLctWEKR",
+                        'Accept': 'application/json',
+                    },
+                    body: formData,
+                    credentials: 'same-origin',
+                });
+                const result = await response.json();
+                if (!response.ok) throw new Error(result.message || 'Không thể tải ảnh lên.');
+                callback(result.location, { alt: file.name, title: file.name });
+            } catch (error) {
+                window.alert(error.message || 'Tải ảnh lên thất bại. Vui lòng thử lại.');
+            }
+        });
+        picker.click();
+    },
+    branding: true,
+    promotion: false,
+    link_default_protocol: 'https',
+    allow_script_urls: false,
+    invalid_elements: 'script,iframe,object,embed,form,input,button,style',
+};
+tinymce.init(editor_config);
+</script>
+<script>
+const pageImageInput = document.querySelector('[data-page-image-input]');
+pageImageInput?.addEventListener('change', () => {
+    const file = pageImageInput.files?.[0];
+    if (!file) return;
+    const preview = document.querySelector('[data-page-image-preview]');
+    preview.src = URL.createObjectURL(file);
+    preview.hidden = false;
+    document.querySelector('[data-page-image-placeholder]')?.setAttribute('hidden', 'hidden');
+});
+</script>
+    <script src="./public/admin/js/interface.js?v=20261203-mobile-drawer-v1" defer></script>
+    <script src="./public/admin/js/status-toggle.js?v=20261214-login-access-v1" defer></script>
+<span class="snowa-demo-label" title="Giao diện gốc Laravel · Dữ liệu mẫu">DEMO</span>
+</body>
+</html>

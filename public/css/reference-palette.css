@@ -35,3 +35,63 @@ body.page-customers .customer-tier.tier-bronze {
   color: #925638 !important;
 }
 body.page-customers .customer-tier i { color: currentColor !important; }
+
+/* Shared SNOWA dashboard system: white surfaces, forest navigation and leaf-green actions. */
+:root {
+  --snowa-forest: #103c25;
+  --snowa-green: #236b3c;
+  --snowa-green-hover: #19572f;
+  --snowa-green-soft: #edf6ee;
+  --snowa-ink: #193728;
+  --snowa-muted: #5d7265;
+  --snowa-line: #dce8df;
+  --snowa-canvas: #ffffff;
+}
+
+body,
+body .dashboard-shell,
+body .main-area {
+  background-color: var(--snowa-canvas) !important;
+  color: var(--snowa-ink);
+}
+
+body .sidebar { background: var(--snowa-forest) !important; }
+body .topbar { background: #fff !important; border-bottom-color: var(--snowa-line) !important; }
+body .nav-link.active,
+body .nav-link[aria-current="page"] {
+  background: #e5f3e7 !important;
+  color: #17452a !important;
+}
+
+body :is(.panel,.home-panel,.home-metric,.home-promo,.metric-card,.data-panel,.staff-kpi,.staff-list-panel,.staff-detail,.simple-card,.floor-card,.customer-panel,.report-panel,.pos-catalog-panel,.pos-order-panel) {
+  border-color: var(--snowa-line) !important;
+}
+
+body :is(.button-primary,.pos-new-order,.pos-checkout,.home-promo a,.submit) {
+  border-color: var(--snowa-green) !important;
+  background: var(--snowa-green) !important;
+  color: #fff !important;
+}
+body :is(.button-primary,.pos-new-order,.pos-checkout,.home-promo a,.submit):hover {
+  border-color: var(--snowa-green-hover) !important;
+  background: var(--snowa-green-hover) !important;
+}
+body :is(.button-light,.pos-customer,.pos-table,.pos-shift) {
+  border-color: var(--snowa-line) !important;
+  background: #fff !important;
+  color: var(--snowa-green) !important;
+}
+body :is(input,select,textarea) { border-color: var(--snowa-line); }
+body :is(input,select,textarea):focus-visible {
+  border-color: #32834b !important;
+  outline: 3px solid #32834b24 !important;
+  outline-offset: 1px;
+}
+
+body :is(.status-pill,.role-pill,.status-pill.success) {
+  border-color: #d7e8da;
+  background: #eaf5eb;
+  color: #2c7040;
+}
+body :is(.status-pill.warn,.role-pill.warn) { background: #fff3dc; color: #8c5b12; }
+body :is(.status-pill.danger,.role-pill.danger) { background: #f8e9e7; color: #98554c; }

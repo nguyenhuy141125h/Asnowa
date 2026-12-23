@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<base href="../">
+<script>window.snowaDemoSource="/admin/reports?period=7d";window.snowaAssetBase='./public/admin';window.snowaRoutes={"index.html":"./index.html","sales.html":"./sales.html","orders.html":"./orders.html","order-detail.html":"./order-detail.html","reports.html":"./reports.html","products.html":"./products.html","create-product.html":"./create-product.html","product-categories.html":"./product-categories.html","create-category.html":"./create-category.html","toppings.html":"./toppings.html","create-topping.html":"./create-topping.html","inventory.html":"./inventory.html","create-inventory.html":"./create-inventory.html","inventory-alerts.html":"./inventory-alerts.html","inventory-receipt.html":"./inventory-receipt.html","inventory-receipts.html":"./inventory-receipts.html","inventory-issue.html":"./inventory-issue.html","inventory-transactions.html":"./inventory-transactions.html","customers.html":"./customers.html","promotions-admin.html":"./promotions-admin.html","create-promotion.html":"./create-promotion.html","staff.html":"./staff.html","create-staff.html":"./create-staff.html","managers.html":"./managers.html","team.html":"./team.html","roles.html":"./roles.html","create-role.html":"./create-role.html","pages.html":"./pages.html","create-page.html":"./create-page.html","contacts.html":"./contacts.html","activity-logs.html":"./activity-logs.html","settings.html":"./settings.html","profile.html":"./profile.html","login.html":"./login.html","edit-product.html":"./edit-product.html","edit-category.html":"./edit-category.html","edit-staff.html":"./edit-staff.html","edit-topping.html":"./edit-topping.html","edit-role.html":"./edit-role.html","edit-page.html":"./edit-page.html","inventory-detail.html":"./inventory-detail.html","promotion-detail.html":"./promotion-detail.html"};</script>
+<script src="./public/js/laravel-demo-data.js"></script>
+<script src="./public/js/laravel-demo.js"></script>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#103c25">
+    <title>SNOWA · Báo cáo kinh doanh</title>
+    <link rel="icon" type="image/png" href="./public/admin/images/favicon.png">
+    
+    
+    <link href="./public/vendor/fonts.css" rel="stylesheet">
+    <link rel="stylesheet" href="./public/vendor/fontawesome/css/all.min.css">
+    
+    <link rel="stylesheet" href="./public/admin/css/admin-common.css?v=20261214-select-opens-down-v2">
+        <link rel="stylesheet" href="./public/admin/css/reports-modern.css?v=20261214-revenue-width-v6">
+    <link rel="stylesheet" href="./public/admin/css/admin-readability.css?v=20261209-search-focus-v2">
+    <link rel="stylesheet" href="./public/admin/css/mobile-responsive.css?v=20261203-helpdesk-drawer-v2">
+<link rel="stylesheet" href="./public/css/laravel-demo.css">
+</head>
+<body class="page-reports">
+    <div class="dashboard-shell ">
+        <aside class="sidebar" id="admin-sidebar" aria-label="Menu quản lý cửa hàng">
+    <button class="sidebar-drawer-close" type="button" data-sidebar-close aria-label="Đóng menu điều hướng" title="Đóng menu">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+    <a class="brand" href="./index.html" aria-label="SNOWA trang chủ">
+        <img class="brand-logo" src="./public/admin/images/logo.webp" alt="SNOWA · Fresh Moments Cafe">
+    </a>
+
+    <div class="sidebar-label">QUẢN LÝ CỬA HÀNG</div>
+
+    <nav class="side-nav" aria-label="Điều hướng chính">
+                <a class="nav-link "
+            href="./index.html" title="Tổng quan"
+            >
+            <i class="fa-solid fa-chart-pie" aria-hidden="true"></i>
+            <span>Tổng quan</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./sales.html" title="Bán hàng (POS)"
+            >
+            <i class="fa-solid fa-cash-register" aria-hidden="true"></i>
+            <span>Bán hàng (POS)</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./orders.html" title="Đơn hàng"
+            >
+            <i class="fa-solid fa-receipt" aria-hidden="true"></i>
+            <span>Đơn hàng</span>
+        </a>
+        
+                <a class="nav-link active"
+            href="./reports.html" title="Báo cáo"
+             aria-current="page" >
+            <i class="fa-solid fa-chart-column" aria-hidden="true"></i>
+            <span>Báo cáo</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./products.html" title="Sản phẩm"
+            >
+            <i class="fa-solid fa-mug-hot" aria-hidden="true"></i>
+            <span>Sản phẩm</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./product-categories.html" title="Danh mục sản phẩm"
+            >
+            <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+            <span>Danh mục sản phẩm</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./toppings.html" title="Topping"
+            >
+            <i class="fa-solid fa-ice-cream" aria-hidden="true"></i>
+            <span>Topping</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./inventory.html" title="Kho hàng"
+            >
+            <i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i>
+            <span>Kho hàng</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./customers.html" title="Khách hàng"
+            >
+            <i class="fa-solid fa-users" aria-hidden="true"></i>
+            <span>Khách hàng</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./promotions-admin.html" title="Khuyến mãi"
+            >
+            <i class="fa-solid fa-tags" aria-hidden="true"></i>
+            <span>Khuyến mãi</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./contacts.html" title="Liên hệ từ khách"
+            >
+            <i class="fa-solid fa-envelope-open-text" aria-hidden="true"></i>
+            <span>Liên hệ</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./pages.html" title="Bài viết"
+            >
+            <i class="fa-solid fa-newspaper" aria-hidden="true"></i>
+            <span>Bài viết</span>
+        </a>
+        
+                        <details class="nav-group" >
+            <summary class="nav-link nav-group-toggle " >
+                <i class="fa-solid fa-people-group" aria-hidden="true"></i>
+                <span>Đội ngũ</span>
+                <i class="fa-solid fa-chevron-down nav-group-chevron" aria-hidden="true"></i>
+            </summary>
+            <div class="nav-submenu">
+                <a class="" href="./staff.html?team=employees">Nhân viên</a>
+                <a class="" href="./managers.html">Quản lý</a>
+            </div>
+        </details>
+        
+                <a class="nav-link "
+            href="./activity-logs.html" title="Lịch sử thao tác"
+            >
+            <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+            <span>Lịch sử thao tác</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./settings.html" title="Cài đặt"
+            >
+            <i class="fa-solid fa-gear" aria-hidden="true"></i>
+            <span>Cài đặt</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./roles.html" title="Phân quyền"
+            >
+            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+            <span>Phân quyền</span>
+        </a>
+        
+        <a class="nav-link "
+            href="./profile.html" title="Thông tin cá nhân"
+            >
+            <i class="fa-solid fa-user-circle" aria-hidden="true"></i>
+            <span>Thông tin cá nhân</span>
+        </a>
+    </nav>
+
+    <footer class="sidebar-bottom">
+    <span>Fresh moments, every day</span>
+</footer>
+</aside>
+        <button class="sidebar-overlay" type="button" data-sidebar-overlay aria-label="Đóng menu điều hướng" hidden></button>
+        <main class="main-area">
+            <header class="topbar">
+    <button class="sidebar-toggle" type="button" data-sidebar-toggle aria-controls="admin-sidebar" aria-expanded="false" aria-label="Mở menu điều hướng" title="Mở menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+    </button>
+            <span class="breadcrumb">
+            <a href="./index.html">Quản lý cửa hàng</a>
+            <span aria-hidden="true">›</span>
+            <strong>Báo cáo</strong>
+        </span>
+    
+    <div class="topbar-actions">
+        <a class="admin-profile" href="./profile.html" aria-label="Thông tin cá nhân của Quản trị viên">
+                            <span class="avatar" aria-hidden="true">Q</span>
+                        <span class="admin-profile-copy">
+                <strong>Quản trị viên</strong>
+                <small>SNOWA Cafe</small>
+            </span>
+        </a>
+
+        <form class="topbar-logout-form" method="POST" action="./demo-api/admin/logout" data-server-form>
+            <input type="hidden" name="_token" value="demo-only" autocomplete="off">            <button class="topbar-logout-button" type="submit" aria-label="Đăng xuất" title="Đăng xuất">
+                <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
+                <span>Đăng xuất</span>
+            </button>
+        </form>
+    </div>
+</header>
+                                
+    <div class="sr-page" data-ajax-results="reports">
+        <header class="sr-heading">
+            <div>
+                <span class="sr-eyebrow">TỔNG QUAN KINH DOANH</span>
+                <h1>Báo cáo bán hàng</h1>
+                <p>7 ngày <span aria-hidden="true">·</span> 17/12/2026 – 23/12/2026</p>
+            </div>
+                            <a class="sr-export" href="./reports.html?demo_export=1&period=7d">
+                    <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>
+                    Xuất Excel
+                </a>
+                    </header>
+
+        <section class="sr-filters" aria-label="Lọc thời gian báo cáo">
+            <nav class="sr-periods" aria-label="Khoảng thời gian">
+                                    <a href="./demo-snapshots/reports-today.html" data-ajax-filter-link class="" >Hôm nay</a>
+                                    <a href="./demo-snapshots/reports-7d.html" data-ajax-filter-link class="is-active"  aria-current="page" >7 ngày</a>
+                                    <a href="./demo-snapshots/reports-30d.html" data-ajax-filter-link class="" >30 ngày</a>
+                                    <a href="./demo-snapshots/reports-month.html" data-ajax-filter-link class="" >Tháng này</a>
+                                    <a href="./demo-snapshots/reports-year.html" data-ajax-filter-link class="" >Năm này</a>
+                            </nav>
+            <form class="sr-date-form" method="GET" action="./reports.html" data-server-form data-ajax-filter>
+                <input type="hidden" name="period" value="custom">
+                <label for="report-start-date">Từ</label>
+                <input id="report-start-date" type="date" name="start_date" value="2026-12-17"  required>
+                <label for="report-end-date">Đến</label>
+                <input id="report-end-date" type="date" name="end_date" value="2026-12-23"  required>
+                <button type="submit">Áp dụng</button>
+                                            </form>
+        </section>
+
+        <section class="sr-summary" aria-label="Các chỉ số chính">
+            <article class="sr-revenue-card">
+                <span class="sr-revenue-card__icon"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></span>
+                <div>
+                    <span>Doanh thu thực thu</span>
+                    <strong>2.414.000 <small>₫</small></strong>
+                </div>
+                <span class="sr-trend is-down">-11,8% so với kỳ trước</span>
+            </article>
+            <article class="sr-stat">
+                <span class="sr-stat__icon is-amber"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i></span>
+                <span>Tiền nhập hàng</span>
+                <strong>265.500 ₫</strong>
+                <small class="sr-trend is-neutral">Mới phát sinh</small>
+            </article>
+            <article class="sr-stat">
+                <span class="sr-stat__icon is-blue"><i class="fa-solid fa-receipt" aria-hidden="true"></i></span>
+                <span>Đơn đã thanh toán</span>
+                <strong>11</strong>
+                <small class="sr-trend is-up">+22,2% so với kỳ trước</small>
+            </article>
+            <article class="sr-stat">
+                <span class="sr-stat__icon is-purple"><i class="fa-solid fa-wallet" aria-hidden="true"></i></span>
+                <span>Trung bình mỗi đơn</span>
+                <strong>219.455 ₫</strong>
+                <small class="sr-trend is-down">-27,8% so với kỳ trước</small>
+            </article>
+            <article class="sr-stat">
+                <span class="sr-stat__icon"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i></span>
+                <span>Món bán / tặng</span>
+                <strong>45</strong>
+                <small>Trong đơn đã thanh toán</small>
+            </article>
+        </section>
+
+        <section class="sr-chart-grid" aria-label="Biểu đồ doanh thu">
+            <article class="sr-card sr-trend-card">
+                <div class="sr-card-head">
+                    <div><span class="sr-card-kicker">XU HƯỚNG</span><h2>Doanh thu theo thời gian</h2></div>
+                    <span class="sr-card-aside">7 mốc</span>
+                </div>
+                <div class="sr-chart" role="img" aria-label="Biểu đồ cột doanh thu theo thời gian">
+                    <div class="sr-chart-axis"><span>577 nghìn</span><span>289 nghìn</span><span>0</span></div>
+                    <div class="sr-chart-body">
+                        <div class="sr-chart-lines" aria-hidden="true"><i></i><i></i><i></i></div>
+                        <div class="sr-chart-bars" style="--bar-count:7">
+                                                                                            <div class="sr-chart-bar" title="17/12/2026 · 99.000 ₫ · 1 đơn">
+                                    <span class="sr-chart-bar__area"><i style="height:17.16%"></i></span>
+                                    <span class="sr-chart-bar__label">17/12</span>
+                                </div>
+                                                                                            <div class="sr-chart-bar" title="18/12/2026 · 469.000 ₫ · 2 đơn">
+                                    <span class="sr-chart-bar__area"><i style="height:81.28%"></i></span>
+                                    <span class="sr-chart-bar__label">18/12</span>
+                                </div>
+                                                                                            <div class="sr-chart-bar" title="19/12/2026 · 276.000 ₫ · 1 đơn">
+                                    <span class="sr-chart-bar__area"><i style="height:47.83%"></i></span>
+                                    <span class="sr-chart-bar__label">19/12</span>
+                                </div>
+                                                                                            <div class="sr-chart-bar" title="20/12/2026 · 225.000 ₫ · 1 đơn">
+                                    <span class="sr-chart-bar__area"><i style="height:38.99%"></i></span>
+                                    <span class="sr-chart-bar__label">20/12</span>
+                                </div>
+                                                                                            <div class="sr-chart-bar" title="21/12/2026 · 263.000 ₫ · 1 đơn">
+                                    <span class="sr-chart-bar__area"><i style="height:45.58%"></i></span>
+                                    <span class="sr-chart-bar__label">21/12</span>
+                                </div>
+                                                                                            <div class="sr-chart-bar" title="22/12/2026 · 577.000 ₫ · 2 đơn">
+                                    <span class="sr-chart-bar__area"><i style="height:100.00%"></i></span>
+                                    <span class="sr-chart-bar__label">22/12</span>
+                                </div>
+                                                                                            <div class="sr-chart-bar" title="23/12/2026 · 505.000 ₫ · 3 đơn">
+                                    <span class="sr-chart-bar__area"><i style="height:87.52%"></i></span>
+                                    <span class="sr-chart-bar__label">23/12</span>
+                                </div>
+                                                    </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="sr-card sr-category-card">
+                <div class="sr-card-head"><div><span class="sr-card-kicker">CƠ CẤU</span><h2>Doanh thu theo danh mục</h2></div></div>
+                                    <div class="sr-category-content">
+                        <div class="sr-donut" style="background:conic-gradient(#174c35 0% 44.407622203811%, #4f96bc 44.407622203811% 64.581607290804%, #e0a13a 64.581607290804% 80.944490472245%, #a46aad 80.944490472245% 95.526097763049%, #db7959 95.526097763049% 100%)" role="img" aria-label="Tỷ trọng doanh thu theo danh mục">
+                            <div class="sr-donut-center"><strong>2,4 tr</strong><span>Danh mục</span></div>
+                        </div>
+                        <div class="sr-category-list">
+                                                                                            <div class="sr-category-row" title="Cà phê: 1.072.000 ₫">
+                                    <span class="sr-category-name"><i style="background:#174c35"></i>Cà phê</span>
+                                    <strong>44%</strong>
+                                </div>
+                                                                                            <div class="sr-category-row" title="Bánh: 487.000 ₫">
+                                    <span class="sr-category-name"><i style="background:#4f96bc"></i>Bánh</span>
+                                    <strong>20%</strong>
+                                </div>
+                                                                                            <div class="sr-category-row" title="Bingsu: 395.000 ₫">
+                                    <span class="sr-category-name"><i style="background:#e0a13a"></i>Bingsu</span>
+                                    <strong>16%</strong>
+                                </div>
+                                                                                            <div class="sr-category-row" title="Trà: 352.000 ₫">
+                                    <span class="sr-category-name"><i style="background:#a46aad"></i>Trà</span>
+                                    <strong>15%</strong>
+                                </div>
+                                                                                            <div class="sr-category-row" title="Khác: 108.000 ₫">
+                                    <span class="sr-category-name"><i style="background:#db7959"></i>Khác</span>
+                                    <strong>4%</strong>
+                                </div>
+                                                    </div>
+                    </div>
+                            </article>
+        </section>
+
+        <section class="sr-mix-grid" aria-label="Phân bổ đơn hàng">
+            <article class="sr-card sr-mix-card">
+                <div class="sr-card-head"><div><span class="sr-card-kicker">THU NGÂN</span><h2>Phương thức thanh toán</h2></div></div>
+                                                                                                <div class="sr-mix-row">
+                        <div><strong>Tiền mặt</strong><span>6 giao dịch</span></div>
+                        <b>63%</b>
+                        <span class="sr-progress" aria-hidden="true"><i style="width:63.30%;background:#174c35"></i></span>
+                    </div>
+                                                                                                <div class="sr-mix-row">
+                        <div><strong>Chuyển khoản / MoMo</strong><span>5 giao dịch</span></div>
+                        <b>37%</b>
+                        <span class="sr-progress" aria-hidden="true"><i style="width:36.70%;background:#4f96bc"></i></span>
+                    </div>
+                            </article>
+            <article class="sr-card sr-mix-card">
+                <div class="sr-card-head"><div><span class="sr-card-kicker">PHỤC VỤ</span><h2>Hình thức đơn hàng</h2></div></div>
+                                                                                                <div class="sr-mix-row">
+                        <div><strong>Tại quán</strong><span>7 đơn</span></div>
+                        <b>64%</b>
+                        <span class="sr-progress" aria-hidden="true"><i style="width:63.64%;background:#174c35"></i></span>
+                    </div>
+                                                                                                <div class="sr-mix-row">
+                        <div><strong>Mang đi</strong><span>4 đơn</span></div>
+                        <b>36%</b>
+                        <span class="sr-progress" aria-hidden="true"><i style="width:36.36%;background:#e0a13a"></i></span>
+                    </div>
+                            </article>
+        </section>
+
+        <section class="sr-card sr-items-card">
+            <div class="sr-card-head">
+                <div><span class="sr-card-kicker">MẶT HÀNG</span><h2>Doanh thu theo món và topping</h2></div>
+                <a class="sr-text-link" href="./products.html">Quản lý món <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+            <div class="sr-tabs" role="group" aria-label="Lọc mặt hàng" data-report-item-tabs>
+                <button type="button" data-item-filter="all" aria-pressed="true">Tất cả <span>12</span></button>
+                <button type="button" data-item-filter="product" aria-pressed="false" >Món <span>9</span></button>
+                <button type="button" data-item-filter="topping" aria-pressed="false" >Topping <span>3</span></button>
+                <button type="button" data-item-filter="unsold" aria-pressed="false" >Chưa bán <span>3</span></button>
+            </div>
+            <div class="sr-table-scroll sr-items-scroll" data-report-item-list>
+                <table class="sr-table">
+                    <thead><tr><th>Mặt hàng</th><th>Số lượng</th><th>Doanh thu</th></tr></thead>
+                    <tbody>
+                                            <tr data-report-item-type="product" data-report-item-unsold="0">
+                            <td><strong>Matcha Latte</strong><small>Món</small></td>
+                            <td>8</td>
+                            <td>542.000 ₫</td>
+                        </tr>
+                                            <tr data-report-item-type="product" data-report-item-unsold="0">
+                            <td><strong>Bingsu xoài</strong><small>Món</small></td>
+                            <td>5</td>
+                            <td>395.000 ₫</td>
+                        </tr>
+                                            <tr data-report-item-type="product" data-report-item-unsold="0">
+                            <td><strong>Brownie chocolate</strong><small>Món</small></td>
+                            <td>6</td>
+                            <td>320.000 ₫</td>
+                        </tr>
+                                            <tr data-report-item-type="product" data-report-item-unsold="0">
+                            <td><strong>Cà phê sữa dừa</strong><small>Món</small></td>
+                            <td>5</td>
+                            <td>305.000 ₫</td>
+                        </tr>
+                                            <tr data-report-item-type="product" data-report-item-unsold="0">
+                            <td><strong>Matcha đá xay</strong><small>Món</small></td>
+                            <td>3</td>
+                            <td>225.000 ₫</td>
+                        </tr>
+                                            <tr data-report-item-type="product" data-report-item-unsold="0">
+                            <td><strong>Trà dâu tươi</strong><small>Món</small></td>
+                            <td>3</td>
+                            <td>185.000 ₫</td>
+                        </tr>
+                                            <tr data-report-item-type="product" data-report-item-unsold="0">
+                            <td><strong>Trà đào cam sả</strong><small>Món</small></td>
+                            <td>3</td>
+                            <td>167.000 ₫</td>
+                        </tr>
+                                            <tr data-report-item-type="product" data-report-item-unsold="0">
+                            <td><strong>Tiramisu</strong><small>Món</small></td>
+                            <td>3</td>
+                            <td>167.000 ₫</td>
+                        </tr>
+                                            <tr data-report-item-type="product" data-report-item-unsold="0">
+                            <td><strong>Coca-Cola lon</strong><small>Món</small></td>
+                            <td>9</td>
+                            <td>108.000 ₫</td>
+                        </tr>
+                                            <tr data-report-item-type="topping" data-report-item-unsold="1">
+                            <td><strong>Kem cheese</strong><small>Topping · Chưa bán</small></td>
+                            <td>0</td>
+                            <td>0 ₫</td>
+                        </tr>
+                                            <tr data-report-item-type="topping" data-report-item-unsold="1">
+                            <td><strong>Thạch đào</strong><small>Topping · Chưa bán</small></td>
+                            <td>0</td>
+                            <td>0 ₫</td>
+                        </tr>
+                                            <tr data-report-item-type="topping" data-report-item-unsold="1">
+                            <td><strong>Trân châu đen</strong><small>Topping · Chưa bán</small></td>
+                            <td>0</td>
+                            <td>0 ₫</td>
+                        </tr>
+                                        </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="sr-card sr-daily-card">
+            <div class="sr-card-head">
+                <div><span class="sr-card-kicker">ĐỐI CHIẾU</span><h2>Theo ngày</h2></div>
+                <span class="sr-card-aside">7 ngày</span>
+            </div>
+            <div class="sr-table-scroll">
+                <table class="sr-table sr-daily-table">
+                    <thead><tr><th>Ngày</th><th>Đơn</th><th>Món</th><th>Trung bình / đơn</th><th>Doanh thu</th><th>Tiền nhập hàng</th></tr></thead>
+                    <tbody>
+                                            <tr>
+                            <td><strong>23/12/2026</strong></td>
+                            <td>3</td>
+                            <td>8</td>
+                            <td>168.333 ₫</td>
+                            <td class="sr-money">505.000 ₫</td>
+                            <td>265.500 ₫</td>
+                        </tr>
+                                            <tr>
+                            <td><strong>22/12/2026</strong></td>
+                            <td>2</td>
+                            <td>9</td>
+                            <td>288.500 ₫</td>
+                            <td class="sr-money">577.000 ₫</td>
+                            <td>0 ₫</td>
+                        </tr>
+                                            <tr>
+                            <td><strong>21/12/2026</strong></td>
+                            <td>1</td>
+                            <td>5</td>
+                            <td>263.000 ₫</td>
+                            <td class="sr-money">263.000 ₫</td>
+                            <td>0 ₫</td>
+                        </tr>
+                                            <tr>
+                            <td><strong>20/12/2026</strong></td>
+                            <td>1</td>
+                            <td>6</td>
+                            <td>225.000 ₫</td>
+                            <td class="sr-money">225.000 ₫</td>
+                            <td>0 ₫</td>
+                        </tr>
+                                            <tr>
+                            <td><strong>19/12/2026</strong></td>
+                            <td>1</td>
+                            <td>4</td>
+                            <td>276.000 ₫</td>
+                            <td class="sr-money">276.000 ₫</td>
+                            <td>0 ₫</td>
+                        </tr>
+                                            <tr>
+                            <td><strong>18/12/2026</strong></td>
+                            <td>2</td>
+                            <td>10</td>
+                            <td>234.500 ₫</td>
+                            <td class="sr-money">469.000 ₫</td>
+                            <td>0 ₫</td>
+                        </tr>
+                                            <tr>
+                            <td><strong>17/12/2026</strong></td>
+                            <td>1</td>
+                            <td>3</td>
+                            <td>99.000 ₫</td>
+                            <td class="sr-money">99.000 ₫</td>
+                            <td>0 ₫</td>
+                        </tr>
+                                        </tbody>
+                    <tfoot><tr><th>Tổng kỳ</th><th>11</th><th>45</th><th>219.455 ₫</th><th>2.414.000 ₫</th><th>265.500 ₫</th></tr></tfoot>
+                </table>
+            </div>
+        </section>
+
+        <details class="sr-method-note">
+            <summary><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Cách tính số liệu</summary>
+            <p>Doanh thu chỉ tính đơn đã hoàn tất và thanh toán. Tiền nhập hàng tính theo ngày xác nhận phiếu, không phải giá vốn nguyên liệu đã sử dụng. Số món gồm cả món tặng.</p>
+        </details>
+    </div>
+                    </main>
+    </div>
+        <script defer src="./public/admin/js/ajax-filters.js?v=20261214-reports-v1"></script>
+<script>
+document.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-report-item-tabs] button[data-item-filter]');
+    if (!button || button.disabled) return;
+    const tabs = button.closest('[data-report-item-tabs]');
+    const list = button.closest('[data-ajax-results="reports"]')?.querySelector('[data-report-item-list]');
+    if (!tabs || !list) return;
+    const filter = button.dataset.itemFilter;
+    tabs.querySelectorAll('button[data-item-filter]').forEach((tab) => {
+        tab.setAttribute('aria-pressed', String(tab === button));
+    });
+    list.querySelectorAll('tr[data-report-item-type]').forEach((row) => {
+        row.hidden = filter === 'unsold'
+            ? row.dataset.reportItemUnsold !== '1'
+            : filter !== 'all' && row.dataset.reportItemType !== filter;
+    });
+    list.scrollTop = 0;
+});
+</script>
+    <script src="./public/admin/js/interface.js?v=20261203-mobile-drawer-v1" defer></script>
+    <script src="./public/admin/js/status-toggle.js?v=20261214-login-access-v1" defer></script>
+<span class="snowa-demo-label" title="Giao diện gốc Laravel · Dữ liệu mẫu">DEMO</span>
+</body>
+</html>

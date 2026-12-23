@@ -1,0 +1,375 @@
+/* Mobile layout overrides are loaded after each page stylesheet on purpose. */
+@media (max-width: 850px) {
+    html:has(.dashboard-shell),
+    body:has(.dashboard-shell) {
+        min-width: 320px;
+        overflow-x: hidden;
+    }
+
+    body .dashboard-shell {
+        display: block !important;
+        min-height: 100dvh;
+        overflow-x: clip;
+    }
+
+    body .dashboard-shell .main-area {
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 100dvh;
+        margin: 0 !important;
+    }
+
+    body .dashboard-shell .sidebar {
+        position: fixed !important;
+        inset: 0 auto 0 0 !important;
+        z-index: 90 !important;
+        display: flex !important;
+        width: min(296px, calc(100vw - 48px)) !important;
+        height: 100dvh !important;
+        max-height: 100dvh;
+        padding: 16px 13px 12px !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        overscroll-behavior: contain;
+        transform: translateX(-105%) !important;
+        transition: transform .24s cubic-bezier(.2, .75, .25, 1), visibility 0s linear .24s !important;
+        box-shadow: none !important;
+        visibility: hidden;
+    }
+
+    body.sidebar-open .dashboard-shell .sidebar {
+        width: min(296px, calc(100vw - 48px)) !important;
+        padding: 16px 13px 12px !important;
+        transform: translateX(0) !important;
+        visibility: visible;
+        transition: transform .24s cubic-bezier(.2, .75, .25, 1), visibility 0s !important;
+        box-shadow: 18px 0 48px rgba(8, 32, 17, .28) !important;
+    }
+
+    body .dashboard-shell .sidebar a.brand {
+        min-height: 70px !important;
+        justify-content: flex-start !important;
+        padding: 0 48px 12px 6px !important;
+    }
+
+    body .dashboard-shell .sidebar .brand-logo {
+        width: min(100%, 164px) !important;
+        max-height: 46px !important;
+        object-fit: contain;
+    }
+
+    body .dashboard-shell .sidebar-label {
+        display: block !important;
+        padding: 8px 11px !important;
+    }
+
+    body .dashboard-shell .side-nav {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        width: 100% !important;
+        min-height: 0;
+        gap: 4px !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+    }
+
+    body .dashboard-shell .nav-link {
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 44px !important;
+        flex: 0 0 44px !important;
+        justify-content: flex-start !important;
+        gap: 12px !important;
+        padding: 0 12px !important;
+        border-radius: 11px !important;
+        font-size: 14px !important;
+        white-space: nowrap !important;
+    }
+
+    body .dashboard-shell .nav-link span {
+        display: inline !important;
+    }
+
+    body .dashboard-shell .nav-link i {
+        width: 20px !important;
+        flex: 0 0 20px !important;
+        text-align: center;
+    }
+
+    body .dashboard-shell .sidebar-bottom {
+        display: none !important;
+        background: none !important;
+        background-image: none !important;
+    }
+
+    .sidebar-toggle {
+        display: grid !important;
+        position: relative;
+        z-index: 95;
+        width: 40px !important;
+        height: 40px !important;
+        flex: 0 0 40px !important;
+        place-items: center;
+        border: 1px solid #dce8df !important;
+        border-radius: 12px !important;
+        background: #fff !important;
+        color: #236b3c !important;
+        box-shadow: 0 3px 10px rgba(23, 64, 37, .08);
+    }
+
+    body.sidebar-open .sidebar-toggle {
+        visibility: hidden;
+        pointer-events: none;
+    }
+
+    body .dashboard-shell .sidebar-drawer-close {
+        position: absolute !important;
+        top: 15px !important;
+        right: 12px !important;
+        z-index: 2;
+        display: none;
+        width: 38px !important;
+        height: 38px !important;
+        place-items: center;
+        border: 1px solid rgba(255, 255, 255, .2) !important;
+        border-radius: 11px !important;
+        background: rgba(255, 255, 255, .1) !important;
+        color: #fff !important;
+    }
+
+    body.sidebar-open .dashboard-shell .sidebar-drawer-close {
+        display: grid !important;
+    }
+
+    .sidebar-overlay {
+        position: fixed !important;
+        inset: 0 !important;
+        z-index: 80 !important;
+        display: block;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        border: 0;
+        background: rgba(8, 28, 16, .5) !important;
+        backdrop-filter: blur(2px);
+    }
+
+    .sidebar-overlay[hidden] { display: none !important; }
+
+    body .dashboard-shell .topbar {
+        position: sticky !important;
+        top: 0;
+        z-index: 70 !important;
+        width: 100%;
+        min-width: 0;
+        height: 64px !important;
+        gap: 12px !important;
+        padding: 0 16px !important;
+    }
+
+    body.sidebar-open .dashboard-shell .topbar { z-index: 60 !important; }
+
+    body .dashboard-shell :is(.page-content, .home-content, .staff-content) {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin-inline: auto !important;
+        padding: 20px 18px 30px !important;
+    }
+
+    body .dashboard-shell :is(.app-page-heading, .page-heading, .home-title-row, .staff-title-row) {
+        align-items: flex-start !important;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    body .dashboard-shell :is(.app-page-heading, .page-heading, .home-title-row, .staff-title-row) h1 {
+        font-size: clamp(22px, 5vw, 28px) !important;
+        line-height: 1.2;
+    }
+
+    body .dashboard-shell :is(.home-metrics-core, .home-main-grid-core, .home-lower-core, .customer-directory-layout, .staff-directory-layout, .order-view-body) {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    body .dashboard-shell .home-metrics-core { gap: 12px !important; }
+    body .dashboard-shell .home-metric { width: 100%; min-width: 0; min-height: 112px; }
+    body .dashboard-shell .home-panel { min-width: 0; padding: 18px !important; }
+
+    body .dashboard-shell :is(.home-title-actions, .home-custom-date-form, .report-custom-date, .report-period-row) {
+        max-width: 100%;
+    }
+
+    body .dashboard-shell .home-date-picker { width: 100%; }
+    body .dashboard-shell .home-date { width: 100%; min-height: 44px; justify-content: space-between; }
+    body .dashboard-shell .home-date-panel { width: min(100%, 440px); }
+
+    body .dashboard-shell :is(.home-custom-date-form, .report-custom-date) {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    body .dashboard-shell :is(.home-custom-date-form button, .report-custom-date button) {
+        grid-column: 1 / -1;
+        min-height: 44px;
+    }
+
+    body .dashboard-shell :is(.panel, .data-panel, .home-panel, .home-metric, .customer-panel, .report-panel, .staff-list-panel, .staff-detail) {
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    body .dashboard-shell :is(input, select, textarea) {
+        max-width: 100%;
+        font-size: 16px !important;
+    }
+
+    body .dashboard-shell :is(button, .button-primary, .button-light, .button-secondary) {
+        min-height: 40px;
+        max-width: 100%;
+        white-space: normal;
+    }
+
+    body .dashboard-shell :is([class*="table-wrap"], [class*="table-scroll"], [class*="table-responsive"], .table-panel) {
+        max-width: 100%;
+        overflow-x: auto !important;
+        overscroll-behavior-x: contain;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    body .dashboard-shell :is([class*="table-wrap"], [class*="table-scroll"], [class*="table-responsive"], .table-panel) > table,
+    body .dashboard-shell :is([class*="table-wrap"], [class*="table-scroll"], [class*="table-responsive"], .table-panel) table {
+        min-width: 640px;
+    }
+
+    body .dashboard-shell :is(.data-panel, .panel):has(> table) { max-width: 100%; overflow-x: auto; }
+
+    body .dashboard-shell :is(.pos-layout, .pos-main-layout) {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    body .dashboard-shell .pos-order-panel {
+        position: static !important;
+        width: 100%;
+        max-height: none !important;
+    }
+
+    body .dashboard-shell :is(.product-form-grid, .category-form-grid, .promotion-form-grid, .settings-grid, .access-fields) {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    body .dashboard-shell :is(.product-form-section, .category-form-panel, .promotion-form-card, .settings-card, .access-role-card) {
+        min-width: 0;
+        padding: 16px !important;
+    }
+
+    body .dashboard-shell dialog {
+        width: min(560px, calc(100vw - 28px)) !important;
+        max-width: calc(100vw - 28px) !important;
+        max-height: calc(100dvh - 28px) !important;
+        margin: auto;
+        overflow-y: auto;
+        border-radius: 18px !important;
+    }
+}
+
+@media (max-width: 600px) {
+    body .dashboard-shell .topbar {
+        height: 60px !important;
+        gap: 8px !important;
+        padding-inline: 12px !important;
+    }
+
+    body .dashboard-shell .topbar .breadcrumb {
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow: hidden;
+        font-size: 12px !important;
+    }
+
+    body .dashboard-shell .topbar .breadcrumb a,
+    body .dashboard-shell .topbar .breadcrumb > span { display: none !important; }
+    body .dashboard-shell .topbar .breadcrumb strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    body .dashboard-shell .topbar-actions { gap: 6px !important; flex: 0 0 auto; }
+    body .dashboard-shell .topbar-actions .admin-profile > span:last-child { display: none !important; }
+    body .dashboard-shell .topbar-actions .avatar { width: 32px !important; height: 32px !important; }
+
+    body .dashboard-shell :is(.page-content, .home-content, .staff-content) {
+        padding: 16px 14px 24px !important;
+    }
+
+    body .dashboard-shell :is(.app-page-heading, .page-heading, .home-title-row, .staff-title-row) {
+        margin-bottom: 16px !important;
+        padding-bottom: 14px !important;
+    }
+
+    body .dashboard-shell :is(.home-title-actions, .page-heading-actions, .staff-title-actions, .title-actions) {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    body .dashboard-shell :is(.home-title-actions > *, .page-heading-actions > *, .staff-title-actions > *, .title-actions > *) {
+        max-width: 100%;
+    }
+
+    body .dashboard-shell .home-metric {
+        grid-template-columns: 48px minmax(0, 1fr) !important;
+        gap: 12px !important;
+        min-height: 108px !important;
+        padding: 14px !important;
+        border-radius: 17px !important;
+    }
+
+    body .dashboard-shell .home-metric-icon { width: 46px !important; height: 46px !important; }
+    body .dashboard-shell .home-metric > div { min-width: 0; }
+    body .dashboard-shell .home-metric > div > strong { font-size: clamp(19px, 5vw, 24px) !important; overflow-wrap: anywhere; }
+    body .dashboard-shell .home-metric .metric-change { flex-wrap: wrap; font-size: 12px; }
+    body .dashboard-shell .home-metric .metric-change small { font-size: 10px; }
+
+    body .dashboard-shell :is(.home-panel, .panel, .data-panel, .report-panel, .customer-panel, .staff-list-panel, .staff-detail) {
+        padding: 15px !important;
+        border-radius: 16px !important;
+    }
+
+    body .dashboard-shell .home-panel-head { align-items: flex-start !important; flex-wrap: wrap; gap: 10px; }
+    body .dashboard-shell .home-panel-head h2 { font-size: 17px !important; }
+
+    body .dashboard-shell :is(.home-custom-date-form, .report-custom-date) {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    body .dashboard-shell :is(.home-custom-date-form button, .report-custom-date button) { grid-column: auto; width: 100%; }
+
+    body .dashboard-shell :is(.pos-layout, .pos-main-layout) { gap: 12px !important; }
+    body .dashboard-shell .pos-catalog-panel,
+    body .dashboard-shell .pos-order-panel { padding: 13px !important; border-radius: 16px !important; }
+    body .dashboard-shell .pos-toolbar { flex-wrap: wrap; }
+    body .dashboard-shell .pos-product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 9px !important; }
+    body .dashboard-shell .pos-product { min-width: 0; }
+    body .dashboard-shell .pos-product-art { height: clamp(90px, 30vw, 140px) !important; }
+
+    body .dashboard-shell :is(.order-print-actions, .order-detail-actions, .form-actions, .modal-actions) {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    body .dashboard-shell :is(.order-print-actions > *, .order-detail-actions > *, .form-actions > *, .modal-actions > *) {
+        flex: 1 1 auto;
+    }
+
+    body .dashboard-shell :is(.product-row, .category-row, .promo-detail-heading) { min-width: 0; }
+}
+
+@media (max-width: 380px) {
+    body .dashboard-shell :is(.page-content, .home-content, .staff-content) { padding-inline: 11px !important; }
+    body .dashboard-shell .topbar { padding-inline: 9px !important; }
+    body .dashboard-shell .home-metric { padding: 12px !important; gap: 9px !important; }
+    body .dashboard-shell .home-panel { padding: 13px !important; }
+    body .dashboard-shell .pos-product-grid { grid-template-columns: minmax(0, 1fr) !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body .dashboard-shell .sidebar { transition: none !important; }
+}

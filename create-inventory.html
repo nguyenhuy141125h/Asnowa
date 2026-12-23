@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<script>window.snowaDemoSource="/admin/inventory/create";window.snowaAssetBase='./public/admin';window.snowaRoutes={"index.html":"./index.html","sales.html":"./sales.html","orders.html":"./orders.html","order-detail.html":"./order-detail.html","reports.html":"./reports.html","products.html":"./products.html","create-product.html":"./create-product.html","product-categories.html":"./product-categories.html","create-category.html":"./create-category.html","toppings.html":"./toppings.html","create-topping.html":"./create-topping.html","inventory.html":"./inventory.html","create-inventory.html":"./create-inventory.html","inventory-alerts.html":"./inventory-alerts.html","inventory-receipt.html":"./inventory-receipt.html","inventory-receipts.html":"./inventory-receipts.html","inventory-issue.html":"./inventory-issue.html","inventory-transactions.html":"./inventory-transactions.html","customers.html":"./customers.html","promotions-admin.html":"./promotions-admin.html","create-promotion.html":"./create-promotion.html","staff.html":"./staff.html","create-staff.html":"./create-staff.html","managers.html":"./managers.html","team.html":"./team.html","roles.html":"./roles.html","create-role.html":"./create-role.html","pages.html":"./pages.html","create-page.html":"./create-page.html","contacts.html":"./contacts.html","activity-logs.html":"./activity-logs.html","settings.html":"./settings.html","profile.html":"./profile.html","login.html":"./login.html","edit-product.html":"./edit-product.html","edit-category.html":"./edit-category.html","edit-staff.html":"./edit-staff.html","edit-topping.html":"./edit-topping.html","edit-role.html":"./edit-role.html","edit-page.html":"./edit-page.html","inventory-detail.html":"./inventory-detail.html","promotion-detail.html":"./promotion-detail.html"};</script>
+<script src="./public/js/laravel-demo-data.js"></script>
+<script src="./public/js/laravel-demo.js"></script>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#103c25">
+    <title>SNOWA · Thêm nguyên liệu</title>
+    <link rel="icon" type="image/png" href="./public/admin/images/favicon.png">
+    
+    
+    <link href="./public/vendor/fonts.css" rel="stylesheet">
+    <link rel="stylesheet" href="./public/vendor/fontawesome/css/all.min.css">
+    
+    <link rel="stylesheet" href="./public/admin/css/admin-common.css?v=20261214-select-opens-down-v2">
+        <link rel="stylesheet" href="./public/admin/css/inventory.css?v=20261207-create-unit-layout-v3">
+    <link rel="stylesheet" href="./public/admin/css/admin-readability.css?v=20261209-search-focus-v2">
+    <link rel="stylesheet" href="./public/admin/css/mobile-responsive.css?v=20261203-helpdesk-drawer-v2">
+<link rel="stylesheet" href="./public/css/laravel-demo.css">
+</head>
+<body class="page-inventory page-inventory-create">
+    <div class="dashboard-shell ">
+        <aside class="sidebar" id="admin-sidebar" aria-label="Menu quản lý cửa hàng">
+    <button class="sidebar-drawer-close" type="button" data-sidebar-close aria-label="Đóng menu điều hướng" title="Đóng menu">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+    <a class="brand" href="./index.html" aria-label="SNOWA trang chủ">
+        <img class="brand-logo" src="./public/admin/images/logo.webp" alt="SNOWA · Fresh Moments Cafe">
+    </a>
+
+    <div class="sidebar-label">QUẢN LÝ CỬA HÀNG</div>
+
+    <nav class="side-nav" aria-label="Điều hướng chính">
+                <a class="nav-link "
+            href="./index.html" title="Tổng quan"
+            >
+            <i class="fa-solid fa-chart-pie" aria-hidden="true"></i>
+            <span>Tổng quan</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./sales.html" title="Bán hàng (POS)"
+            >
+            <i class="fa-solid fa-cash-register" aria-hidden="true"></i>
+            <span>Bán hàng (POS)</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./orders.html" title="Đơn hàng"
+            >
+            <i class="fa-solid fa-receipt" aria-hidden="true"></i>
+            <span>Đơn hàng</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./reports.html" title="Báo cáo"
+            >
+            <i class="fa-solid fa-chart-column" aria-hidden="true"></i>
+            <span>Báo cáo</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./products.html" title="Sản phẩm"
+            >
+            <i class="fa-solid fa-mug-hot" aria-hidden="true"></i>
+            <span>Sản phẩm</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./product-categories.html" title="Danh mục sản phẩm"
+            >
+            <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+            <span>Danh mục sản phẩm</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./toppings.html" title="Topping"
+            >
+            <i class="fa-solid fa-ice-cream" aria-hidden="true"></i>
+            <span>Topping</span>
+        </a>
+        
+                <a class="nav-link active"
+            href="./inventory.html" title="Kho hàng"
+             aria-current="page" >
+            <i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i>
+            <span>Kho hàng</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./customers.html" title="Khách hàng"
+            >
+            <i class="fa-solid fa-users" aria-hidden="true"></i>
+            <span>Khách hàng</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./promotions-admin.html" title="Khuyến mãi"
+            >
+            <i class="fa-solid fa-tags" aria-hidden="true"></i>
+            <span>Khuyến mãi</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./contacts.html" title="Liên hệ từ khách"
+            >
+            <i class="fa-solid fa-envelope-open-text" aria-hidden="true"></i>
+            <span>Liên hệ</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./pages.html" title="Bài viết"
+            >
+            <i class="fa-solid fa-newspaper" aria-hidden="true"></i>
+            <span>Bài viết</span>
+        </a>
+        
+                        <details class="nav-group" >
+            <summary class="nav-link nav-group-toggle " >
+                <i class="fa-solid fa-people-group" aria-hidden="true"></i>
+                <span>Đội ngũ</span>
+                <i class="fa-solid fa-chevron-down nav-group-chevron" aria-hidden="true"></i>
+            </summary>
+            <div class="nav-submenu">
+                <a class="" href="./staff.html?team=employees">Nhân viên</a>
+                <a class="" href="./managers.html">Quản lý</a>
+            </div>
+        </details>
+        
+                <a class="nav-link "
+            href="./activity-logs.html" title="Lịch sử thao tác"
+            >
+            <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+            <span>Lịch sử thao tác</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./settings.html" title="Cài đặt"
+            >
+            <i class="fa-solid fa-gear" aria-hidden="true"></i>
+            <span>Cài đặt</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./roles.html" title="Phân quyền"
+            >
+            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+            <span>Phân quyền</span>
+        </a>
+        
+        <a class="nav-link "
+            href="./profile.html" title="Thông tin cá nhân"
+            >
+            <i class="fa-solid fa-user-circle" aria-hidden="true"></i>
+            <span>Thông tin cá nhân</span>
+        </a>
+    </nav>
+
+    <footer class="sidebar-bottom">
+    <span>Fresh moments, every day</span>
+</footer>
+</aside>
+        <button class="sidebar-overlay" type="button" data-sidebar-overlay aria-label="Đóng menu điều hướng" hidden></button>
+        <main class="main-area">
+            <header class="topbar">
+    <button class="sidebar-toggle" type="button" data-sidebar-toggle aria-controls="admin-sidebar" aria-expanded="false" aria-label="Mở menu điều hướng" title="Mở menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+    </button>
+            <span class="breadcrumb">
+            <a href="./index.html">Quản lý cửa hàng</a>
+            <span aria-hidden="true">›</span>
+            <strong>Thêm nguyên liệu</strong>
+        </span>
+    
+    <div class="topbar-actions">
+        <a class="admin-profile" href="./profile.html" aria-label="Thông tin cá nhân của Quản trị viên">
+                            <span class="avatar" aria-hidden="true">Q</span>
+                        <span class="admin-profile-copy">
+                <strong>Quản trị viên</strong>
+                <small>SNOWA Cafe</small>
+            </span>
+        </a>
+
+        <form class="topbar-logout-form" method="POST" action="./demo-api/admin/logout" data-server-form>
+            <input type="hidden" name="_token" value="demo-only" autocomplete="off">            <button class="topbar-logout-button" type="submit" aria-label="Đăng xuất" title="Đăng xuất">
+                <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
+                <span>Đăng xuất</span>
+            </button>
+        </form>
+    </div>
+</header>
+                            <div class="page-content inventory-create-page">
+    <div class="page-heading app-page-heading">
+        <div>
+            <h1><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i><span>Thêm nguyên liệu</span></h1>
+            <p>Khai báo nguyên liệu để dùng trong kho và công thức sản phẩm.</p>
+        </div>
+        <a class="button-light admin-back-button" href="./inventory.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Quay lại kho hàng</a>
+    </div>
+
+        
+    <form class="inventory-create-form" method="POST" action="./inventory.html" data-server-form data-inventory-live-create>
+        <input type="hidden" name="_token" value="demo-only" autocomplete="off">        <section class="inventory-create-card panel" aria-labelledby="inventory-create-title">
+            <div class="inventory-create-section-heading">
+                <span class="inventory-dialog-icon"><i class="fa-regular fa-rectangle-list" aria-hidden="true"></i></span>
+                <div><h2 id="inventory-create-title">Thông tin nguyên liệu</h2><p>Điền thông tin cần thiết để theo dõi tồn kho.</p></div>
+            </div>
+
+            <div class="inventory-create-fields">
+                <label class="field-wide" for="inventory-name">
+                    <span class="inventory-field-label">Tên nguyên liệu <b>*</b></span>
+                    <input id="inventory-name" name="name" type="text" maxlength="150" value="" placeholder="Ví dụ: Bột matcha" autocomplete="off"  required autofocus>
+                                    </label>
+
+                <label for="inventory-unit">
+                    <span class="inventory-field-label">Đơn vị lưu kho <b>*</b></span>
+                    <select id="inventory-unit" name="unit"  required>
+                        <option value="">Chọn đơn vị</option>
+                                                    <option value="g" >g</option>
+                                                    <option value="ml" >ml</option>
+                                                    <option value="Cái" >Cái</option>
+                                                    <option value="Hũ" >Hũ</option>
+                                                    <option value="Gói" >Gói</option>
+                                                    <option value="phần" >phần</option>
+                                                <option value="__custom" >+ Tạo đơn vị mới</option>
+                    </select>
+                    <small>Ưu tiên g hoặc ml cho nguyên liệu dùng trong công thức.</small>
+                                    </label>
+
+                <label class="inventory-custom-unit-field" for="inventory-custom-unit" data-custom-unit-field  hidden >
+                    <span class="inventory-field-label">Tên đơn vị mới <b>*</b></span>
+                    <input id="inventory-custom-unit" name="custom_unit" type="text" maxlength="20" value="" placeholder="Ví dụ: Chai, Túi" autocomplete="off"  >
+                    <small>Đơn vị mới sẽ xuất hiện trong lần tạo nguyên liệu sau.</small>
+                                    </label>
+
+                <label for="inventory-min-stock">
+                    <span class="inventory-field-label">Mức cảnh báo tồn tối thiểu</span>
+                    <span class="inventory-input-with-unit"><input id="inventory-min-stock" name="min_stock" type="number" min="0" max="999999999.999" step="any" value="0" ><span data-create-unit>đơn vị</span></span>
+                    <small>Đặt 0 nếu chưa cần cảnh báo sắp hết.</small>
+                                    </label>
+            </div>
+
+            <div class="inventory-create-stock-hint"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Tồn kho bắt đầu từ 0. Khi hàng về, tạo phiếu nhập để ghi số lượng và đơn giá thực tế.</span></div>
+            <div class="inventory-create-footer">
+                <a class="button-light" href="./inventory.html">Hủy</a>
+                <button class="button-primary" type="submit"><i class="fa-solid fa-check" aria-hidden="true"></i> Tạo nguyên liệu</button>
+            </div>
+        </section>
+
+        <aside class="inventory-create-aside">
+            <section class="inventory-create-stock-card panel" aria-labelledby="inventory-create-stock-title">
+                <div class="inventory-create-aside-heading"><span class="inventory-create-aside-icon"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i></span><div><h2 id="inventory-create-stock-title">Tồn kho ban đầu</h2><p>Sau khi tạo nguyên liệu</p></div></div>
+                <div class="inventory-create-stock-value"><strong>0</strong><span data-create-unit-copy>đơn vị</span></div>
+                <span class="inventory-create-stock-status"><i aria-hidden="true"></i> Chưa nhập kho</span>
+                <p class="inventory-create-aside-note">Số lượng chỉ tăng khi bạn ghi nhận phiếu nhập kho.</p>
+            </section>
+            <section class="inventory-create-flow-card panel" aria-labelledby="inventory-create-flow-title">
+                <h2 id="inventory-create-flow-title">Quy trình nhập kho</h2>
+                <ol>
+                    <li class="is-current"><span>1</span><div><strong>Tạo nguyên liệu</strong><small>Đặt tên, đơn vị và mức cảnh báo.</small></div></li>
+                    <li><span>2</span><div><strong>Lập phiếu nhập</strong><small>Ghi số lượng và giá của từng lần nhập.</small></div></li>
+                    <li><span>3</span><div><strong>Theo dõi tồn kho</strong><small>Xem số lượng hiện có trong kho.</small></div></li>
+                </ol>
+            </section>
+        </aside>
+    </form>
+</div>
+                    </main>
+    </div>
+            <script defer src="./public/admin/js/inventory-create-live.js?v=20261116-v1"></script>
+    <script src="./public/admin/js/interface.js?v=20261203-mobile-drawer-v1" defer></script>
+    <script src="./public/admin/js/status-toggle.js?v=20261214-login-access-v1" defer></script>
+<span class="snowa-demo-label" title="Giao diện gốc Laravel · Dữ liệu mẫu">DEMO</span>
+</body>
+</html>

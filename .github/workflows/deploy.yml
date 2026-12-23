@@ -25,10 +25,12 @@ jobs:
         uses: actions/checkout@v6
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
+      - name: Package static interface only
+        run: node scripts/package-site.cjs
       - name: Upload site files
         uses: actions/upload-pages-artifact@v4
         with:
-          path: .
+          path: .site
       - name: Deploy site
         id: deployment
         uses: actions/deploy-pages@v4

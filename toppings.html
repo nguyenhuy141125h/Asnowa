@@ -1,101 +1,337 @@
 <!doctype html>
 <html lang="vi">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+<script>window.snowaDemoSource="/admin/toppings";window.snowaAssetBase='./public/admin';window.snowaRoutes={"index.html":"./index.html","sales.html":"./sales.html","orders.html":"./orders.html","order-detail.html":"./order-detail.html","reports.html":"./reports.html","products.html":"./products.html","create-product.html":"./create-product.html","product-categories.html":"./product-categories.html","create-category.html":"./create-category.html","toppings.html":"./toppings.html","create-topping.html":"./create-topping.html","inventory.html":"./inventory.html","create-inventory.html":"./create-inventory.html","inventory-alerts.html":"./inventory-alerts.html","inventory-receipt.html":"./inventory-receipt.html","inventory-receipts.html":"./inventory-receipts.html","inventory-issue.html":"./inventory-issue.html","inventory-transactions.html":"./inventory-transactions.html","customers.html":"./customers.html","promotions-admin.html":"./promotions-admin.html","create-promotion.html":"./create-promotion.html","staff.html":"./staff.html","create-staff.html":"./create-staff.html","managers.html":"./managers.html","team.html":"./team.html","roles.html":"./roles.html","create-role.html":"./create-role.html","pages.html":"./pages.html","create-page.html":"./create-page.html","contacts.html":"./contacts.html","activity-logs.html":"./activity-logs.html","settings.html":"./settings.html","profile.html":"./profile.html","login.html":"./login.html","edit-product.html":"./edit-product.html","edit-category.html":"./edit-category.html","edit-staff.html":"./edit-staff.html","edit-topping.html":"./edit-topping.html","edit-role.html":"./edit-role.html","edit-page.html":"./edit-page.html","inventory-detail.html":"./inventory-detail.html","promotion-detail.html":"./promotion-detail.html"};</script>
+<script src="./public/js/laravel-demo-data.js"></script>
+<script src="./public/js/laravel-demo.js"></script>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#103c25">
     <title>SNOWA · Quản lý topping</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-    <link rel="stylesheet" href="./public/css/dashboard.css" />
-    <link rel="stylesheet" href="./public/css/pages.css" />
-    <link rel="stylesheet" href="./public/css/system-pages.css" />
-    <link rel="stylesheet" href="./public/css/snowa-identity.css?v=20261105-management-forms-v2" />
-    <link rel="stylesheet" href="./public/css/ui-refresh.css?v=20261109" />
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="./public/css/page-heading.css?v=20261109" />
-    <link rel="stylesheet" href="./public/css/app-shell.css?v=20261109-v4" />
-    <link rel="stylesheet" href="./public/css/readable-type.css?v=20261109-v1" />
-    <link rel="stylesheet" href="./public/css/module-themes.css?v=20261109-v3" />
-    <link rel="stylesheet" href="./public/css/reference-palette.css?v=20261109-v6" />
-    <link rel="stylesheet" href="./public/css/topping-manager.css?v=20261109-v1" />
+    <link rel="icon" type="image/png" href="./public/admin/images/favicon.png">
+    
+    
+    <link href="./public/vendor/fonts.css" rel="stylesheet">
+    <link rel="stylesheet" href="./public/vendor/fontawesome/css/all.min.css">
+    
+    <link rel="stylesheet" href="./public/admin/css/admin-common.css?v=20261214-select-opens-down-v2">
+        <link rel="stylesheet" href="./public/admin/css/toppings.css?v=20261203-list-row-edit-v1">
+    <link rel="stylesheet" href="./public/admin/css/list-row-edit.css?v=20261203-v1">
+    <link rel="stylesheet" href="./public/admin/css/admin-readability.css?v=20261209-search-focus-v2">
+    <link rel="stylesheet" href="./public/admin/css/mobile-responsive.css?v=20261203-helpdesk-drawer-v2">
+<link rel="stylesheet" href="./public/css/laravel-demo.css">
 </head>
 <body class="page-toppings">
-<div class="dashboard-shell">
-    <aside class="sidebar">
-        <a class="brand" href="index.html"><img class="brand-logo" src="./public/image/logo.webp" alt="SNOWA · Fresh Moments Cafe" /></a>
-        <div class="sidebar-label">QUẢN LÝ CỬA HÀNG</div>
-        <nav class="side-nav">
-            <a class="nav-link" href="index.html"><i class="fa-solid fa-chart-pie"></i><span>Tổng quan</span></a>
-            <a class="nav-link" href="sales.html"><i class="fa-solid fa-cash-register"></i><span>Bán hàng (POS)</span></a>
-            <a class="nav-link" href="orders.html"><i class="fa-solid fa-receipt"></i><span>Đơn hàng</span></a>
-            <a class="nav-link" href="tables.html"><i class="fa-solid fa-table-cells-large"></i><span>Sơ đồ bàn</span></a>
-            <a class="nav-link active" href="products.html"><i class="fa-solid fa-mug-hot"></i><span>Sản phẩm</span></a>
-            <a class="nav-link" href="product-categories.html"><i class="fa-solid fa-layer-group"></i><span>Danh mục sản phẩm</span></a>
-            <a class="nav-link" href="inventory.html"><i class="fa-solid fa-boxes-stacked"></i><span>Kho hàng</span></a>
-            <a class="nav-link" href="customers.html"><i class="fa-solid fa-users"></i><span>Khách hàng</span></a>
-            <a class="nav-link" href="promotions-admin.html"><i class="fa-solid fa-tags"></i><span>Khuyến mãi</span></a>
-            <a class="nav-link" href="reports.html"><i class="fa-solid fa-chart-column"></i><span>Báo cáo</span></a>
-            <a class="nav-link" href="staff.html"><i class="fa-solid fa-user-group"></i><span>Nhân viên</span></a>
-            <a class="nav-link" href="settings.html"><i class="fa-solid fa-gear"></i><span>Cài đặt</span></a>
-        </nav>
-        <div class="sidebar-bottom"><span>Fresh moments, every day</span></div>
-    </aside>
-    <main class="main-area">
-        <header class="topbar">
-            <span class="breadcrumb">Quản lý cửa hàng　›　<a href="products.html">Sản phẩm</a>　›　<strong>Topping</strong></span>
-            <div class="topbar-actions">
-                <span class="store-open"><i class="fa-solid fa-circle"></i> Cửa hàng đang mở</span>
-                <button class="icon-button" aria-label="Thông báo"><i class="fa-regular fa-bell"></i></button>
-                <div class="admin-profile"><span class="avatar">A</span><span><strong>Quản trị viên</strong><small>SNOWA Cafe</small></span></div>
-            </div>
-        </header>
-        <div class="page-content">
-            <div class="page-heading app-page-heading topping-page-heading">
-                <div>
-                    <h1><i class="fa-solid fa-glass-water" aria-hidden="true"></i><span>Quản lý topping</span></h1>
-                    <p>Topping có giá, định lượng kho và hình ảnh riêng, không tạo như một sản phẩm trong thực đơn.</p>
-                </div>
-                <div class="topping-heading-actions">
-                    <a class="button-light" href="products.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Sản phẩm</a>
-                    <a class="button-primary" href="create-topping.html"><i class="fa-solid fa-plus" aria-hidden="true"></i> Thêm topping</a>
-                </div>
-            </div>
+    <div class="dashboard-shell ">
+        <aside class="sidebar" id="admin-sidebar" aria-label="Menu quản lý cửa hàng">
+    <button class="sidebar-drawer-close" type="button" data-sidebar-close aria-label="Đóng menu điều hướng" title="Đóng menu">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+    <a class="brand" href="./index.html" aria-label="SNOWA trang chủ">
+        <img class="brand-logo" src="./public/admin/images/logo.webp" alt="SNOWA · Fresh Moments Cafe">
+    </a>
 
-            <section class="topping-manager" aria-labelledby="topping-list-title">
-                <div class="topping-list-head">
-                    <div><h2 id="topping-list-title">Danh sách topping</h2><p>Ảnh và thông tin để nhân viên chọn đúng món thêm khi bán hàng.</p></div>
-                    <span class="topping-count">4 loại topping</span>
-                </div>
-                <div class="topping-toolbar">
-                    <label class="topping-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" placeholder="Tìm topping..." aria-label="Tìm topping" /></label>
-                    <div class="topping-filters" aria-label="Lọc topping"><button class="is-active" type="button">Tất cả <span>4</span></button><button type="button">Đang bán <span>3</span></button><button type="button">Tạm hết <span>1</span></button></div>
-                </div>
-                <div class="topping-table-wrap">
-                    <table class="topping-table">
-                        <thead><tr><th>Topping</th><th>Giá thêm</th><th>Định lượng kho / phần</th><th>Áp dụng cho</th><th>Trạng thái</th><th></th></tr></thead>
-                        <tbody>
-                            <tr>
-                                <td><div class="topping-item"><img src="./public/image/topping-black-pearls.webp" alt="Trân châu đen" /><span><strong>Trân châu đen</strong><small>Hạt dai · topping đồ uống</small></span></div></td>
-                                <td class="topping-price">8.000 ₫</td><td>30 g <small>Trân châu đen</small></td><td>Trà, cà phê, sữa chua</td><td><span class="topping-status available">Đang bán</span></td><td><a class="topping-edit" href="create-topping.html">Sửa</a></td>
-                            </tr>
-                            <tr>
-                                <td><div class="topping-item"><img src="./public/image/topping-peach-jelly.webp" alt="Thạch đào" /><span><strong>Thạch đào</strong><small>Thạch trái cây · vị đào</small></span></div></td>
-                                <td class="topping-price">7.000 ₫</td><td>40 g <small>Thạch đào</small></td><td>Trà trái cây, trà sữa</td><td><span class="topping-status available">Đang bán</span></td><td><a class="topping-edit" href="create-topping.html">Sửa</a></td>
-                            </tr>
-                            <tr>
-                                <td><div class="topping-item"><img src="./public/image/topping-cheese-foam.webp" alt="Kem cheese" /><span><strong>Kem cheese</strong><small>Kem sữa mặn · pha chế</small></span></div></td>
-                                <td class="topping-price">12.000 ₫</td><td>25 g <small>Kem cheese</small></td><td>Trà, cà phê đá xay</td><td><span class="topping-status available">Đang bán</span></td><td><a class="topping-edit" href="create-topping.html">Sửa</a></td>
-                            </tr>
-                            <tr>
-                                <td><div class="topping-item"><img src="./public/image/topping-egg-pudding.webp" alt="Pudding trứng" /><span><strong>Pudding trứng</strong><small>Món mềm lạnh · tráng miệng</small></span></div></td>
-                                <td class="topping-price">8.000 ₫</td><td>1 phần <small>Pudding trứng</small></td><td>Trà sữa, món tráng miệng</td><td><span class="topping-status paused">Tạm hết</span></td><td><a class="topping-edit" href="create-topping.html">Sửa</a></td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-                <p class="topping-footnote"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Topping được chọn riêng cho từng ly trong màn hình bán hàng. Giá thêm được cộng vào giá món.</p>
-            </section>
+    <div class="sidebar-label">QUẢN LÝ CỬA HÀNG</div>
+
+    <nav class="side-nav" aria-label="Điều hướng chính">
+                <a class="nav-link "
+            href="./index.html" title="Tổng quan"
+            >
+            <i class="fa-solid fa-chart-pie" aria-hidden="true"></i>
+            <span>Tổng quan</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./sales.html" title="Bán hàng (POS)"
+            >
+            <i class="fa-solid fa-cash-register" aria-hidden="true"></i>
+            <span>Bán hàng (POS)</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./orders.html" title="Đơn hàng"
+            >
+            <i class="fa-solid fa-receipt" aria-hidden="true"></i>
+            <span>Đơn hàng</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./reports.html" title="Báo cáo"
+            >
+            <i class="fa-solid fa-chart-column" aria-hidden="true"></i>
+            <span>Báo cáo</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./products.html" title="Sản phẩm"
+            >
+            <i class="fa-solid fa-mug-hot" aria-hidden="true"></i>
+            <span>Sản phẩm</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./product-categories.html" title="Danh mục sản phẩm"
+            >
+            <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+            <span>Danh mục sản phẩm</span>
+        </a>
+        
+                <a class="nav-link active"
+            href="./toppings.html" title="Topping"
+             aria-current="page" >
+            <i class="fa-solid fa-ice-cream" aria-hidden="true"></i>
+            <span>Topping</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./inventory.html" title="Kho hàng"
+            >
+            <i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i>
+            <span>Kho hàng</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./customers.html" title="Khách hàng"
+            >
+            <i class="fa-solid fa-users" aria-hidden="true"></i>
+            <span>Khách hàng</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./promotions-admin.html" title="Khuyến mãi"
+            >
+            <i class="fa-solid fa-tags" aria-hidden="true"></i>
+            <span>Khuyến mãi</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./contacts.html" title="Liên hệ từ khách"
+            >
+            <i class="fa-solid fa-envelope-open-text" aria-hidden="true"></i>
+            <span>Liên hệ</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./pages.html" title="Bài viết"
+            >
+            <i class="fa-solid fa-newspaper" aria-hidden="true"></i>
+            <span>Bài viết</span>
+        </a>
+        
+                        <details class="nav-group" >
+            <summary class="nav-link nav-group-toggle " >
+                <i class="fa-solid fa-people-group" aria-hidden="true"></i>
+                <span>Đội ngũ</span>
+                <i class="fa-solid fa-chevron-down nav-group-chevron" aria-hidden="true"></i>
+            </summary>
+            <div class="nav-submenu">
+                <a class="" href="./staff.html?team=employees">Nhân viên</a>
+                <a class="" href="./managers.html">Quản lý</a>
+            </div>
+        </details>
+        
+                <a class="nav-link "
+            href="./activity-logs.html" title="Lịch sử thao tác"
+            >
+            <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+            <span>Lịch sử thao tác</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./settings.html" title="Cài đặt"
+            >
+            <i class="fa-solid fa-gear" aria-hidden="true"></i>
+            <span>Cài đặt</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./roles.html" title="Phân quyền"
+            >
+            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+            <span>Phân quyền</span>
+        </a>
+        
+        <a class="nav-link "
+            href="./profile.html" title="Thông tin cá nhân"
+            >
+            <i class="fa-solid fa-user-circle" aria-hidden="true"></i>
+            <span>Thông tin cá nhân</span>
+        </a>
+    </nav>
+
+    <footer class="sidebar-bottom">
+    <span>Fresh moments, every day</span>
+</footer>
+</aside>
+        <button class="sidebar-overlay" type="button" data-sidebar-overlay aria-label="Đóng menu điều hướng" hidden></button>
+        <main class="main-area">
+            <header class="topbar">
+    <button class="sidebar-toggle" type="button" data-sidebar-toggle aria-controls="admin-sidebar" aria-expanded="false" aria-label="Mở menu điều hướng" title="Mở menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+    </button>
+            <span class="breadcrumb">
+            <a href="./index.html">Quản lý cửa hàng</a>
+            <span aria-hidden="true">›</span>
+            <strong>Topping</strong>
+        </span>
+    
+    <div class="topbar-actions">
+        <a class="admin-profile" href="./profile.html" aria-label="Thông tin cá nhân của Quản trị viên">
+                            <span class="avatar" aria-hidden="true">Q</span>
+                        <span class="admin-profile-copy">
+                <strong>Quản trị viên</strong>
+                <small>SNOWA Cafe</small>
+            </span>
+        </a>
+
+        <form class="topbar-logout-form" method="POST" action="./demo-api/admin/logout" data-server-form>
+            <input type="hidden" name="_token" value="demo-only" autocomplete="off">            <button class="topbar-logout-button" type="submit" aria-label="Đăng xuất" title="Đăng xuất">
+                <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
+                <span>Đăng xuất</span>
+            </button>
+        </form>
+    </div>
+</header>
+                            <div class="page-content">
+    <div class="page-heading app-page-heading topping-page-heading">
+        <div><h1><i class="fa-solid fa-glass-water" aria-hidden="true"></i><span>Quản lý topping</span></h1><p>Topping có giá bán, ảnh và định lượng nguyên liệu theo mỗi phần.</p></div>
+        <div class="topping-heading-actions">
+            <a class="button-light admin-back-button" href="./products.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Sản phẩm</a>
+            <a class="button-primary" href="./create-topping.html"><i class="fa-solid fa-plus" aria-hidden="true"></i> Thêm topping</a>
         </div>
-    </main>
+    </div>
+
+        
+    <section class="topping-manager" aria-labelledby="topping-list-title" data-ajax-results="toppings">
+        <div class="topping-list-head"><div><h2 id="topping-list-title">Danh sách topping</h2><p>Thông tin topping được lưu cùng dữ liệu kho.</p></div><span class="topping-count">4 loại topping</span></div>
+        <form class="topping-toolbar" method="GET" action="./toppings.html" data-server-form data-ajax-filter data-ajax-search>
+            <label class="topping-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" name="q" value="" placeholder="Tìm topping..." aria-label="Tìm topping"></label>
+            <input type="hidden" name="status" value="all">
+            <details class="topping-status-dropdown">
+                <summary aria-label="Lọc trạng thái">
+                    <span>Tất cả (4)</span>
+                    <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                </summary>
+                <div class="topping-status-options" role="group" aria-label="Chọn trạng thái topping">
+                    <a data-ajax-filter-link href="./toppings.html?q=&status=all" aria-pressed="true" class="is-selected">Tất cả <span>4</span></a>
+                    <a data-ajax-filter-link href="./toppings.html?q=&status=available" aria-pressed="false" class="">Đang bán <span>3</span></a>
+                    <a data-ajax-filter-link href="./toppings.html?q=&status=paused" aria-pressed="false" class="">Tạm ẩn <span>1</span></a>
+                </div>
+            </details>
+            <button class="button-light" type="submit">Tìm kiếm</button>
+        </form>
+        <div class="topping-table-wrap">
+            <table class="topping-table">
+                <thead><tr><th>Topping</th><th>Giá thêm / phần</th><th>Định lượng kho / phần</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+                <tbody>
+                                            <tr>
+                            <td><a class="topping-item topping-row-primary-link" href="./demo-snapshots/topping-3.html" aria-label="Sửa topping Kem cheese">
+                                <img src="./public/admin/images/topping-cheese-foam.webp" alt="Kem cheese">                                <span><strong>Kem cheese</strong><small>TOP-003</small></span>
+                            </a></td>
+                            <td class="topping-price">+12.000 ₫</td>
+                            <td><span class="text-muted">Không theo dõi kho</span></td>
+                            <td><div class="admin-status-control" data-status-control data-active="1"
+    data-active-label="Đang bán" data-inactive-label="Tạm ẩn"
+    data-deactivate-label="Ngưng bán" data-activate-label="Bật bán"
+    data-active-icon="fa-circle-check" data-inactive-icon="fa-circle-pause">
+        <form method="POST" action="./demo-api/admin/status/topping/3" data-ajax-status>
+        <input type="hidden" name="_token" value="demo-only" autocomplete="off">        <input type="hidden" name="_method" value="PATCH">        <button class="admin-status-badge is-clickable is-active" type="submit"
+            data-status-indicator data-status-button
+                        aria-label="Đang bán. Nhấn để ngưng bán"
+            title="Ngưng bán">
+            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+            <span data-status-label>Đang bán</span>
+        </button>
+    </form>
+        <span class="admin-status-feedback" data-status-feedback role="status" aria-live="polite"></span>
 </div>
+</td>
+                            <td><div class="topping-actions"><a class="topping-edit" href="./demo-snapshots/topping-3.html">Sửa</a><form method="POST" action="./demo-api/admin/toppings/3" data-server-form onsubmit="return confirm('Xóa topping này?')"><input type="hidden" name="_token" value="demo-only" autocomplete="off"> <input type="hidden" name="_method" value="DELETE"><button class="topping-delete" type="submit"><i class="fa-regular fa-trash-can" aria-hidden="true"></i> Xóa</button></form></div></td>
+                        </tr>
+                                            <tr>
+                            <td><a class="topping-item topping-row-primary-link" href="./demo-snapshots/topping-4.html" aria-label="Sửa topping Pudding trứng">
+                                <img src="./public/admin/images/topping-egg-pudding.webp" alt="Pudding trứng">                                <span><strong>Pudding trứng</strong><small>TOP-004</small></span>
+                            </a></td>
+                            <td class="topping-price">+8.000 ₫</td>
+                            <td><span class="text-muted">Không theo dõi kho</span></td>
+                            <td><div class="admin-status-control" data-status-control data-active="0"
+    data-active-label="Đang bán" data-inactive-label="Tạm ẩn"
+    data-deactivate-label="Ngưng bán" data-activate-label="Bật bán"
+    data-active-icon="fa-circle-check" data-inactive-icon="fa-circle-pause">
+        <form method="POST" action="./demo-api/admin/status/topping/4" data-ajax-status>
+        <input type="hidden" name="_token" value="demo-only" autocomplete="off">        <input type="hidden" name="_method" value="PATCH">        <button class="admin-status-badge is-clickable is-inactive" type="submit"
+            data-status-indicator data-status-button
+                        aria-label="Tạm ẩn. Nhấn để bật bán"
+            title="Bật bán">
+            <i class="fa-solid fa-circle-pause" aria-hidden="true"></i>
+            <span data-status-label>Tạm ẩn</span>
+        </button>
+    </form>
+        <span class="admin-status-feedback" data-status-feedback role="status" aria-live="polite"></span>
+</div>
+</td>
+                            <td><div class="topping-actions"><a class="topping-edit" href="./demo-snapshots/topping-4.html">Sửa</a><form method="POST" action="./demo-api/admin/toppings/4" data-server-form onsubmit="return confirm('Xóa topping này?')"><input type="hidden" name="_token" value="demo-only" autocomplete="off"> <input type="hidden" name="_method" value="DELETE"><button class="topping-delete" type="submit"><i class="fa-regular fa-trash-can" aria-hidden="true"></i> Xóa</button></form></div></td>
+                        </tr>
+                                            <tr>
+                            <td><a class="topping-item topping-row-primary-link" href="./demo-snapshots/topping-2.html" aria-label="Sửa topping Thạch đào">
+                                <img src="./public/admin/images/topping-peach-jelly.webp" alt="Thạch đào">                                <span><strong>Thạch đào</strong><small>TOP-002</small></span>
+                            </a></td>
+                            <td class="topping-price">+7.000 ₫</td>
+                            <td><span class="text-muted">Không theo dõi kho</span></td>
+                            <td><div class="admin-status-control" data-status-control data-active="1"
+    data-active-label="Đang bán" data-inactive-label="Tạm ẩn"
+    data-deactivate-label="Ngưng bán" data-activate-label="Bật bán"
+    data-active-icon="fa-circle-check" data-inactive-icon="fa-circle-pause">
+        <form method="POST" action="./demo-api/admin/status/topping/2" data-ajax-status>
+        <input type="hidden" name="_token" value="demo-only" autocomplete="off">        <input type="hidden" name="_method" value="PATCH">        <button class="admin-status-badge is-clickable is-active" type="submit"
+            data-status-indicator data-status-button
+                        aria-label="Đang bán. Nhấn để ngưng bán"
+            title="Ngưng bán">
+            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+            <span data-status-label>Đang bán</span>
+        </button>
+    </form>
+        <span class="admin-status-feedback" data-status-feedback role="status" aria-live="polite"></span>
+</div>
+</td>
+                            <td><div class="topping-actions"><a class="topping-edit" href="./demo-snapshots/topping-2.html">Sửa</a><form method="POST" action="./demo-api/admin/toppings/2" data-server-form onsubmit="return confirm('Xóa topping này?')"><input type="hidden" name="_token" value="demo-only" autocomplete="off"> <input type="hidden" name="_method" value="DELETE"><button class="topping-delete" type="submit"><i class="fa-regular fa-trash-can" aria-hidden="true"></i> Xóa</button></form></div></td>
+                        </tr>
+                                            <tr>
+                            <td><a class="topping-item topping-row-primary-link" href="./edit-topping.html" aria-label="Sửa topping Trân châu đen">
+                                <img src="./public/admin/images/topping-black-pearls.webp" alt="Trân châu đen">                                <span><strong>Trân châu đen</strong><small>TOP-001</small></span>
+                            </a></td>
+                            <td class="topping-price">+8.000 ₫</td>
+                            <td><span class="text-muted">Không theo dõi kho</span></td>
+                            <td><div class="admin-status-control" data-status-control data-active="1"
+    data-active-label="Đang bán" data-inactive-label="Tạm ẩn"
+    data-deactivate-label="Ngưng bán" data-activate-label="Bật bán"
+    data-active-icon="fa-circle-check" data-inactive-icon="fa-circle-pause">
+        <form method="POST" action="./demo-api/admin/status/topping/1" data-ajax-status>
+        <input type="hidden" name="_token" value="demo-only" autocomplete="off">        <input type="hidden" name="_method" value="PATCH">        <button class="admin-status-badge is-clickable is-active" type="submit"
+            data-status-indicator data-status-button
+                        aria-label="Đang bán. Nhấn để ngưng bán"
+            title="Ngưng bán">
+            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+            <span data-status-label>Đang bán</span>
+        </button>
+    </form>
+        <span class="admin-status-feedback" data-status-feedback role="status" aria-live="polite"></span>
+</div>
+</td>
+                            <td><div class="topping-actions"><a class="topping-edit" href="./edit-topping.html">Sửa</a><form method="POST" action="./demo-api/admin/toppings/1" data-server-form onsubmit="return confirm('Xóa topping này?')"><input type="hidden" name="_token" value="demo-only" autocomplete="off"> <input type="hidden" name="_method" value="DELETE"><button class="topping-delete" type="submit"><i class="fa-regular fa-trash-can" aria-hidden="true"></i> Xóa</button></form></div></td>
+                        </tr>
+                                    </tbody>
+            </table>
+        </div>
+        
+        <p class="topping-footnote"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Chỉ topping đang bán mới được phép chọn; lượng kho được quản lý bằng phiếu nhập và phiếu xuất.</p>
+    </section>
+</div>
+                    </main>
+    </div>
+        <script defer src="./public/admin/js/ajax-filters.js?v=20261125-form-action-fix"></script>    <script src="./public/admin/js/interface.js?v=20261203-mobile-drawer-v1" defer></script>
+    <script src="./public/admin/js/status-toggle.js?v=20261214-login-access-v1" defer></script>
+<span class="snowa-demo-label" title="Giao diện gốc Laravel · Dữ liệu mẫu">DEMO</span>
 </body>
 </html>

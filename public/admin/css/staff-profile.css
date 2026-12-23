@@ -1,0 +1,234 @@
+body.staff-dashboard .staff-profile-facts {
+    display: block;
+    min-width: 0;
+    width: 100%;
+    margin: 0;
+    padding: 5px 16px;
+    border: 1px solid #dfe9e2;
+    border-radius: 13px;
+    background: #f9fbf9;
+}
+
+body.staff-dashboard .staff-profile-fact {
+    display: grid;
+    grid-template-columns: minmax(135px, 38%) minmax(0, 1fr);
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+    min-height: 48px;
+    padding: 9px 0;
+    border-bottom: 1px solid #e5ede7;
+}
+
+body.staff-dashboard .staff-profile-fact:last-child {
+    border-bottom: 0;
+}
+
+body.staff-dashboard .staff-profile-fact dt {
+    min-width: 0;
+    color: #617568;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+    word-break: normal;
+}
+
+body.staff-dashboard .staff-profile-fact dd {
+    min-width: 0;
+    margin: 0;
+    color: #183c29;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+body.staff-dashboard .staff-profile-fact .staff-duty-pill {
+    vertical-align: middle;
+}
+
+@media (max-width: 520px) {
+    body.staff-dashboard .staff-profile-fact {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+
+    body.staff-dashboard .staff-profile-fact dd {
+        text-align: left;
+    }
+}
+
+body.staff-dashboard .staff-week-heading p {
+    margin: 4px 0 0;
+    color: #718579;
+    font-size: 12px;
+}
+
+body.staff-dashboard .staff-week-days > .staff-week-day {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 4px;
+    min-width: 0;
+    min-height: 88px;
+    padding: 8px 4px;
+    border: 1px solid #dce8df;
+    border-radius: 10px;
+    background: #f9fbf9;
+    color: #345642;
+    text-align: center;
+    text-decoration: none;
+    font-size: 11px;
+    line-height: 1.35;
+}
+
+body.staff-dashboard .staff-week-days > .staff-week-day strong {
+    color: #194d32;
+    font-size: 12px;
+}
+
+body.staff-dashboard .staff-week-days > .staff-week-day small {
+    color: #73887b;
+    font-size: 11px;
+}
+
+body.staff-dashboard .staff-week-days > .staff-week-day span {
+    font-weight: 700;
+}
+
+body.staff-dashboard .staff-week-days > .staff-week-day.has-shift {
+    border-color: #a8d3b3;
+    background: #eef8f0;
+    color: #166239;
+}
+
+body.staff-dashboard .staff-week-days > .staff-week-day.is-unassigned span {
+    color: #8a6b33;
+}
+
+body.staff-dashboard .staff-week-days > a.staff-week-day:hover,
+body.staff-dashboard .staff-week-days > a.staff-week-day:focus-visible {
+    border-color: #39875a;
+    background: #f0f8f2;
+    outline: none;
+}
+
+body.staff-dashboard .staff-week-days > .staff-week-day.is-leave {
+    background: #f6f7f5;
+    color: #7a857d;
+}
+
+body.staff-dashboard .staff-week-days > .staff-week-day.is-today {
+    box-shadow: inset 0 0 0 2px #267249;
+}
+
+.staff-team-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 0 18px;
+    padding: 5px;
+    border: 1px solid #d9e5dc;
+    border-radius: 11px;
+    background: #edf4ef;
+}
+.staff-team-switcher a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 37px;
+    padding: 7px 14px;
+    border-radius: 8px;
+    color: #405a48;
+    font-size: 13px;
+    font-weight: 750;
+    text-decoration: none;
+}
+.staff-team-switcher a:hover { background: #f8fbf8; color: #174b2c; }
+.staff-team-switcher a.is-active {
+    background: #fff;
+    color: #175a32;
+    box-shadow: 0 1px 4px rgba(24, 59, 39, .12);
+}
+body.staff-roster-page .main-area { background: #fff; }
+body.staff-roster-page .staff-content { padding: 26px 32px 34px; }
+.staff-team-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 18px;
+    margin: -3px 0 17px;
+    color: #596b5e;
+    font-size: 13px;
+}
+.staff-team-summary strong { color: #23432e; font-weight: 800; }
+.staff-team-summary span { position: relative; }
+.staff-team-summary span::before {
+    content: "";
+    display: inline-block;
+    width: 4px;
+    height: 4px;
+    margin: 0 9px 2px 0;
+    border-radius: 50%;
+    background: #9bae9f;
+}
+body.staff-roster-page .staff-layout { gap: 14px; }
+body.staff-roster-page .staff-layout .staff-list-panel,
+body.staff-roster-page .staff-layout .staff-detail {
+    padding: 17px;
+    border: 1px solid #e0e7e1 !important;
+    border-radius: 13px !important;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(25, 55, 36, .035) !important;
+}
+body.staff-roster-page .staff-layout .staff-table-scroll {
+    border: 1px solid #e8ede8;
+    border-radius: 10px;
+    overflow: auto;
+}
+body.staff-roster-page .staff-layout .staff-filters { margin-bottom: 12px; }
+body.staff-roster-page .staff-login-access.is-locked .admin-status-badge.is-inactive {
+    border-color: #eccdca;
+    background: #fff0ee;
+    color: #9c4038;
+}
+body.staff-roster-page .staff-login-access.is-locked .admin-status-badge.is-inactive:hover {
+    border-color: #dfb5b0;
+    background: #fde5e2;
+}
+body.staff-roster-page .staff-login-access .admin-status-badge:disabled { cursor: not-allowed; }
+@media (max-width: 850px) {
+    body.staff-roster-page .staff-content { padding: 20px 18px 28px; }
+}
+@media (max-width: 650px) {
+    body.staff-roster-page .staff-content { padding: 17px 13px 24px; }
+    body.staff-roster-page .staff-layout .staff-list-panel,
+    body.staff-roster-page .staff-layout .staff-detail { padding: 13px; }
+}
+body.staff-dashboard .staff-layout .staff-filters .select-wrap {
+    display: flex;
+    align-items: center;
+    align-self: center;
+    height: 44px;
+    margin: 0;
+}
+body.staff-dashboard .staff-layout .staff-filters .select-wrap select {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: 44px;
+    min-height: 44px;
+    margin: 0;
+    padding-block: 0 !important;
+    line-height: normal;
+    vertical-align: middle;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+}
+@media (max-width: 520px) {
+    .staff-team-switcher { width: 100%; }
+    .staff-team-switcher a { flex: 1; padding-inline: 8px; }
+}

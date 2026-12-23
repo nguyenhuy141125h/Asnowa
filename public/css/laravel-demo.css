@@ -1,0 +1,48 @@
+/* Demo utilities and requested fixes layered over the copied Laravel styles. */
+.snowa-demo-label{position:fixed;right:7px;bottom:5px;z-index:10000;padding:2px 6px;border:1px solid #d6e2d7;border-radius:4px;background:#fffffff2;color:#57715d;font:600 8px/1.4 Arial,sans-serif;letter-spacing:1px;pointer-events:none}
+.demo-feedback{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);z-index:10010;background:#19482b;color:white;padding:12px 20px;border-radius:10px;box-shadow:0 7px 25px #103c2526;font:13px/1.6 Arial,sans-serif;max-width:90vw}
+@media (max-width:850px){
+    body .dashboard-shell #admin-sidebar{
+        height:100dvh !important;
+        min-height:0 !important;
+        max-height:100dvh !important;
+        overflow:hidden !important;
+        padding-bottom:0 !important;
+    }
+    body .dashboard-shell #admin-sidebar a.brand{
+        width:100% !important;
+        height:76px !important;
+        min-height:76px !important;
+        flex:0 0 76px !important;
+        justify-content:flex-start !important;
+        padding:0 48px 12px 10px !important;
+    }
+    body .dashboard-shell #admin-sidebar a.brand .brand-logo{
+        width:190px !important;
+        max-width:100% !important;
+        height:56px !important;
+        max-height:56px !important;
+        object-position:left center !important;
+    }
+    body .dashboard-shell #admin-sidebar .sidebar-label{
+        flex:0 0 auto !important;
+    }
+    body .dashboard-shell #admin-sidebar .side-nav{
+        flex:1 1 0% !important;
+        min-height:0 !important;
+        max-height:none !important;
+        overflow-y:auto !important;
+        overscroll-behavior:contain;
+        scrollbar-width:thin;
+        scrollbar-color:#8daf98 transparent;
+    }
+    body .dashboard-shell #admin-sidebar .sidebar-bottom{
+        display:block !important;
+        flex:0 0 auto !important;
+        min-height:0 !important;
+        margin:0 !important;
+        padding:12px 10px calc(12px + env(safe-area-inset-bottom,0px)) !important;
+        background:none !important;
+    }
+}
+@media print{.snowa-demo-label,.demo-feedback{display:none!important}}

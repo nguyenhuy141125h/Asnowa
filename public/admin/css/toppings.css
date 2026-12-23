@@ -1,0 +1,816 @@
+/* toppings styles. Shared admin rules come from common.css. */
+body.page-toppings .page-content,
+body.page-topping-form .page-content {
+    max-width: 1540px;
+    margin-inline: auto;
+}
+body.page-toppings .topping-page-heading,
+body.page-topping-form .topping-page-heading {
+    margin-bottom: 22px;
+}
+body.page-toppings .topping-heading-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+body.page-toppings .topping-heading-actions a,
+body.page-topping-form .topping-page-heading > a {
+    text-decoration: none;
+}
+body.page-toppings .topping-manager {
+    padding: 24px;
+    border: 1px solid #dce8df;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 12px 36px rgba(31, 65, 43, 0.06);
+}
+body.page-toppings .topping-list-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 18px;
+}
+body.page-toppings .topping-list-head h2 {
+    margin: 0;
+    color: #173c2b;
+    font:
+        750 20px/1.3 "Montserrat",
+        Arial,
+        sans-serif;
+}
+body.page-toppings .topping-list-head p {
+    margin: 6px 0 0;
+    color: #718277;
+    font-size: 14px;
+}
+body.page-toppings .topping-count {
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: #edf5ef;
+    color: #286844;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+body.page-toppings .topping-toolbar {
+    display: grid;
+    grid-template-columns: minmax(280px, 1fr) minmax(140px, auto) auto;
+    align-items: center;
+    gap: 16px;
+    margin: 20px 0 14px;
+}
+body.page-toppings .topping-search {
+    min-width: 220px;
+    width: 100%;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 13px;
+    border: 1px solid #dce6de;
+    border-radius: 10px;
+    background: #fff;
+    color: #557160;
+}
+body.page-toppings .topping-status-dropdown {
+    position: relative;
+    min-width: 150px;
+}
+body.page-toppings .topping-status-dropdown summary {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 13px;
+    border: 1px solid #d5e3d8;
+    border-radius: 10px;
+    background: #fff;
+    color: #284a35;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+}
+body.page-toppings .topping-status-dropdown summary::-webkit-details-marker {
+    display: none;
+}
+body.page-toppings .topping-status-dropdown summary i {
+    color: #66816e;
+    font-size: 12px;
+    transition: transform .16s ease;
+}
+body.page-toppings .topping-status-dropdown[open] summary i {
+    transform: rotate(180deg);
+}
+body.page-toppings .topping-status-options {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 6px);
+    right: 0;
+    left: 0;
+    display: grid;
+    gap: 3px;
+    padding: 6px;
+    border: 1px solid #dce8df;
+    border-radius: 11px;
+    background: #fff;
+    box-shadow: 0 12px 28px rgb(26 56 37 / 14%);
+}
+body.page-toppings .topping-status-options a {
+    min-height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: #405d49;
+    font: 600 13px "Quicksand", Arial, sans-serif;
+    text-align: left;
+    cursor: pointer;
+    text-decoration: none;
+}
+body.page-toppings .topping-status-options a:hover {
+    background: #f0f6f1;
+    color: #176b3b;
+}
+body.page-toppings .topping-status-options a.is-selected {
+    background: #eaf4ec;
+    color: #176b3b;
+    font-weight: 750;
+}
+body.page-toppings .topping-status-options a span {
+    color: #87978b;
+    font-size: 12px;
+}
+body.page-toppings .topping-status-options a.is-selected span {
+    color: #348052;
+}
+body.page-toppings .topping-search input {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    color: #294a35;
+    font:
+        500 14px "Quicksand",
+        Arial,
+        sans-serif;
+}
+body.page-toppings .topping-filters {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 10px;
+    background: #f3f6f3;
+}
+body.page-toppings .topping-filters button {
+    min-height: 36px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: #65796b;
+    font:
+        700 13px "Quicksand",
+        Arial,
+        sans-serif;
+    cursor: pointer;
+}
+body.page-toppings .topping-filters button span {
+    margin-left: 4px;
+    color: #8a9a8d;
+    font-size: 12px;
+}
+body.page-toppings .topping-filters button.is-active {
+    background: #216c40;
+    color: #fff;
+    box-shadow: 0 3px 8px rgba(33, 108, 64, 0.16);
+}
+body.page-toppings .topping-filters button.is-active span {
+    color: #dbeee0;
+}
+body.page-toppings .topping-table-wrap {
+    overflow-x: auto;
+    border: 1px solid #e5ece6;
+    border-radius: 12px;
+}
+body.page-toppings .topping-table {
+    width: 100%;
+    min-width: 950px;
+    border-collapse: collapse;
+}
+body.page-toppings .topping-table th {
+    padding: 13px 14px;
+    background: #f5f8f5;
+    color: #687c6e;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+body.page-toppings .topping-table td {
+    padding: 12px 14px;
+    border-top: 1px solid #edf1ed;
+    color: #53675a;
+    font-size: 13px;
+}
+body.page-toppings .topping-table td small {
+    display: block;
+    margin-top: 3px;
+    color: #819086;
+    font-size: 12px;
+}
+body.page-toppings .topping-item {
+    min-width: 225px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+body.page-toppings .topping-item img {
+    width: 62px;
+    height: 62px;
+    flex: 0 0 62px;
+    border-radius: 11px;
+    object-fit: cover;
+    background: #f3f0e8;
+}
+body.page-toppings .topping-item span {
+    display: grid;
+    gap: 4px;
+}
+body.page-toppings .topping-item strong {
+    color: #213f2d;
+    font-size: 15px;
+    font-weight: 800;
+}
+body.page-toppings .topping-item small {
+    color: #839087;
+    font-size: 12px;
+}
+body.page-toppings .topping-table .topping-price {
+    color: #236c40;
+    font-size: 14px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+body.page-toppings .topping-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+body.page-toppings .topping-status.available {
+    background: var(--state-success-bg);
+    color: var(--state-success-text);
+}
+body.page-toppings .topping-status.paused {
+    background: var(--state-muted-bg);
+    color: var(--state-muted-text);
+}
+body.page-toppings .topping-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+body.page-toppings .topping-edit,
+body.page-toppings .topping-delete {
+    min-height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 54px;
+    padding: 7px 10px;
+    border: 1px solid #d7e6da;
+    border-radius: 8px;
+    background: #fff;
+    color: #216c40;
+    font: 800 12px "Quicksand", Arial, sans-serif;
+    text-decoration: none;
+}
+body.page-toppings .topping-edit:hover,
+body.page-toppings .topping-edit:focus-visible {
+    background: #f0f7f0;
+}
+body.page-toppings .topping-delete {
+    gap: 6px;
+    border-color: #f0d8d4;
+    color: #b54c43;
+    cursor: pointer;
+}
+body.page-toppings .topping-delete:hover,
+body.page-toppings .topping-delete:focus-visible {
+    background: #fff3f1;
+}
+body.page-toppings .topping-footnote {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin: 16px 0 0;
+    color: #77877b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+body.page-toppings .topping-footnote i {
+    margin-top: 3px;
+    color: #287447;
+}
+
+body.page-topping-form .topping-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(270px, 0.8fr);
+    align-items: start;
+    gap: 20px;
+}
+body.page-topping-form .topping-form-main,
+body.page-topping-form .topping-form-aside {
+    display: grid;
+    gap: 18px;
+    min-width: 0;
+}
+body.page-topping-form .topping-form-section,
+body.page-topping-form .topping-photo-panel {
+    padding: 22px;
+    border: 1px solid #dce8df;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 10px 28px rgba(31, 65, 43, 0.045);
+}
+body.page-topping-form .topping-form-title {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+body.page-topping-form .topping-form-title > span {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: #eaf4ec;
+    color: #287447;
+    font-size: 14px;
+    font-weight: 800;
+}
+body.page-topping-form .topping-form-title h2,
+body.page-topping-form .topping-photo-panel h2 {
+    margin: 0;
+    color: #193e2a;
+    font:
+        750 17px/1.3 "Montserrat",
+        Arial,
+        sans-serif;
+}
+body.page-topping-form .topping-form-title p,
+body.page-topping-form .topping-photo-panel > p {
+    margin: 5px 0 0;
+    color: #7b897f;
+    font-size: 13px;
+    line-height: 1.5;
+}
+body.page-topping-form .topping-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+body.page-topping-form .topping-field {
+    min-width: 0;
+    display: grid;
+    align-content: start;
+    gap: 7px;
+    color: #405d49;
+    font-size: 13px;
+    font-weight: 750;
+}
+body.page-topping-form .topping-field-label {
+    width: fit-content;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+}
+body.page-topping-form .topping-field-label b {
+    color: #bd5d44;
+    line-height: 1;
+}
+body.page-topping-form .topping-sale-unit strong {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    border: 1px solid #d7e4d9;
+    border-radius: 9px;
+    background: #f5f9f5;
+    color: #216b3c;
+    font-size: 14px;
+}
+body.page-topping-form .topping-field-wide {
+    grid-column: 1 / -1;
+}
+body.page-topping-form .topping-field input,
+body.page-topping-form .topping-field select {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid #d7e4d9;
+    border-radius: 9px;
+    background: #fff;
+    color: #274934;
+    font:
+        500 14px "Quicksand",
+        Arial,
+        sans-serif;
+}
+body.page-topping-form .topping-field input::placeholder {
+    color: #98a59a;
+}
+body.page-topping-form .topping-field > small {
+    color: #87938a;
+    font-size: 12px;
+    font-weight: 500;
+}
+body.page-topping-form .topping-input-suffix {
+    position: relative;
+    display: block;
+}
+body.page-topping-form .topping-input-suffix input {
+    padding-right: 38px;
+}
+body.page-topping-form .topping-input-suffix em {
+    position: absolute;
+    top: 50%;
+    right: 13px;
+    color: #738579;
+    font-size: 13px;
+    font-style: normal;
+    transform: translateY(-50%);
+}
+body.page-topping-form .topping-category-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 18px;
+}
+body.page-topping-form .topping-category-options label {
+    position: relative;
+}
+body.page-topping-form .topping-category-options input {
+    position: absolute;
+    opacity: 0;
+}
+body.page-topping-form .topping-category-options span {
+    display: inline-flex;
+    min-height: 38px;
+    align-items: center;
+    padding: 0 13px;
+    border: 1px solid #dce7de;
+    border-radius: 999px;
+    background: #fff;
+    color: #566d5d;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+body.page-topping-form .topping-category-options input:checked + span {
+    border-color: #6ba17a;
+    background: #edf6ef;
+    color: #246c3f;
+}
+body.page-topping-form .topping-category-options input:focus-visible + span {
+    outline: 3px solid #b9d8bf;
+}
+body.page-topping-form .topping-availability {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 13px;
+    border: 1px solid #e1ebe2;
+    border-radius: 11px;
+    background: #f8fbf8;
+    cursor: pointer;
+}
+body.page-topping-form .topping-availability input {
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: #267447;
+}
+body.page-topping-form .topping-availability span {
+    display: grid;
+    gap: 4px;
+}
+body.page-topping-form .topping-availability strong {
+    color: #294a35;
+    font-size: 14px;
+}
+body.page-topping-form .topping-availability small {
+    color: #7a897e;
+    font-size: 12px;
+}
+body.page-topping-form .topping-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+body.page-topping-form .topping-form-actions a,
+body.page-topping-form .topping-form-actions button {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 17px;
+    border-radius: 9px;
+    font:
+        750 14px "Quicksand",
+        Arial,
+        sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+}
+body.page-topping-form .topping-form-actions .button-light {
+    border: 1px solid #dce7de;
+    background: #fff;
+    color: #52695a;
+}
+body.page-topping-form .topping-form-actions .button-primary {
+    border: 1px solid #216c40;
+    background: #216c40;
+    color: #fff;
+}
+body.page-topping-form .topping-photo-panel {
+    padding: 20px;
+}
+body.page-topping-form .topping-photo-drop {
+    position: relative;
+    min-height: 190px;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 9px;
+    margin-top: 16px;
+    border: 1px dashed #a7c7ad;
+    border-radius: 12px;
+    background: #f7fbf7;
+    color: #37794c;
+    text-align: center;
+    cursor: pointer;
+}
+body.page-topping-form .topping-photo-drop > i {
+    font-size: 27px;
+}
+body.page-topping-form .topping-photo-drop strong {
+    font-size: 14px;
+}
+body.page-topping-form .topping-photo-drop small {
+    color: #89978d;
+    font-size: 12px;
+}
+body.page-topping-form .topping-photo-drop input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+body.page-topping-form .topping-form-tip {
+    background: #f8fbf8;
+}
+body.page-topping-form .topping-form-tip p {
+    margin-top: 8px;
+}
+
+@media (max-width: 1000px) {
+    body.page-topping-form .topping-form {
+        grid-template-columns: minmax(0, 1.3fr) minmax(245px, 0.7fr);
+        gap: 14px;
+    }
+    body.page-topping-form .topping-form-section {
+        padding: 18px;
+    }
+}
+
+body.page-topping-form .topping-photo-drop {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+body.page-topping-form .topping-photo-drop.has-image {
+    border-style: solid;
+    border-color: #9fc5a7;
+    background: #edf5ee;
+    cursor: default;
+}
+body.page-topping-form .topping-photo-prompt {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 9px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+body.page-topping-form .topping-photo-prompt[hidden],
+body.page-topping-form .topping-photo-preview[hidden],
+body.page-topping-form .topping-photo-change[hidden] {
+    display: none !important;
+}
+body.page-topping-form .topping-photo-preview {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+body.page-topping-form .topping-photo-view {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+}
+body.page-topping-form .topping-photo-view[hidden] {
+    display: none !important;
+}
+body.page-topping-form .topping-photo-change {
+    position: absolute;
+    z-index: 2;
+    right: 14px;
+    bottom: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 40px;
+    padding: 0 14px;
+    border: 1px solid #d8e9dc;
+    border-radius: 9px;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(10, 45, 23, 0.18);
+    color: #1c6039;
+    font-size: 13px !important;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    transform: none !important;
+    cursor: pointer;
+}
+body.page-topping-form .topping-photo-change i {
+    font-size: 12px;
+    line-height: 1;
+}
+body.page-topping-form .topping-photo-change:hover {
+    background: #edf6ee;
+    border-color: #a8cdb0;
+}
+body.page-topping-form .topping-photo-drop input[hidden] {
+    display: none !important;
+}
+@media (max-width: 760px) {
+    body.page-toppings .topping-manager {
+        padding: 17px;
+    }
+    body.page-toppings .topping-toolbar {
+        grid-template-columns: 1fr;
+        align-items: stretch;
+    }
+    body.page-toppings .topping-search {
+        max-width: none;
+    }
+    body.page-toppings .topping-filters {
+        overflow-x: auto;
+    }
+    body.page-toppings .topping-filters button {
+        flex: 1 0 auto;
+    }
+    body.page-topping-form .topping-form {
+        grid-template-columns: 1fr;
+    }
+    body.page-topping-form .topping-form-aside {
+        grid-row: 1;
+    }
+}
+@media (max-width: 480px) {
+    body.page-topping-form .topping-form-grid {
+        grid-template-columns: 1fr;
+    }
+    body.page-topping-form .topping-field-wide {
+        grid-column: auto;
+    }
+    body.page-topping-form .topping-form-title h2 {
+        font-size: 15px;
+    }
+    body.page-topping-form .topping-heading-actions {
+        width: 100%;
+    }
+    body.page-topping-form .topping-form-actions a,
+    body.page-topping-form .topping-form-actions button {
+        flex: 1;
+    }
+}
+
+
+/* Extracted page-specific rules. */
+body.page-toppings .topping-actions form {
+    margin: 0;
+}
+body.page-toppings .topping-empty {
+    padding: 32px 18px;
+    color: #718477;
+    text-align: center;
+}
+body.page-toppings .topping-item img,
+body.page-toppings .topping-image-placeholder {
+    width: 60px;
+    height: 60px;
+    flex: 0 0 60px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+body.page-toppings .topping-recipe-summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    max-width: 290px;
+    padding: 3px 0;
+    color: #234833;
+    font-size: 13px;
+}
+body.page-toppings .topping-recipe-summary small { white-space: nowrap; color: #597467; }
+body.page-topping-form .topping-recipe-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
+body.page-topping-form .topping-recipe-mode { display: flex; align-items: flex-start; gap: 10px; padding: 14px; border: 1px solid #d8e5da; border-radius: 12px; background: #f8fbf8; cursor: pointer; }
+body.page-topping-form .topping-recipe-mode:has(input:checked) { border-color: #68ad79; background: #eef7ef; box-shadow: 0 0 0 1px #68ad79 inset; }
+body.page-topping-form .topping-recipe-mode input { margin: 3px 0 0; accent-color: #216c40; }
+body.page-topping-form .topping-recipe-mode span { display: grid; gap: 4px; }
+body.page-topping-form .topping-recipe-mode strong { font-size: 13px; color: #234833; }
+body.page-topping-form .topping-recipe-mode small { color: #708477; line-height: 1.4; }
+body.page-topping-form .topping-recipe-content[hidden],
+body.page-topping-form .topping-recipe-empty[hidden] { display: none !important; }
+body.page-topping-form .topping-recipe-head,
+body.page-topping-form .topping-recipe-row { display: grid; grid-template-columns: minmax(200px, 1.55fr) minmax(190px, 1fr) minmax(145px, .9fr) 38px; align-items: center; gap: 14px; }
+body.page-topping-form .topping-recipe-head { min-height: 42px; padding: 0 14px; background: #eef5ef; color: #4c6756; font-size: 14px; font-weight: 750; border-radius: 10px; }
+body.page-topping-form .topping-recipe-row { min-height: 64px; padding: 10px 14px; border-bottom: 1px solid #e4ece5; }
+body.page-topping-form .topping-recipe-row:hover { background: #fbfdfb; }
+body.page-topping-form .topping-recipe-row > * { min-width: 0; }
+body.page-topping-form .topping-recipe-row select,
+body.page-topping-form .topping-recipe-row input { display: block; box-sizing: border-box !important; width: 100%; min-width: 0; height: 42px !important; min-height: 42px !important; margin: 0; padding: 0 12px !important; border: 1px solid #d7e4d9; border-radius: 9px; background: #fff; color: #234833; font: 500 15px "Quicksand", Arial, sans-serif; }
+body.page-topping-form .topping-recipe-row select { padding-right: 38px !important; }
+@supports (appearance: base-select) {
+    body.page-topping-form .topping-recipe-row select {
+        appearance: base-select !important;
+        -webkit-appearance: base-select !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        padding-right: 13px !important;
+        line-height: 1.2 !important;
+    }
+    body.page-topping-form .topping-recipe-row select::picker(select) {
+        position-area: block-end;
+        position-try-order: normal;
+        position-try-fallbacks: none;
+        max-height: min(360px, 45vh);
+        overflow-y: auto;
+    }
+}
+body.page-topping-form .topping-recipe-amount { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 9px; min-width: 0; }
+body.page-topping-form .topping-recipe-amount input { text-align: right; font-variant-numeric: tabular-nums; }
+body.page-topping-form .topping-recipe-amount span { min-width: 28px; color: #536e5c; font-size: 14px; font-weight: 700; white-space: nowrap; }
+body.page-topping-form .topping-recipe-stock { min-width: 0; color: #294a35; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+body.page-topping-form .topping-recipe-remove { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid #f1d8d4; border-radius: 9px; background: #fff7f6; color: #b94c42; cursor: pointer; transition: background .15s ease, border-color .15s ease; }
+body.page-topping-form .topping-recipe-remove:hover { border-color: #e5aaa2; background: #fff0ee; }
+body.page-topping-form .topping-recipe-add { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; margin-top: 14px; padding: 0 15px; border: 1px solid #cee2d2; border-radius: 10px; background: #f2f8f3; color: #216c40; font-weight: 750; cursor: pointer; transition: background .15s ease, border-color .15s ease; }
+body.page-topping-form .topping-recipe-add:hover:not(:disabled) { border-color: #9ec8a7; background: #e8f4ea; }
+body.page-topping-form .topping-recipe-add:disabled { opacity: .45; cursor: not-allowed; }
+body.page-topping-form .topping-recipe-empty { padding: 16px; color: #718477; }
+body.page-topping-form .topping-recipe-hint { margin: 12px 0 0; color: #778b7c; font-size: 12px; }
+@media (max-width: 760px) {
+    body.page-topping-form .topping-recipe-modes { grid-template-columns: 1fr; }
+    body.page-topping-form .topping-recipe-content { overflow-x: auto; }
+    body.page-topping-form .topping-recipe-head,
+    body.page-topping-form .topping-recipe-row { min-width: 720px; }
+}
+body.page-toppings .topping-image-placeholder {
+    display: grid;
+    place-items: center;
+    background: #eef6ef;
+    color: #267345;
+}

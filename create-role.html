@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<script>window.snowaDemoSource="/admin/access-control/roles/create";window.snowaAssetBase='./public/admin';window.snowaRoutes={"index.html":"./index.html","sales.html":"./sales.html","orders.html":"./orders.html","order-detail.html":"./order-detail.html","reports.html":"./reports.html","products.html":"./products.html","create-product.html":"./create-product.html","product-categories.html":"./product-categories.html","create-category.html":"./create-category.html","toppings.html":"./toppings.html","create-topping.html":"./create-topping.html","inventory.html":"./inventory.html","create-inventory.html":"./create-inventory.html","inventory-alerts.html":"./inventory-alerts.html","inventory-receipt.html":"./inventory-receipt.html","inventory-receipts.html":"./inventory-receipts.html","inventory-issue.html":"./inventory-issue.html","inventory-transactions.html":"./inventory-transactions.html","customers.html":"./customers.html","promotions-admin.html":"./promotions-admin.html","create-promotion.html":"./create-promotion.html","staff.html":"./staff.html","create-staff.html":"./create-staff.html","managers.html":"./managers.html","team.html":"./team.html","roles.html":"./roles.html","create-role.html":"./create-role.html","pages.html":"./pages.html","create-page.html":"./create-page.html","contacts.html":"./contacts.html","activity-logs.html":"./activity-logs.html","settings.html":"./settings.html","profile.html":"./profile.html","login.html":"./login.html","edit-product.html":"./edit-product.html","edit-category.html":"./edit-category.html","edit-staff.html":"./edit-staff.html","edit-topping.html":"./edit-topping.html","edit-role.html":"./edit-role.html","edit-page.html":"./edit-page.html","inventory-detail.html":"./inventory-detail.html","promotion-detail.html":"./promotion-detail.html"};</script>
+<script src="./public/js/laravel-demo-data.js"></script>
+<script src="./public/js/laravel-demo.js"></script>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#103c25">
+    <title>SNOWA · Tạo vai trò</title>
+    <link rel="icon" type="image/png" href="./public/admin/images/favicon.png">
+    
+    
+    <link href="./public/vendor/fonts.css" rel="stylesheet">
+    <link rel="stylesheet" href="./public/vendor/fontawesome/css/all.min.css">
+    
+    <link rel="stylesheet" href="./public/admin/css/admin-common.css?v=20261214-select-opens-down-v2">
+    <link rel="stylesheet" href="./public/admin/css/access-control.css?v=20261208-white-background-v1">    <link rel="stylesheet" href="./public/admin/css/admin-readability.css?v=20261209-search-focus-v2">
+    <link rel="stylesheet" href="./public/admin/css/mobile-responsive.css?v=20261203-helpdesk-drawer-v2">
+<link rel="stylesheet" href="./public/css/laravel-demo.css">
+</head>
+<body class="page-access-control">
+    <div class="dashboard-shell ">
+        <aside class="sidebar" id="admin-sidebar" aria-label="Menu quản lý cửa hàng">
+    <button class="sidebar-drawer-close" type="button" data-sidebar-close aria-label="Đóng menu điều hướng" title="Đóng menu">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+    <a class="brand" href="./index.html" aria-label="SNOWA trang chủ">
+        <img class="brand-logo" src="./public/admin/images/logo.webp" alt="SNOWA · Fresh Moments Cafe">
+    </a>
+
+    <div class="sidebar-label">QUẢN LÝ CỬA HÀNG</div>
+
+    <nav class="side-nav" aria-label="Điều hướng chính">
+                <a class="nav-link "
+            href="./index.html" title="Tổng quan"
+            >
+            <i class="fa-solid fa-chart-pie" aria-hidden="true"></i>
+            <span>Tổng quan</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./sales.html" title="Bán hàng (POS)"
+            >
+            <i class="fa-solid fa-cash-register" aria-hidden="true"></i>
+            <span>Bán hàng (POS)</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./orders.html" title="Đơn hàng"
+            >
+            <i class="fa-solid fa-receipt" aria-hidden="true"></i>
+            <span>Đơn hàng</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./reports.html" title="Báo cáo"
+            >
+            <i class="fa-solid fa-chart-column" aria-hidden="true"></i>
+            <span>Báo cáo</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./products.html" title="Sản phẩm"
+            >
+            <i class="fa-solid fa-mug-hot" aria-hidden="true"></i>
+            <span>Sản phẩm</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./product-categories.html" title="Danh mục sản phẩm"
+            >
+            <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+            <span>Danh mục sản phẩm</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./toppings.html" title="Topping"
+            >
+            <i class="fa-solid fa-ice-cream" aria-hidden="true"></i>
+            <span>Topping</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./inventory.html" title="Kho hàng"
+            >
+            <i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i>
+            <span>Kho hàng</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./customers.html" title="Khách hàng"
+            >
+            <i class="fa-solid fa-users" aria-hidden="true"></i>
+            <span>Khách hàng</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./promotions-admin.html" title="Khuyến mãi"
+            >
+            <i class="fa-solid fa-tags" aria-hidden="true"></i>
+            <span>Khuyến mãi</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./contacts.html" title="Liên hệ từ khách"
+            >
+            <i class="fa-solid fa-envelope-open-text" aria-hidden="true"></i>
+            <span>Liên hệ</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./pages.html" title="Bài viết"
+            >
+            <i class="fa-solid fa-newspaper" aria-hidden="true"></i>
+            <span>Bài viết</span>
+        </a>
+        
+                        <details class="nav-group" >
+            <summary class="nav-link nav-group-toggle " >
+                <i class="fa-solid fa-people-group" aria-hidden="true"></i>
+                <span>Đội ngũ</span>
+                <i class="fa-solid fa-chevron-down nav-group-chevron" aria-hidden="true"></i>
+            </summary>
+            <div class="nav-submenu">
+                <a class="" href="./staff.html?team=employees">Nhân viên</a>
+                <a class="" href="./managers.html">Quản lý</a>
+            </div>
+        </details>
+        
+                <a class="nav-link "
+            href="./activity-logs.html" title="Lịch sử thao tác"
+            >
+            <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+            <span>Lịch sử thao tác</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./settings.html" title="Cài đặt"
+            >
+            <i class="fa-solid fa-gear" aria-hidden="true"></i>
+            <span>Cài đặt</span>
+        </a>
+        
+                <a class="nav-link active"
+            href="./roles.html" title="Phân quyền"
+             aria-current="page" >
+            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+            <span>Phân quyền</span>
+        </a>
+        
+        <a class="nav-link "
+            href="./profile.html" title="Thông tin cá nhân"
+            >
+            <i class="fa-solid fa-user-circle" aria-hidden="true"></i>
+            <span>Thông tin cá nhân</span>
+        </a>
+    </nav>
+
+    <footer class="sidebar-bottom">
+    <span>Fresh moments, every day</span>
+</footer>
+</aside>
+        <button class="sidebar-overlay" type="button" data-sidebar-overlay aria-label="Đóng menu điều hướng" hidden></button>
+        <main class="main-area">
+            <header class="topbar">
+    <button class="sidebar-toggle" type="button" data-sidebar-toggle aria-controls="admin-sidebar" aria-expanded="false" aria-label="Mở menu điều hướng" title="Mở menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+    </button>
+            <span class="breadcrumb">
+            <a href="./index.html">Quản lý cửa hàng</a>
+            <span aria-hidden="true">›</span>
+            <strong>Phân quyền / Vai trò</strong>
+        </span>
+    
+    <div class="topbar-actions">
+        <a class="admin-profile" href="./profile.html" aria-label="Thông tin cá nhân của Quản trị viên">
+                            <span class="avatar" aria-hidden="true">Q</span>
+                        <span class="admin-profile-copy">
+                <strong>Quản trị viên</strong>
+                <small>SNOWA Cafe</small>
+            </span>
+        </a>
+
+        <form class="topbar-logout-form" method="POST" action="./demo-api/admin/logout" data-server-form>
+            <input type="hidden" name="_token" value="demo-only" autocomplete="off">            <button class="topbar-logout-button" type="submit" aria-label="Đăng xuất" title="Đăng xuất">
+                <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
+                <span>Đăng xuất</span>
+            </button>
+        </form>
+    </div>
+</header>
+                            <div class="page-content access-page">
+    <header class="access-heading"><div><span class="access-eyebrow">VAI TRÒ NHÂN VIÊN</span><h1>Tạo vai trò mới</h1><p>Đặt tên vai trò rồi chọn quyền cần thiết cho công việc.</p></div><a class="access-secondary admin-back-button" href="./roles.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Danh sách vai trò</a></header>
+        <form method="POST" action="./roles.html" class="access-form" data-server-form>
+        <input type="hidden" name="_token" value="demo-only" autocomplete="off">         <section class="access-panel access-role-basics"><div class="access-panel-title"><span>01</span><div><h2>Thông tin vai trò</h2><p>Tên dễ hiểu để quản lý và gán cho nhân viên.</p></div></div>
+            <div class="access-fields"><label>Tên vai trò<input name="name" value="" maxlength="100" required placeholder="Ví dụ: Thu ngân"></label><label>Mô tả<textarea name="description" rows="2" maxlength="1000" placeholder="Mô tả ngắn về trách nhiệm"></textarea></label></div>
+        </section>
+        <section class="access-panel"><div class="access-panel-title"><span>02</span><div><h2>Quyền truy cập</h2><p>Chọn từng thao tác theo khu vực. Quyền mới được áp dụng sau khi lưu vai trò.</p></div></div>
+                        <div class="access-matrix-wrap">
+                <table class="access-matrix">
+                    <thead><tr>
+                        <th><label class="access-matrix-toggle"><input type="checkbox" data-all-permissions><span>Bật / tắt tất cả</span></label><small>Chọn quyền cần cấp cho vai trò</small></th>
+                        <th class="access-matrix-role"><span>Quyền được cấp</span><strong>Vai trò mới</strong></th>
+                    </tr></thead>
+                    <tbody>
+                                                                                <tr class="access-matrix-group"><th><span class="access-module-mark"><i class="fa-solid fa-layer-group"></i></span><span>Phân quyền</span><small>1 quyền</small></th><th class="access-matrix-check"><label class="access-group-toggle" aria-label="Chọn toàn bộ quyền access-control"><input type="checkbox" data-group-toggle="access-control"><span>Chọn nhóm</span></label></th></tr>
+                                                            <tr class="access-matrix-row">
+                                    <td><strong>Quản lý vai trò và quyền truy cập</strong></td>
+                                    <td class="access-matrix-check"><label aria-label="Cấp quyền Quản lý vai trò và quyền truy cập"><input type="checkbox" name="permission_ids[]" value="45" data-permission-checkbox data-module="access-control" ><span></span></label></td>
+                                </tr>
+                                                                                                            <tr class="access-matrix-group"><th><span class="access-module-mark"><i class="fa-solid fa-layer-group"></i></span><span>Lịch sử thao tác</span><small>1 quyền</small></th><th class="access-matrix-check"><label class="access-group-toggle" aria-label="Chọn toàn bộ quyền activity-log"><input type="checkbox" data-group-toggle="activity-log"><span>Chọn nhóm</span></label></th></tr>
+                                                            <tr class="access-matrix-row">
+                                    <td><strong>Xem lịch sử thao tác</strong></td>
+                                    <td class="access-matrix-check"><label aria-label="Cấp quyền Xem lịch sử thao tác"><input type="checkbox" name="permission_ids[]" value="43" data-permission-checkbox data-module="activity-log" ><span></span></label></td>
+                                </tr>
+                                                                                                            <tr class="access-matrix-group"><th><span class="access-module-mark"><i class="fa-solid fa-layer-group"></i></span><span>Danh mục sản phẩm</span><small>4 quyền</small></th><th class="access-matrix-check"><label class="access-group-toggle" aria-label="Chọn toàn bộ quyền category"><input type="checkbox" data-group-toggle="category"><span>Chọn nhóm</span></label></th></tr>
+                                                            <tr class="access-matrix-row">
+                                    <td><strong>Thêm danh mục</strong></td>
+                                    <td class="access-matrix-check"><label aria-label="Cấp quyền Thêm danh mục"><input type="checkbox" name="permission_ids[]" value="17" data-permission-checkbox data-module="category" ><span></span></label></td>
+                                </tr>
+                                                            <tr class="access-matrix-row">
+                                    <td><strong>Xóa danh mục</strong></td>
+                                    <td class="access-matrix-check"><label aria-label="Cấp quyền Xóa danh mục"><input type="checkbox" name="permission_ids[]" value="19" data-permission-checkbox data-module="category" ><span></span></label></td>
+                                </tr>
+                                                            <tr class="access-matrix-row">
+                                    <td><strong>Sửa danh mục</strong></td>
+                                    <td class="access-matrix-check"><label aria-label="Cấp quyền Sửa danh mục"><input type="checkbox" name="permission_ids[]" value="18" data-permission-checkbox data-module="category" ><span></span></label></td>
+                                </tr>
+                                                            <tr class="access-matrix-row">
+                                    <td><strong>Xem danh mục</strong></td>
+                                    <td class="access-matrix-check"><label aria-label="Cấp quyền Xem danh mục"><input type="checkbox" name="permission_ids[]" value="16" data-permission-checkbox data-module="category" ><span></span></label></td>
+                                </tr>
+                                                                                                            <tr class="access-matrix-group"><th><span class="access-module-mark"><i class="fa-solid fa-layer-group"></i></span><span>Contact</span><small>2 quyền</small></th><th class="access-matrix-check"><label class="access-group-toggle" aria-label="Chọn toàn bộ quyền contact"><input type="checkbox" data-group-toggle="contact"><span>Chọn nhóm</span></label></th></tr>
+                                                            <tr class="access-matrix-row">
+                                    <td><strong>Xem yêu cầu liên hệ</strong></td>
+                                    <td class="access-matrix-check"><label aria-label="Cấp quyền Xem yêu cầu liên hệ"><input type="checkbox" name="permission_ids[]" value="5" data-permission-checkbox data-module="contact" ><span></span></label></td>
+                                </tr>
+                                                            <tr class="access-matrix-row">
+                                    <td><strong>Xử lý yêu cầu liên hệ</strong></td>
+                                    <td class="access-matrix-check"><label aria-label="Cấp quyền Xử lý yêu cầu liên hệ"><input type="checkbox" name="permission_ids[]" value="6" data-permission-checkbox data-module="contact" ><span></span></label></td>
+                                </tr>
+                                                                                                            <tr class="access-matrix-group"><th><span class="access-module-mark"><i class="fa-solid fa-layer-group"></i></span><span>Khách hàng</span><small>3 quyền</small></th><th class="access-matrix-check"><label class="access-group-toggle" aria-label="Chọn toàn bộ quyền customer"><input type="checkbox" data-group-toggle="customer"><span>Chọn nhóm</span></label></th></tr>
+                                                            <tr class="access-matrix-row">
+                                    <td><strong>Thêm khách hàng</strong></td>
+                                    <td class="access-matrix-check"><label aria-label="Cấp quyền Thêm khách hàng"><input type="checkbox" name="permission_ids[]" value="30" data-permission-checkbox data-module="customer" ><span></span></label></td>
+                                </tr>
+                                                            <tr class="access-matrix-row">
+                                    <td><strong>Sửa và cập nhật trạng thái khách hàng</strong></td>
+                                    <td class="access-matrix-check"><label aria-label="Cấp quyền Sửa và cập nhật trạng thái khách hàng"><input type="checkbox" name="permission_ids[]" value="31" data-permission-checkbox data-module="customer" ><span></span></label></td>
+                                </tr>
+                                                            <tr class="access-matrix-row">
+                                    <td><strong>Xem khách hàng</strong></td>
+                                    <td class="access-matrix-check"><label aria-label="Cấp quyền Xem khách hàng"><input type="checkbox" name="permission_ids[]" value="29" data-permission-checkbox data-module="customer" ><span></span></label></td>
+                                </tr>
+                                                                                                            <tr class="access-matrix-group"><th><span class="access-module-mark"><i class="fa-solid fa-layer-group"></i></span><span>Tổng quan</span><small>1 quyền</small></th><th class="access-matrix-check"><label class="access-group-toggle" aria-label="Chọn toàn bộ quyền dashboard"><input type="checkbox" data-group-toggle="dashboard"><span>Chọn nhóm</span></label></th></tr>
+                                                            <tr class="access-matrix-row">
+                                    <td><strong>Xem tổng quan</strong></td>
+                                    <td class="access-matrix-check"><label aria-label="Cấp quyền Xem tổng quan"><input type="checkbox" name="permission_ids[]" value="7" data-permission-checkbox data-module="dashboard" ><span></span></label></td>
+                                </tr>
+                                                                                                            <tr class="access-matrix-group"><th><span class="access-module-mark"><i class="fa-solid fa-layer-group"></i></span><span>Kho hàng</span><small>5 quyền</small></th><th class="access-matrix-check"><label class="access-group-toggle" aria-label="Chọn toàn bộ quyền inventory"><input type="checkbox" data-group-toggle="inventory"><span>Chọn nhóm</span></label></th></tr>
+                                                            <tr class="access-matrix-row">
+                                    <td><strong>Thêm nguyên liệu</strong></td>
+                                    <td class="access-matrix-check"><label aria-label="Cấp quyền Thêm nguyên liệu"><input type="checkbox" name="permission_ids[]" value="25" data-permission-checkbox data-module="inventory" ><span></span></label></td>
+                                </tr>
+                                                            <tr class="access-matrix-row">
+                                    <td><strong>Sửa nguyên liệu</strong></td>
+                                    <td class="access-matrix-check"><label aria-label="Cấp quyền Sửa nguyên liệu"><input type="checkbox" name="permission_ids[]" value="26" data-permission-checkbox data-module="inventory" ><span></span></label></td>
+                                </tr>
+                                                            <tr class="access-matrix-row">
+                                    <td><strong>Xuất kho</strong></td>
+                                    <td class="access-matrix-check"><label aria-label="Cấp quyền Xuất kho"><input type="checkbox" name="permission_ids[]" value="28" data-permission-checkbox data-module="inventory" ><span></span></label></td>
+                                </tr>
+                                                            <tr class="access-matrix-row">
+                                    <td><strong>Nhập kho</strong></td>
+                                    <td class="access-matrix-check"><label aria-label="Cấp quyền Nhập kho"><input type="checkbox" name="permission_ids[]" value="27" data-permission-checkbox data-module="inventory" ><span></span></label></td>
+                                </tr>
+                                                            <tr class="access-matrix-row">
+                                    <td><strong>Xem kho và lịch sử</strong></td>
+                                    <td class="access-matrix-check"><label aria-label="Cấp quyền Xem kho và lịch sử"><input type="checkbox" name="permission_ids[]" value="24" data-permission-checkbox data-module="inventory" ><span></span></label></td>
+                                </tr>
+                                                                                                            <tr class="access-matrix-group"><th><span class="access-module-mark"><i class="fa-solid fa-layer-group"></i></span><span>Đơn hàng</span><small>2 quyền</small></th><th class="access-matrix-check"><label class="access-group-toggle" aria-label="Chọn toàn bộ quyền order"><input type="checkbox" data-group-toggle="order"><span>Chọn nhóm</span></label></th></tr>
+                                                            <tr class="access-matrix-row">
+                                    <td><strong>Xem danh sách đơn hàng</strong></td>
+                                    <td class="access-matrix-check"><label aria-label="Cấp quyền Xem danh sách đơn hàng"><input type="checkbox" name="permission_ids[]" value="9" data-permission-checkbox data-module="order" ><span></span></label></td>
+                                </tr>
+                                                            <tr class="access-matrix-row">
+                                    <td><strong>In hóa đơn và phiếu pha chế</strong></td>
+                                    <td class="access-matrix-check"><label aria-label="Cấp quyền In hóa đơn và phiếu pha chế"><input type="checkbox" name="permission_ids[]" value="10" data-permission-checkbox data-module="order" ><span></span></label></td>
+                                </tr>
+                                                                                                            <tr class="access-matrix-group"><th><span class="access-module-mark"><i class="fa-solid fa-layer-group"></i></span><span>Bài viết</span><small>4 quyền</small></th><th class="access-matrix-check"><label class="access-group-toggle" aria-label="Chọn toàn bộ quyền page"><input type="checkbox" data-group-toggle="page"><span>Chọn nhóm</span></label></th></tr>
+                                                            <tr class="access-matrix-row">
+                                    <td><strong>Thêm bài viết</strong></td>
+                                    <td class="access-matrix-check"><label aria-label="Cấp quyền Thêm bài viết"><input type="checkbox" name="permission_ids[]" value="2" data-permission-checkbox data-module="page" ><span></span></label></td>
+                                </tr>
+                                                            <tr class="access-matrix-row">
+                                    <td><strong>Xóa bài viết</strong></td>
+                                    <td class="access-matrix-check"><label aria-label="Cấp quyền Xóa bài viết"><input type="checkbox" name="permission_ids[]" value="4" data-permission-checkbox data-module="page" ><span></span></label></td>
+                                </tr>
+                                                            <tr class="access-matrix-row">
+                                    <td><strong>Sửa bài viết</strong></td>
+                                    <td class="access-matrix-check"><label aria-label="Cấp quyền Sửa bài viết"><input type="checkbox" name="permission_ids[]" value="3" data-permission-checkbox data-module="page" ><span></span></label></td>
+                                </tr>
+                                                            <tr class="access-matrix-row">
+                                    <td><strong>Xem danh sách bài viết</strong></td>
+                                    <td class="access-matrix-check"><label aria-label="Cấp quyền Xem danh sách bài viết"><input type="checkbox" name="permission_ids[]" value="1" data-permission-checkbox data-module="page" ><span></span></label></td>
+                                </tr>
+                                                                                                            <tr class="access-matrix-group"><th><span class="access-module-mark"><i class="fa-solid fa-layer-group"></i></span><span>Sản phẩm</span><small>4 quyền</small></th><th class="access-matrix-check"><label class="access-group-toggle" aria-label="Chọn toàn bộ quyền product"><input type="checkbox" data-group-toggle="product"><span>Chọn nhóm</span></label></th></tr>
+                                                            <tr class="access-matrix-row">
+                                    <td><strong>Thêm sản phẩm</strong></td>
+                                    <td class="access-matrix-check"><label aria-label="Cấp quyền Thêm sản phẩm"><input type="checkbox" name="permission_ids[]" value="13" data-permission-checkbox data-module="product" ><span></span></label></td>
+                                </tr>
+                                                            <tr class="access-matrix-row">
+                                    <td><strong>Xóa sản phẩm</strong></td>
+                                    <td class="access-matrix-check"><label aria-label="Cấp quyền Xóa sản phẩm"><input type="checkbox" name="permission_ids[]" value="15" data-permission-checkbox data-module="product" ><span></span></label></td>
+                                </tr>
+                                                            <tr class="access-matrix-row">
+                                    <td><strong>Sửa sản phẩm</strong></td>
+                                    <td class="access-matrix-check"><label aria-label="Cấp quyền Sửa sản phẩm"><input type="checkbox" name="permission_ids[]" value="14" data-permission-checkbox data-module="product" ><span></span></label></td>
+                                </tr>
+                                                            <tr class="access-matrix-row">
+                                    <td><strong>Xem sản phẩm</strong></td>
+                                    <td class="access-matrix-check"><label aria-label="Cấp quyền Xem sản phẩm"><input type="checkbox" name="permission_ids[]" value="12" data-permission-checkbox data-module="product" ><span></span></label></td>
+                                </tr>
+                                                                                                            <tr class="access-matrix-group"><th><span class="access-module-mark"><i class="fa-solid fa-layer-group"></i></span><span>Khuyến mãi</span><small>4 quyền</small></th><th class="access-matrix-check"><label class="access-group-toggle" aria-label="Chọn toàn bộ quyền promotion"><input type="checkbox" data-group-toggle="promotion"><span>Chọn nhóm</span></label></th></tr>
+                                                            <tr class="access-matrix-row">
+                                    <td><strong>Tạo khuyến mãi</strong></td>
+                                    <td class="access-matrix-check"><label aria-label="Cấp quyền Tạo khuyến mãi"><input type="checkbox" name="permission_ids[]" value="33" data-permission-checkbox data-module="promotion" ><span></span></label></td>
+                                </tr>
+                                                            <tr class="access-matrix-row">
+                                    <td><strong>Xóa khuyến mãi</strong></td>
+                                    <td class="access-matrix-check"><label aria-label="Cấp quyền Xóa khuyến mãi"><input type="checkbox" name="permission_ids[]" value="35" data-permission-checkbox data-module="promotion" ><span></span></label></td>
+                                </tr>
+                                                            <tr class="access-matrix-row">
+                                    <td><strong>Sửa khuyến mãi</strong></td>
+                                    <td class="access-matrix-check"><label aria-label="Cấp quyền Sửa khuyến mãi"><input type="checkbox" name="permission_ids[]" value="34" data-permission-checkbox data-module="promotion" ><span></span></label></td>
+                                </tr>
+                                                            <tr class="access-matrix-row">
+                                    <td><strong>Xem khuyến mãi</strong></td>
+                                    <td class="access-matrix-check"><label aria-label="Cấp quyền Xem khuyến mãi"><input type="checkbox" name="permission_ids[]" value="32" data-permission-checkbox data-module="promotion" ><span></span></label></td>
+                                </tr>
+                                                                                                            <tr class="access-matrix-group"><th><span class="access-module-mark"><i class="fa-solid fa-layer-group"></i></span><span>Báo cáo</span><small>2 quyền</small></th><th class="access-matrix-check"><label class="access-group-toggle" aria-label="Chọn toàn bộ quyền report"><input type="checkbox" data-group-toggle="report"><span>Chọn nhóm</span></label></th></tr>
+                                                            <tr class="access-matrix-row">
+                                    <td><strong>Xuất báo cáo CSV</strong></td>
+                                    <td class="access-matrix-check"><label aria-label="Cấp quyền Xuất báo cáo CSV"><input type="checkbox" name="permission_ids[]" value="37" data-permission-checkbox data-module="report" ><span></span></label></td>
+                                </tr>
+                                                            <tr class="access-matrix-row">
+                                    <td><strong>Xem báo cáo</strong></td>
+                                    <td class="access-matrix-check"><label aria-label="Cấp quyền Xem báo cáo"><input type="checkbox" name="permission_ids[]" value="36" data-permission-checkbox data-module="report" ><span></span></label></td>
+                                </tr>
+                                                                                                            <tr class="access-matrix-group"><th><span class="access-module-mark"><i class="fa-solid fa-layer-group"></i></span><span>Bán hàng tại quầy</span><small>1 quyền</small></th><th class="access-matrix-check"><label class="access-group-toggle" aria-label="Chọn toàn bộ quyền sale"><input type="checkbox" data-group-toggle="sale"><span>Chọn nhóm</span></label></th></tr>
+                                                            <tr class="access-matrix-row">
+                                    <td><strong>Truy cập bán hàng POS</strong></td>
+                                    <td class="access-matrix-check"><label aria-label="Cấp quyền Truy cập bán hàng POS"><input type="checkbox" name="permission_ids[]" value="8" data-permission-checkbox data-module="sale" ><span></span></label></td>
+                                </tr>
+                                                                                                            <tr class="access-matrix-group"><th><span class="access-module-mark"><i class="fa-solid fa-layer-group"></i></span><span>Cài đặt</span><small>1 quyền</small></th><th class="access-matrix-check"><label class="access-group-toggle" aria-label="Chọn toàn bộ quyền setting"><input type="checkbox" data-group-toggle="setting"><span>Chọn nhóm</span></label></th></tr>
+                                                            <tr class="access-matrix-row">
+                                    <td><strong>Quản lý cài đặt cửa hàng</strong></td>
+                                    <td class="access-matrix-check"><label aria-label="Cấp quyền Quản lý cài đặt cửa hàng"><input type="checkbox" name="permission_ids[]" value="44" data-permission-checkbox data-module="setting" ><span></span></label></td>
+                                </tr>
+                                                                                                            <tr class="access-matrix-group"><th><span class="access-module-mark"><i class="fa-solid fa-layer-group"></i></span><span>Nhân viên</span><small>5 quyền</small></th><th class="access-matrix-check"><label class="access-group-toggle" aria-label="Chọn toàn bộ quyền staff"><input type="checkbox" data-group-toggle="staff"><span>Chọn nhóm</span></label></th></tr>
+                                                            <tr class="access-matrix-row">
+                                    <td><strong>Thêm nhân viên</strong></td>
+                                    <td class="access-matrix-check"><label aria-label="Cấp quyền Thêm nhân viên"><input type="checkbox" name="permission_ids[]" value="39" data-permission-checkbox data-module="staff" ><span></span></label></td>
+                                </tr>
+                                                            <tr class="access-matrix-row">
+                                    <td><strong>Sửa hồ sơ nhân viên</strong></td>
+                                    <td class="access-matrix-check"><label aria-label="Cấp quyền Sửa hồ sơ nhân viên"><input type="checkbox" name="permission_ids[]" value="40" data-permission-checkbox data-module="staff" ><span></span></label></td>
+                                </tr>
+                                                            <tr class="access-matrix-row">
+                                    <td><strong>Xem danh sách nhân viên</strong></td>
+                                    <td class="access-matrix-check"><label aria-label="Cấp quyền Xem danh sách nhân viên"><input type="checkbox" name="permission_ids[]" value="38" data-permission-checkbox data-module="staff" ><span></span></label></td>
+                                </tr>
+                                                            <tr class="access-matrix-row">
+                                    <td><strong>Quản lý ca làm</strong></td>
+                                    <td class="access-matrix-check"><label aria-label="Cấp quyền Quản lý ca làm"><input type="checkbox" name="permission_ids[]" value="42" data-permission-checkbox data-module="staff" ><span></span></label></td>
+                                </tr>
+                                                            <tr class="access-matrix-row">
+                                    <td><strong>Đổi trạng thái nhân viên</strong></td>
+                                    <td class="access-matrix-check"><label aria-label="Cấp quyền Đổi trạng thái nhân viên"><input type="checkbox" name="permission_ids[]" value="41" data-permission-checkbox data-module="staff" ><span></span></label></td>
+                                </tr>
+                                                                                                            <tr class="access-matrix-group"><th><span class="access-module-mark"><i class="fa-solid fa-layer-group"></i></span><span>Sơ đồ bàn</span><small>1 quyền</small></th><th class="access-matrix-check"><label class="access-group-toggle" aria-label="Chọn toàn bộ quyền table"><input type="checkbox" data-group-toggle="table"><span>Chọn nhóm</span></label></th></tr>
+                                                            <tr class="access-matrix-row">
+                                    <td><strong>Xem sơ đồ bàn</strong></td>
+                                    <td class="access-matrix-check"><label aria-label="Cấp quyền Xem sơ đồ bàn"><input type="checkbox" name="permission_ids[]" value="11" data-permission-checkbox data-module="table" ><span></span></label></td>
+                                </tr>
+                                                                                                            <tr class="access-matrix-group"><th><span class="access-module-mark"><i class="fa-solid fa-layer-group"></i></span><span>Topping</span><small>4 quyền</small></th><th class="access-matrix-check"><label class="access-group-toggle" aria-label="Chọn toàn bộ quyền topping"><input type="checkbox" data-group-toggle="topping"><span>Chọn nhóm</span></label></th></tr>
+                                                            <tr class="access-matrix-row">
+                                    <td><strong>Thêm topping</strong></td>
+                                    <td class="access-matrix-check"><label aria-label="Cấp quyền Thêm topping"><input type="checkbox" name="permission_ids[]" value="21" data-permission-checkbox data-module="topping" ><span></span></label></td>
+                                </tr>
+                                                            <tr class="access-matrix-row">
+                                    <td><strong>Xóa topping</strong></td>
+                                    <td class="access-matrix-check"><label aria-label="Cấp quyền Xóa topping"><input type="checkbox" name="permission_ids[]" value="23" data-permission-checkbox data-module="topping" ><span></span></label></td>
+                                </tr>
+                                                            <tr class="access-matrix-row">
+                                    <td><strong>Sửa topping</strong></td>
+                                    <td class="access-matrix-check"><label aria-label="Cấp quyền Sửa topping"><input type="checkbox" name="permission_ids[]" value="22" data-permission-checkbox data-module="topping" ><span></span></label></td>
+                                </tr>
+                                                            <tr class="access-matrix-row">
+                                    <td><strong>Xem topping</strong></td>
+                                    <td class="access-matrix-check"><label aria-label="Cấp quyền Xem topping"><input type="checkbox" name="permission_ids[]" value="20" data-permission-checkbox data-module="topping" ><span></span></label></td>
+                                </tr>
+                                                                        </tbody>
+                </table>
+            </div>
+        </section>
+        <footer class="access-form-footer"><a class="access-secondary" href="./roles.html">Hủy</a><button class="access-primary" type="submit"><i class="fa-solid fa-check"></i> Tạo vai trò</button></footer>
+    </form>
+</div>
+                    </main>
+    </div>
+        <script>
+const permissionChecks = [...document.querySelectorAll('[data-permission-checkbox]')];
+const allPermissionsToggle = document.querySelector('[data-all-permissions]');
+const updatePermissionToggles = () => {
+    const checkedCount = permissionChecks.filter(input => input.checked).length;
+    if (allPermissionsToggle) {
+        allPermissionsToggle.checked = checkedCount === permissionChecks.length;
+        allPermissionsToggle.indeterminate = checkedCount > 0 && checkedCount < permissionChecks.length;
+    }
+    document.querySelectorAll('[data-group-toggle]').forEach(toggle => {
+        const groupChecks = permissionChecks.filter(input => input.dataset.module === toggle.dataset.groupToggle);
+        const groupCheckedCount = groupChecks.filter(input => input.checked).length;
+        toggle.checked = groupCheckedCount === groupChecks.length;
+        toggle.indeterminate = groupCheckedCount > 0 && groupCheckedCount < groupChecks.length;
+    });
+};
+allPermissionsToggle?.addEventListener('change', () => {
+    permissionChecks.forEach(input => input.checked = allPermissionsToggle.checked);
+    updatePermissionToggles();
+});
+document.querySelectorAll('[data-group-toggle]').forEach(toggle => toggle.addEventListener('change', () => {
+    permissionChecks.filter(input => input.dataset.module === toggle.dataset.groupToggle).forEach(input => input.checked = toggle.checked);
+    updatePermissionToggles();
+}));
+permissionChecks.forEach(input => input.addEventListener('change', updatePermissionToggles));
+updatePermissionToggles();
+</script>    <script src="./public/admin/js/interface.js?v=20261203-mobile-drawer-v1" defer></script>
+    <script src="./public/admin/js/status-toggle.js?v=20261214-login-access-v1" defer></script>
+<span class="snowa-demo-label" title="Giao diện gốc Laravel · Dữ liệu mẫu">DEMO</span>
+</body>
+</html>

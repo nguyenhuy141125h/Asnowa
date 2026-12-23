@@ -1,559 +1,566 @@
 <!doctype html>
 <html lang="vi">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>SNOWA · Thêm / chỉnh sửa sản phẩm</title>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link
-            href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap"
-            rel="stylesheet"
-        />
-        <link
-            rel="stylesheet"
-            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-        />
-        <link rel="stylesheet" href="./public/css/dashboard.css" />
-        <link rel="stylesheet" href="./public/css/pages.css" />
-        <link rel="stylesheet" href="./public/css/system-pages.css" />
-        <link
-            rel="stylesheet"
-            href="./public/css/snowa-identity.css?v=20261105-management-forms-v2"
-        />
-        <link rel="stylesheet" href="./public/css/ui-refresh.css?v=20261109" />
-        <link
-            rel="stylesheet"
-            href="./public/css/product-create.css?v=20261109-full-options-v1"
-        />
-    <link rel="stylesheet" href="./public/css/page-heading.css?v=20261109" />
-        <link rel="stylesheet" href="./public/css/app-shell.css?v=20261109-v4" />
-            <link rel="stylesheet" href="./public/css/readable-type.css?v=20261109-v1" />
-      <link rel="stylesheet" href="./public/css/module-themes.css?v=20261109-v3" />
+<head>
+<script>window.snowaDemoSource="/admin/products/create";window.snowaAssetBase='./public/admin';window.snowaRoutes={"index.html":"./index.html","sales.html":"./sales.html","orders.html":"./orders.html","order-detail.html":"./order-detail.html","reports.html":"./reports.html","products.html":"./products.html","create-product.html":"./create-product.html","product-categories.html":"./product-categories.html","create-category.html":"./create-category.html","toppings.html":"./toppings.html","create-topping.html":"./create-topping.html","inventory.html":"./inventory.html","create-inventory.html":"./create-inventory.html","inventory-alerts.html":"./inventory-alerts.html","inventory-receipt.html":"./inventory-receipt.html","inventory-receipts.html":"./inventory-receipts.html","inventory-issue.html":"./inventory-issue.html","inventory-transactions.html":"./inventory-transactions.html","customers.html":"./customers.html","promotions-admin.html":"./promotions-admin.html","create-promotion.html":"./create-promotion.html","staff.html":"./staff.html","create-staff.html":"./create-staff.html","managers.html":"./managers.html","team.html":"./team.html","roles.html":"./roles.html","create-role.html":"./create-role.html","pages.html":"./pages.html","create-page.html":"./create-page.html","contacts.html":"./contacts.html","activity-logs.html":"./activity-logs.html","settings.html":"./settings.html","profile.html":"./profile.html","login.html":"./login.html","edit-product.html":"./edit-product.html","edit-category.html":"./edit-category.html","edit-staff.html":"./edit-staff.html","edit-topping.html":"./edit-topping.html","edit-role.html":"./edit-role.html","edit-page.html":"./edit-page.html","inventory-detail.html":"./inventory-detail.html","promotion-detail.html":"./promotion-detail.html"};</script>
+<script src="./public/js/laravel-demo-data.js"></script>
+<script src="./public/js/laravel-demo.js"></script>
 
-        <link rel="stylesheet" href="./public/css/reference-palette.css?v=20261109-v6" />
-        <link rel="stylesheet" href="./public/css/product-edit-mode.css?v=20261109-v1" />
-        <script defer src="./public/js/product-form.js?v=20261109-v1"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#103c25">
+    <title>SNOWA · Thêm sản phẩm</title>
+    <link rel="icon" type="image/png" href="./public/admin/images/favicon.png">
+    
+    
+    <link href="./public/vendor/fonts.css" rel="stylesheet">
+    <link rel="stylesheet" href="./public/vendor/fontawesome/css/all.min.css">
+    
+    <link rel="stylesheet" href="./public/admin/css/admin-common.css?v=20261214-select-opens-down-v2">
+    <link rel="stylesheet" href="./public/admin/css/product.css?v=20261214-product-select-style-v1">
+    <link rel="stylesheet" href="./public/admin/css/admin-readability.css?v=20261209-search-focus-v2">
+    <link rel="stylesheet" href="./public/admin/css/mobile-responsive.css?v=20261203-helpdesk-drawer-v2">
+<link rel="stylesheet" href="./public/css/laravel-demo.css">
 </head>
-    <body class="page-create-product">
-        <div class="dashboard-shell">
-            <aside class="sidebar">
-                <a class="brand" href="index.html" aria-label="SNOWA trang chủ"
-                    ><img
-                        class="brand-logo"
-                        src="./public/image/logo.webp"
-                        alt="SNOWA · Fresh Moments Cafe"
-                /></a>
-                <div class="sidebar-label">QUẢN LÝ CỬA HÀNG</div>
-                <nav class="side-nav" aria-label="Điều hướng chính">
-                    <a class="nav-link" href="index.html"
-                        ><i class="fa-solid fa-chart-pie" aria-hidden="true"></i
-                        ><span>Tổng quan</span></a
-                    >
-                    <a class="nav-link" href="sales.html"
-                        ><i
-                            class="fa-solid fa-cash-register"
-                            aria-hidden="true"
-                        ></i
-                        ><span>Bán hàng (POS)</span></a
-                    >
-                    <a class="nav-link" href="orders.html"
-                        ><i class="fa-solid fa-receipt" aria-hidden="true"></i
-                        ><span>Đơn hàng</span></a
-                    >
-                    <a class="nav-link" href="tables.html"
-                        ><i
-                            class="fa-solid fa-table-cells-large"
-                            aria-hidden="true"
-                        ></i
-                        ><span>Sơ đồ bàn</span></a
-                    >
-                    <a
-                        class="nav-link active"
-                        href="products.html"
-                        aria-current="page"
-                        ><i class="fa-solid fa-mug-hot" aria-hidden="true"></i
-                        ><span>Sản phẩm</span></a
-                    ><a class="nav-link" href="product-categories.html"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span>Danh mục sản phẩm</span></a>
-                    <a class="nav-link" href="inventory.html"
-                        ><i
-                            class="fa-solid fa-boxes-stacked"
-                            aria-hidden="true"
-                        ></i
-                        ><span>Kho hàng</span></a
-                    >
-                    <a class="nav-link" href="customers.html"
-                        ><i class="fa-solid fa-users" aria-hidden="true"></i
-                        ><span>Khách hàng</span></a
-                    >
-                    <a class="nav-link" href="promotions-admin.html"
-                        ><i class="fa-solid fa-tags" aria-hidden="true"></i
-                        ><span>Khuyến mãi</span></a
-                    >
-                    <a class="nav-link" href="reports.html"
-                        ><i
-                            class="fa-solid fa-chart-column"
-                            aria-hidden="true"
-                        ></i
-                        ><span>Báo cáo</span></a
-                    >
-                    <a class="nav-link" href="staff.html"
-                        ><i
-                            class="fa-solid fa-user-group"
-                            aria-hidden="true"
-                        ></i
-                        ><span>Nhân viên</span></a
-                    >
-                    <a class="nav-link" href="settings.html"
-                        ><i class="fa-solid fa-gear" aria-hidden="true"></i
-                        ><span>Cài đặt</span></a
-                    >
-                </nav>
-                <div class="sidebar-bottom">
-                    <span>Fresh moments, every day</span>
-                </div>
-            </aside>
+<body class="page-create-product">
+    <div class="dashboard-shell ">
+        <aside class="sidebar" id="admin-sidebar" aria-label="Menu quản lý cửa hàng">
+    <button class="sidebar-drawer-close" type="button" data-sidebar-close aria-label="Đóng menu điều hướng" title="Đóng menu">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+    <a class="brand" href="./index.html" aria-label="SNOWA trang chủ">
+        <img class="brand-logo" src="./public/admin/images/logo.webp" alt="SNOWA · Fresh Moments Cafe">
+    </a>
 
-            <main class="main-area">
-                <header class="topbar">
-                    <span class="breadcrumb"
-                        >Quản lý cửa hàng　›　Sản phẩm　›　<strong
-                            >Thêm / chỉnh sửa sản phẩm</strong
-                        ></span
-                    >
-                    <div class="topbar-actions">
-                        <span class="store-open"
-                            ><i
-                                class="fa-solid fa-circle"
-                                aria-hidden="true"
-                            ></i>
-                            Cửa hàng đang mở</span
-                        >
-                        <div class="admin-profile">
-                            <span class="avatar">A</span
-                            ><span
-                                ><strong>Quản trị viên</strong
-                                ><small>SNOWA Cafe</small></span
-                            >
-                        </div>
-                    </div>
-                </header>
+    <div class="sidebar-label">QUẢN LÝ CỬA HÀNG</div>
 
-                <div class="page-content create-product-page">
-                    <div class="page-heading create-product-heading app-page-heading">
-                        <div>
-                            
-                            <h1>
-                                <i
-                                    class="fa-solid fa-plus"
-                                    aria-hidden="true"
-                                ></i
-                                ><span>Thêm / chỉnh sửa sản phẩm</span>
-                            </h1>
-                            <p>Th?m m?n m?i ho?c c?p nh?t s?n ph?m hi?n c? trong th?c ??n.</p>
-                        </div>
-                        <a class="button-light" href="products.html"
-                            ><i
-                                class="fa-solid fa-arrow-left"
-                                aria-hidden="true"
-                            ></i>
-                            Danh sách sản phẩm</a
-                        >
-                    </div>
+    <nav class="side-nav" aria-label="Điều hướng chính">
+                <a class="nav-link "
+            href="./index.html" title="Tổng quan"
+            >
+            <i class="fa-solid fa-chart-pie" aria-hidden="true"></i>
+            <span>Tổng quan</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./sales.html" title="Bán hàng (POS)"
+            >
+            <i class="fa-solid fa-cash-register" aria-hidden="true"></i>
+            <span>Bán hàng (POS)</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./orders.html" title="Đơn hàng"
+            >
+            <i class="fa-solid fa-receipt" aria-hidden="true"></i>
+            <span>Đơn hàng</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./reports.html" title="Báo cáo"
+            >
+            <i class="fa-solid fa-chart-column" aria-hidden="true"></i>
+            <span>Báo cáo</span>
+        </a>
+        
+                <a class="nav-link active"
+            href="./products.html" title="Sản phẩm"
+             aria-current="page" >
+            <i class="fa-solid fa-mug-hot" aria-hidden="true"></i>
+            <span>Sản phẩm</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./product-categories.html" title="Danh mục sản phẩm"
+            >
+            <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+            <span>Danh mục sản phẩm</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./toppings.html" title="Topping"
+            >
+            <i class="fa-solid fa-ice-cream" aria-hidden="true"></i>
+            <span>Topping</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./inventory.html" title="Kho hàng"
+            >
+            <i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i>
+            <span>Kho hàng</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./customers.html" title="Khách hàng"
+            >
+            <i class="fa-solid fa-users" aria-hidden="true"></i>
+            <span>Khách hàng</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./promotions-admin.html" title="Khuyến mãi"
+            >
+            <i class="fa-solid fa-tags" aria-hidden="true"></i>
+            <span>Khuyến mãi</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./contacts.html" title="Liên hệ từ khách"
+            >
+            <i class="fa-solid fa-envelope-open-text" aria-hidden="true"></i>
+            <span>Liên hệ</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./pages.html" title="Bài viết"
+            >
+            <i class="fa-solid fa-newspaper" aria-hidden="true"></i>
+            <span>Bài viết</span>
+        </a>
+        
+                        <details class="nav-group" >
+            <summary class="nav-link nav-group-toggle " >
+                <i class="fa-solid fa-people-group" aria-hidden="true"></i>
+                <span>Đội ngũ</span>
+                <i class="fa-solid fa-chevron-down nav-group-chevron" aria-hidden="true"></i>
+            </summary>
+            <div class="nav-submenu">
+                <a class="" href="./staff.html?team=employees">Nhân viên</a>
+                <a class="" href="./managers.html">Quản lý</a>
+            </div>
+        </details>
+        
+                <a class="nav-link "
+            href="./activity-logs.html" title="Lịch sử thao tác"
+            >
+            <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+            <span>Lịch sử thao tác</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./settings.html" title="Cài đặt"
+            >
+            <i class="fa-solid fa-gear" aria-hidden="true"></i>
+            <span>Cài đặt</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./roles.html" title="Phân quyền"
+            >
+            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+            <span>Phân quyền</span>
+        </a>
+        
+        <a class="nav-link "
+            href="./profile.html" title="Thông tin cá nhân"
+            >
+            <i class="fa-solid fa-user-circle" aria-hidden="true"></i>
+            <span>Thông tin cá nhân</span>
+        </a>
+    </nav>
 
-                    <form
-                        class="create-product-form"
-                        aria-label="Thông tin sản phẩm"
-                    >
-                        <div class="product-form-main">
-                            <section
-                                class="product-form-section"
-                                aria-labelledby="basic-title"
-                            >
-                                <div class="product-section-title">
-                                    <span class="section-number">01</span>
-                                    <div>
-                                        <h2 id="basic-title">
-                                            Thông tin cơ bản
-                                        </h2>
-                                        <p>
-                                            Những thông tin khách hàng sẽ thấy
-                                            trên thực đơn.
-                                        </p>
-                                    </div>
-                                </div>
-                                <div class="product-form-grid">
-                                    <label class="product-field field-wide"
-                                        >Tên sản phẩm
-                                        <span class="required-mark">*</span
-                                        ><input
-                                            type="text"
-                                            name="name"
-                                            placeholder="Ví dụ: Matcha Latte"
-                                            maxlength="80"
-                                            required
-                                    /></label>
-                                    <label class="product-field"
-                                        >Mã sản phẩm<input
-                                            type="text"
-                                            name="sku"
-                                            placeholder="Ví dụ: MAT-001"
-                                            maxlength="30"
-                                        /><small
-                                            >Để trống nếu chưa có mã
-                                            riêng.</small
-                                        ></label
-                                    >
-                                    <div class="product-field">
-                                        <label for="product-category"
-                                            >Danh mục
-                                            <span class="required-mark"
-                                                >*</span
-                                            ></label
-                                        >
-                                        <select
-                                            id="product-category"
-                                            name="category"
-                                            required
-                                        >
-                                            <option value="" selected disabled>
-                                                Chọn danh mục
-                                            </option>
-                                            <option value="coffee">
-                                                Cà phê
-                                            </option>
-                                            <option value="tea">Trà</option>
-                                            <option value="bingsu">
-                                                Bingsu
-                                            </option>
-                                            <option value="cake">Bánh</option>
-                                            <option value="other">Khác</option>
-                                        </select>
-                                        <small
-                                            ><a
-                                                href="product-categories.html"
-                                                >Quản lý danh mục</a
-                                            >
-                                            trên trang Danh mục sản phẩm.</small
-                                        >
-                                    </div>
-                                    <label class="product-field field-wide"
-                                        >Mô tả sản phẩm<textarea
-                                            name="description"
-                                            rows="4"
-                                            maxlength="400"
-                                            placeholder="Hương vị, thành phần hoặc điểm nổi bật của món..."
-                                        ></textarea
-                                        ><small
-                                            >Mô tả ngắn giúp nhân viên nhận biết
-                                            món dễ hơn.</small
-                                        ></label
-                                    >
-                                </div>
-                            </section>
+    <footer class="sidebar-bottom">
+    <span>Fresh moments, every day</span>
+</footer>
+</aside>
+        <button class="sidebar-overlay" type="button" data-sidebar-overlay aria-label="Đóng menu điều hướng" hidden></button>
+        <main class="main-area">
+            <header class="topbar">
+    <button class="sidebar-toggle" type="button" data-sidebar-toggle aria-controls="admin-sidebar" aria-expanded="false" aria-label="Mở menu điều hướng" title="Mở menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+    </button>
+            <span class="breadcrumb">
+            <a href="./index.html">Quản lý cửa hàng</a>
+            <span aria-hidden="true">›</span>
+            <strong>Thêm sản phẩm</strong>
+        </span>
+    
+    <div class="topbar-actions">
+        <a class="admin-profile" href="./profile.html" aria-label="Thông tin cá nhân của Quản trị viên">
+                            <span class="avatar" aria-hidden="true">Q</span>
+                        <span class="admin-profile-copy">
+                <strong>Quản trị viên</strong>
+                <small>SNOWA Cafe</small>
+            </span>
+        </a>
 
-                            <section
-                                class="product-form-section"
-                                aria-labelledby="price-title"
-                            >
-                                <div class="product-section-title">
-                                    <span class="section-number">02</span>
-                                    <div>
-                                        <h2 id="price-title">
-                                            Giá bán và trạng thái
-                                        </h2>
-                                        <p>
-                                            Thiết lập giá và cách món xuất hiện
-                                            trên thực đơn.
-                                        </p>
-                                    </div>
-                                </div>
-                                <div class="product-form-grid">
-                                    <div class="product-field">
-                                        <label for="product-price"
-                                            >Giá bán
-                                            <span class="required-mark"
-                                                >*</span
-                                            ></label
-                                        >
-                                        <div class="price-input">
-                                            <input
-                                                id="product-price"
-                                                type="number"
-                                                name="price"
-                                                min="0"
-                                                step="1000"
-                                                placeholder="59.000"
-                                                required
-                                            /><span>₫</span>
-                                        </div>
-                                        <small
-                                            >Nhập giá bán cho một phần hoặc một
-                                            ly.</small
-                                        >
-                                    </div>
-                                    <label class="product-field"
-                                        >Đơn vị bán<select name="unit">
-                                            <option value="ly">Ly</option>
-                                            <option value="phan">Phần</option>
-                                            <option value="cai">Cái</option>
-                                        </select></label
-                                    >
-                                    <fieldset
-                                        class="product-choice-group field-wide"
-                                    >
-                                        <legend>Trạng thái bán</legend>
-                                        <div class="product-choice-row">
-                                            <label class="choice-tile"
-                                                ><input
-                                                    type="radio"
-                                                    name="status"
-                                                    value="active"
-                                                    checked
-                                                /><span
-                                                    ><strong>Đang bán</strong
-                                                    ><small
-                                                        >Hiển thị trên thực
-                                                        đơn</small
-                                                    ></span
-                                                ></label
-                                            ><label class="choice-tile"
-                                                ><input
-                                                    type="radio"
-                                                    name="status"
-                                                    value="hidden"
-                                                /><span
-                                                    ><strong>Tạm ẩn</strong
-                                                    ><small
-                                                        >Chưa hiển thị cho
-                                                        khách</small
-                                                    ></span
-                                                ></label
-                                            >
-                                        </div>
-                                    </fieldset>
-                                </div>
-                            </section>
+        <form class="topbar-logout-form" method="POST" action="./demo-api/admin/logout" data-server-form>
+            <input type="hidden" name="_token" value="demo-only" autocomplete="off">            <button class="topbar-logout-button" type="submit" aria-label="Đăng xuất" title="Đăng xuất">
+                <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
+                <span>Đăng xuất</span>
+            </button>
+        </form>
+    </div>
+</header>
+                            <div class="page-content create-product-page">
+    <div class="page-heading create-product-heading app-page-heading">
+        <div>
 
-                            <section
-                                class="product-form-section"
-                                aria-labelledby="option-title"
-                            >
-                                <div class="product-section-title">
-                                    <span class="section-number">03</span>
-                                    <div>
-                                        <h2 id="option-title">
-                                            Tùy chọn phục vụ
-                                        </h2>
-                                        <p>
-                                            Chọn kích cỡ phù hợp với món. Có thể
-                                            bỏ qua nếu món chỉ có một cỡ.
-                                        </p>
-                                    </div>
-                                </div>
-                                <fieldset class="product-choice-group">
-                                    <legend>Kích cỡ áp dụng</legend>
-                                    <div class="product-size-row">
-                                        <label class="size-tile"
-                                            ><input
-                                                type="checkbox"
-                                                name="size"
-                                                value="standard"
-                                                checked
-                                            /><span>Tiêu chuẩn</span></label
-                                        ><label class="size-tile"
-                                            ><input
-                                                type="checkbox"
-                                                name="size"
-                                                value="m"
-                                                checked
-                                            /><span>Size M</span></label
-                                        ><label class="size-tile"
-                                            ><input
-                                                type="checkbox"
-                                                name="size"
-                                                value="l"
-                                                checked
-                                            /><span>Size L</span></label
-                                        >
-                                    </div>
-                                </fieldset>
-                                <div class="size-price-table" aria-label="Giá theo kích cỡ">
-                                    <div class="size-price-heading"><strong>Kích cỡ</strong><strong>Giá bán</strong></div>
-                                    <label><span><strong>Tiêu chuẩn</strong><small>Dùng giá cơ bản</small></span><span class="size-price-input-wrap"><input class="size-price-input" type="number" min="0" step="500" value="59000" aria-label="Giá bán theo kích cỡ" /><b>&#8363;</b></span></label>
-                                    <label><span><strong>Size M</strong><small>Thêm 100 ml</small></span><span class="size-price-input-wrap"><input class="size-price-input" type="number" min="0" step="500" value="69000" aria-label="Giá bán theo kích cỡ" /><b>&#8363;</b></span></label>
-                                    <label><span><strong>Size L</strong><small>Thêm 200 ml</small></span><span class="size-price-input-wrap"><input class="size-price-input" type="number" min="0" step="500" value="79000" aria-label="Giá bán theo kích cỡ" /><b>&#8363;</b></span></label>
-                                </div>
-                            </section>
-
-                            <section class="product-form-section" aria-labelledby="recipe-title">
-                                <div class="product-section-title">
-                                    <span class="section-number">04</span>
-                                    <div>
-                                        <h2 id="recipe-title">Nguyên liệu tiêu hao</h2>
-                                        <p>Khai báo định lượng cho mỗi sản phẩm để biết món này trừ những gì khỏi kho.</p>
-                                    </div>
-                                </div>
-                                <div class="recipe-mode-row">
-                                    <label class="recipe-mode selected"><input type="radio" name="inventory-mode" checked /><span><strong>Có sử dụng nguyên liệu kho</strong><small>Trừ tồn kho theo định lượng khi bán món.</small></span></label>
-                                    <label class="recipe-mode"><input type="radio" name="inventory-mode" /><span><strong>Không theo dõi nguyên liệu</strong><small>Dùng cho sản phẩm đóng gói hoặc không quản lý tồn.</small></span></label>
-                                </div>
-                                <div class="recipe-table-wrap">
-                                    <table class="recipe-table">
-                                        <thead><tr><th>Nguyên liệu</th><th>Lượng dùng / 1 sản phẩm</th><th>Tồn hiện tại</th><th></th></tr></thead>
-                                        <tbody>
-                                            <tr><td><strong>Bột matcha</strong><small>Đơn vị kho: Kg</small></td><td><div class="recipe-quantity"><input type="number" value="8" aria-label="Định lượng bột matcha" /><span>g</span></div></td><td><span class="recipe-stock">1,2 kg</span></td><td><button class="recipe-remove" type="button" aria-label="Bỏ bột matcha"><i class="fa-regular fa-trash-can"></i></button></td></tr>
-                                            <tr><td><strong>Sữa tươi</strong><small>Đơn vị kho: Lít</small></td><td><div class="recipe-quantity"><input type="number" value="150" aria-label="Định lượng sữa tươi" /><span>ml</span></div></td><td><span class="recipe-stock">18 lít</span></td><td><button class="recipe-remove" type="button" aria-label="Bỏ sữa tươi"><i class="fa-regular fa-trash-can"></i></button></td></tr>
-                                            <tr><td><strong>Siro đường</strong><small>Đơn vị kho: Lít</small></td><td><div class="recipe-quantity"><input type="number" value="15" aria-label="Định lượng siro đường" /><span>ml</span></div></td><td><span class="recipe-stock">4,5 lít</span></td><td><button class="recipe-remove" type="button" aria-label="Bỏ siro đường"><i class="fa-regular fa-trash-can"></i></button></td></tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-                                <button class="recipe-add-button" type="button"><i class="fa-solid fa-plus"></i> Thêm nguyên liệu từ kho</button>
-                                <p class="recipe-note"><i class="fa-solid fa-circle-info"></i> Định lượng là lượng nguyên liệu dùng cho một phần tiêu chuẩn. Size lớn và topping có thể cần định lượng riêng.</p>
-                            </section>
-
-                            <section class="product-form-section" aria-labelledby="topping-title">
-                                <div class="product-section-title">
-                                    <span class="section-number">05</span>
-                                    <div>
-                                        <h2 id="topping-title">Topping và món thêm</h2>
-                                        <p>Cho phép khách chọn thêm tùy chọn khi gọi món.</p>
-                                    </div>
-                                </div>
-                                <div class="topping-settings">
-                                    <label class="topping-toggle"><input type="checkbox" checked /><span><strong>Bật lựa chọn topping</strong><small>Khách có thể chọn nhiều topping cho sản phẩm này.</small></span></label>
-                                    <label class="topping-limit">Số topping tối đa<select><option>Không giới hạn</option><option>1 topping</option><option>2 topping</option><option>3 topping</option></select></label>
-                                </div>
-                                <div class="topping-list">
-                                    <label class="topping-row"><input type="checkbox" checked /><span><strong>Trân châu đen</strong><small>Trừ kho: 30 g / phần</small></span><b>+8.000 ₫</b></label>
-                                    <label class="topping-row"><input type="checkbox" checked /><span><strong>Thạch đào</strong><small>Trừ kho: 40 g / phần</small></span><b>+7.000 ₫</b></label>
-                                    <label class="topping-row"><input type="checkbox" /><span><strong>Kem cheese</strong><small>Trừ kho: 25 g / phần</small></span><b>+12.000 ₫</b></label>
-                                </div>
-                                <a class="recipe-add-button topping-create-link" href="create-topping.html"><i class="fa-solid fa-plus" aria-hidden="true"></i> Tạo topping mới</a>
-                            </section>
-                        </div>
-
-                        <aside
-                            class="product-form-side"
-                            aria-label="Ảnh và hướng dẫn tạo sản phẩm"
-                        >
-                            <section
-                                class="product-side-card"
-                                aria-labelledby="photo-title"
-                            >
-                                <div class="side-card-heading">
-                                    <span class="side-icon"
-                                        ><i
-                                            class="fa-regular fa-image"
-                                            aria-hidden="true"
-                                        ></i
-                                    ></span>
-                                    <div>
-                                        <h2 id="photo-title">Ảnh sản phẩm</h2>
-                                        <p>Ảnh rõ giúp món dễ nhận ra hơn.</p>
-                                    </div>
-                                </div>
-                                <label
-                                    class="product-upload"
-                                    for="product-image"
-                                    ><i
-                                        class="fa-solid fa-cloud-arrow-up"
-                                        aria-hidden="true"
-                                    ></i
-                                    ><strong>Chọn ảnh từ máy</strong
-                                    ><span>JPG, PNG hoặc WebP</span></label
-                                ><input
-                                    class="product-file-input"
-                                    id="product-image"
-                                    type="file"
-                                    name="image"
-                                    accept="image/png,image/jpeg,image/webp"
-                                />
-                                <p class="upload-hint">
-                                    Nên dùng ảnh vuông, đủ sáng và thấy rõ món.
-                                </p>
-                            </section>
-                            <section
-                                class="product-side-card product-help-card"
-                                aria-labelledby="help-title"
-                            >
-                                <div class="side-card-heading">
-                                    <span class="side-icon"
-                                        ><i
-                                            class="fa-solid fa-list-check"
-                                            aria-hidden="true"
-                                        ></i
-                                    ></span>
-                                    <div>
-                                        <h2 id="help-title">
-                                            Trước khi đăng bán
-                                        </h2>
-                                        <p>
-                                            Kiểm tra nhanh thông tin cần thiết.
-                                        </p>
-                                    </div>
-                                </div>
-                                <ul>
-                                    <li>
-                                        <i
-                                            class="fa-solid fa-check"
-                                            aria-hidden="true"
-                                        ></i>
-                                        Tên món dễ hiểu, đúng thực đơn
-                                    </li>
-                                    <li>
-                                        <i
-                                            class="fa-solid fa-check"
-                                            aria-hidden="true"
-                                        ></i>
-                                        Chọn đúng danh mục
-                                    </li>
-                                    <li>
-                                        <i
-                                            class="fa-solid fa-check"
-                                            aria-hidden="true"
-                                        ></i>
-                                        Giá bán đã được kiểm tra
-                                    </li>
-                                    <li>
-                                        <i
-                                            class="fa-solid fa-check"
-                                            aria-hidden="true"
-                                        ></i>
-                                        Ảnh món rõ và phù hợp
-                                    </li>
-                                </ul>
-                            </section>
-                        </aside>
-
-                        <div class="product-form-footer">
-                            <p id="form-preview-note">
-                                <i
-                                    class="fa-solid fa-circle-info"
-                                    aria-hidden="true"
-                                ></i>
-                                Đây là giao diện mẫu bằng HTML/CSS; thông tin
-                                chưa được lưu vào hệ thống.
-                            </p>
-                            <div>
-                                <a class="button-light" href="products.html"
-                                    >Hủy</a
-                                ><button
-                                    class="button-primary"
-                                    type="button"
-                                    aria-describedby="form-preview-note"
-                                >
-                                    <i
-                                        class="fa-solid fa-check"
-                                        aria-hidden="true"
-                                    ></i>
-                                    Lưu sản phẩm
-                                </button>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-            </main>
+            <h1>
+                <i
+                    class="fa-solid fa-plus"
+                    aria-hidden="true"></i><span>Thêm sản phẩm</span>
+            </h1>
+            <p>Thêm món mới vào thực đơn.</p>
         </div>
-    </body>
+        <a class="button-light admin-back-button" href="./products.html"><i
+                class="fa-solid fa-arrow-left"
+                aria-hidden="true"></i>
+            Danh sách sản phẩm</a>
+    </div>
+
+        <form class="create-product-form" method="POST" action="./products.html" enctype="multipart/form-data" data-server-form aria-label="Thông tin sản phẩm" data-initial-recipes='[]'>
+        <input type="hidden" name="_token" value="demo-only" autocomplete="off">                <div class="product-form-main">
+            <section
+                class="product-form-section"
+                aria-labelledby="basic-title">
+                <div class="product-section-title">
+                    <span class="section-number">01</span>
+                    <div>
+                        <h2 id="basic-title">
+                            Thông tin cơ bản
+                        </h2>
+                        <p>
+                            Tên món, nhóm hiển thị và mô tả trên thực đơn.
+                        </p>
+                    </div>
+                </div>
+                <div class="product-form-grid">
+                    <label class="product-field field-wide">Tên sản phẩm
+                        <span class="required-mark">*</span><input
+                            type="text"
+                            name="name"
+                            value=""
+                            placeholder="Ví dụ: Matcha Latte"
+                            maxlength="80"
+                            required /></label>
+                    <div class="product-field">
+                        <label for="product-category">Mục trên thực đơn</label>
+                        <select
+                            id="product-category"
+                            name="category_id">
+                            <option value="" data-sale-type="other" data-misc-category selected>Khác</option>
+                                                        <option value="2" data-sale-type="other" >Cà phê (cần chọn nhóm bán hàng trong danh mục)</option>
+                                                        <option value="3" data-sale-type="other" >Trà (cần chọn nhóm bán hàng trong danh mục)</option>
+                                                        <option value="4" data-sale-type="other" >Bingsu (cần chọn nhóm bán hàng trong danh mục)</option>
+                                                        <option value="5" data-sale-type="other" >Bánh (cần chọn nhóm bán hàng trong danh mục)</option>
+                                                    </select>
+                        <small>Chọn Khác nếu món không thuộc các danh mục còn lại. <a href="./product-categories.html">Quản lý danh mục</a>.</small>
+                    </div>
+                    <div class="product-field product-misc-sale-type-field" data-misc-sale-type-field >
+                        <label for="product-misc-sale-type">Loại món trong danh mục này <span class="required-mark">*</span></label>
+                        <select id="product-misc-sale-type" name="misc_sale_type" data-misc-sale-type  required >
+                            <option value="" selected>Chọn Đồ uống hoặc Món ăn</option>
+                            <option value="drink" >Đồ uống</option>
+                            <option value="food" >Món ăn</option>
+                        </select>
+                        <small>Chỉ món ở mục Khác mới cần chọn Đồ uống hoặc Món ăn tại đây.</small>
+                    </div>
+                    <label class="product-field field-wide">Mô tả sản phẩm<textarea
+                            name="description"
+                            rows="4"
+                            maxlength="400"
+                            placeholder="Hương vị, thành phần hoặc điểm nổi bật của món..."></textarea><small>Mô tả ngắn giúp nhân viên nhận biết
+                            món dễ hơn.</small></label>
+                </div>
+            </section>
+
+            <section
+                class="product-form-section"
+                aria-labelledby="price-title">
+                <div class="product-section-title">
+                    <span class="section-number">02</span>
+                    <div>
+                        <h2 id="price-title">
+                            Thiết lập bán hàng
+                        </h2>
+                        <p>
+                            Chọn đơn vị phục vụ và trạng thái của món.
+                        </p>
+                    </div>
+                </div>
+                <div class="product-form-grid">
+                    <label class="product-field">Mã SKU
+                        <input type="text" value="DRINK-007" readonly data-product-sku data-sku-drink="DRINK-007" data-sku-food="FOOD-004">
+                        <small>Mã được tự tạo theo loại món khi lưu.</small>
+                    </label>
+                    <label class="product-field">Đơn vị bán<select name="unit">
+                            <option value="ly" selected>Ly</option>
+                            <option value="phan" >Phần</option>
+                            <option value="cai" >Cái</option>
+                            <option value="lon" >Lon</option>
+                            <option value="chai" >Chai</option>
+                        </select>
+                        <small>Chọn đơn vị theo cách bán: ly, lon/chai đóng gói, phần hoặc cái.</small>
+                    </label>
+                    <fieldset
+                        class="product-choice-group field-wide">
+                        <legend>Trạng thái bán</legend>
+                        <div class="product-choice-row">
+                            <label class="choice-tile"><input
+                                    type="radio"
+                                    name="status"
+                                    value="active"
+                                    checked                                /><span><strong>Đang bán</strong><small>Hiển thị trên thực
+                                        đơn</small></span></label><label class="choice-tile"><input
+                                    type="radio"
+                                    name="status"
+                                    value="hidden"
+                                                                    /><span><strong>Tạm ẩn</strong><small>Chưa hiển thị cho
+                                        khách</small></span></label>
+                        </div>
+                    </fieldset>
+                    <fieldset class="product-featured-group field-wide">
+                        <legend>Ưu tiên hiển thị</legend>
+                        <p>Chọn nơi muốn làm nổi bật món này.</p>
+                        <div class="product-featured-grid">
+                            <label class="product-featured-option">
+                                <input type="checkbox" name="is_featured" value="1" >
+                                <span class="product-featured-copy"><strong>Nổi bật ở POS</strong><small>Hiện ưu tiên trong danh sách bán hàng.</small></span>
+                            </label>
+                            <label class="product-featured-option product-home-featured-option">
+                                <input type="checkbox" name="is_home_featured" value="1" >
+                                <span class="product-featured-copy"><strong>Nổi bật trang chủ</strong><small>Hiện trong menu nổi bật trên website.</small></span>
+                            </label>
+                        </div>
+                    </fieldset>
+                </div>
+            </section>
+
+            <section
+                class="product-form-section"
+                aria-labelledby="option-title">
+                <div class="product-section-title">
+                    <span class="section-number">03</span>
+                    <div>
+                        <h2 id="option-title">
+                            Kích cỡ và giá bán
+                        </h2>
+                        <p>
+                            Chọn kích cỡ áp dụng và nhập giá bán
+                            riêng cho từng cỡ.
+                        </p>
+                    </div>
+                </div>
+                <fieldset class="product-choice-group">
+                    <legend>Kích cỡ áp dụng</legend>
+                    <div class="product-size-row" data-product-size-row>
+                                                <label class="size-tile"><input type="checkbox" name="size[]" value="standard" data-size-label="Tiêu chuẩn" checked><span>Tiêu chuẩn</span></label>
+                                                <label class="size-tile"><input type="checkbox" name="size[]" value="m" data-size-label="Size M" ><span>Size M</span></label>
+                                                <label class="size-tile"><input type="checkbox" name="size[]" value="l" data-size-label="Size L" ><span>Size L</span></label>
+                                                <label class="size-tile"><input type="checkbox" name="size[]" value="xl" data-size-label="Size XL" ><span>Size XL</span></label>
+                                                <label class="size-tile"><input type="checkbox" name="size[]" value="xxl" data-size-label="Size XXL" ><span>Size XXL</span></label>
+                                                                        <button class="size-add-button" type="button" data-add-product-size><i class="fa-solid fa-plus" aria-hidden="true"></i> Thêm size</button>
+                    </div>
+                </fieldset>
+                <div class="size-price-table" aria-label="Giá theo kích cỡ">
+                    <div class="size-price-heading"><strong>Kích cỡ</strong><strong>Giá bán</strong></div>
+                                                            <label data-size-price="standard" >
+                        <span><strong>Tiêu chuẩn</strong><small>Giá bán cho tiêu chuẩn</small></span>
+                        <span class="size-price-input-wrap"><input class="size-price-input" type="number" name="variant_prices[standard]" min="0" step="1" value="" aria-label="Giá bán Tiêu chuẩn"  required ><b>₫</b></span>
+                    </label>
+                                                            <label data-size-price="m"  hidden >
+                        <span><strong>Size M</strong><small>Giá bán cho size m</small></span>
+                        <span class="size-price-input-wrap"><input class="size-price-input" type="number" name="variant_prices[m]" min="0" step="1" value="" aria-label="Giá bán Size M"  disabled ><b>₫</b></span>
+                    </label>
+                                                            <label data-size-price="l"  hidden >
+                        <span><strong>Size L</strong><small>Giá bán cho size l</small></span>
+                        <span class="size-price-input-wrap"><input class="size-price-input" type="number" name="variant_prices[l]" min="0" step="1" value="" aria-label="Giá bán Size L"  disabled ><b>₫</b></span>
+                    </label>
+                                                            <label data-size-price="xl"  hidden >
+                        <span><strong>Size XL</strong><small>Giá bán cho size xl</small></span>
+                        <span class="size-price-input-wrap"><input class="size-price-input" type="number" name="variant_prices[xl]" min="0" step="1" value="" aria-label="Giá bán Size XL"  disabled ><b>₫</b></span>
+                    </label>
+                                                            <label data-size-price="xxl"  hidden >
+                        <span><strong>Size XXL</strong><small>Giá bán cho size xxl</small></span>
+                        <span class="size-price-input-wrap"><input class="size-price-input" type="number" name="variant_prices[xxl]" min="0" step="1" value="" aria-label="Giá bán Size XXL"  disabled ><b>₫</b></span>
+                    </label>
+                                                        </div>
+            </section>
+
+            <section class="product-form-section" aria-labelledby="recipe-title">
+                <div class="product-section-title">
+                    <span class="section-number">04</span>
+                    <div>
+                        <h2 id="recipe-title">Nguyên liệu tiêu hao</h2>
+                        <p>Khai báo định lượng nguyên liệu riêng cho từng size.</p>
+                    </div>
+                </div>
+                <div class="recipe-mode-row">
+                    <label class="recipe-mode"><input type="radio" name="inventory-mode" value="tracked"  /><span><strong>Có sử dụng nguyên liệu kho</strong><small>Lưu công thức định lượng theo từng size.</small></span></label>
+                    <label class="recipe-mode"><input type="radio" name="inventory-mode" value="untracked" checked /><span><strong>Không theo dõi nguyên liệu</strong><small>Dùng cho sản phẩm đóng gói hoặc không quản lý tồn.</small></span></label>
+                </div>
+                <div class="recipe-tracking-content" hidden>
+                    <div class="recipe-size-editor">
+                        <h3>Chọn size để chỉnh sửa định lượng</h3>
+                        <div class="recipe-size-tabs" role="tablist" aria-label="Chọn size công thức"></div>
+                    </div>
+                    <div class="recipe-table-wrap" data-inventory-url="./demo-api/admin/inventory/options">
+                        <table class="recipe-table">
+                            <thead>
+                                <tr>
+                                    <th>Nguyên liệu</th>
+                                    <th>Lượng dùng / <span data-recipe-sale-unit>ly</span></th>
+                                    <th>Tồn kho</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                        <p class="recipe-empty-state" role="status">Chọn nguyên liệu bên dưới để thêm vào công thức cho size đang chọn.</p>
+                    </div>
+                    <div class="recipe-add-controls">
+                        <label class="recipe-inventory-picker">Nguyên liệu trong kho
+                            <select class="recipe-inventory-select" aria-label="Chọn nguyên liệu trong kho">
+                                <option value="">Đang tải nguyên liệu…</option>
+                            </select>
+                        </label>
+                        <button class="recipe-add-button" type="button" disabled><i class="fa-solid fa-plus" aria-hidden="true"></i> Thêm vào công thức</button>
+                    </div>
+                    <p class="recipe-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Định lượng được lưu riêng theo từng size. Chọn size để xem và chỉnh công thức tương ứng.</p>
+                </div>
+            </section>
+
+            <section class="product-form-section" aria-labelledby="product-toppings-title">
+                <div class="product-section-title">
+                    <span class="section-number">05</span>
+                    <div>
+                        <h2 id="product-toppings-title">Topping áp dụng</h2>
+                        <p>Chọn topping khách có thể gọi kèm sản phẩm này. Để trống nếu sản phẩm không dùng topping.</p>
+                    </div>
+                </div>
+                                <div class="product-topping-toolbar">
+                    <label class="product-topping-select-all">
+                        <input type="checkbox" data-topping-select-all>
+                        <span>Chọn tất cả topping</span>
+                    </label>
+                    <small>3 topping khả dụng</small>
+                </div>
+                <div class="product-topping-options">
+                                        <label class="product-topping-option" for="product-topping-3">
+                        <input id="product-topping-3" type="checkbox" name="toppings[]" value="3" data-product-topping >
+                                                <img src="./public/admin/images/topping-cheese-foam.webp" alt="" loading="lazy">
+                                                <span class="product-topping-copy"><strong>Kem cheese</strong><small>Đơn vị bán: phần</small></span>
+                        <b class="product-topping-price">12.000 ₫</b>
+                    </label>
+                                        <label class="product-topping-option" for="product-topping-2">
+                        <input id="product-topping-2" type="checkbox" name="toppings[]" value="2" data-product-topping >
+                                                <img src="./public/admin/images/topping-peach-jelly.webp" alt="" loading="lazy">
+                                                <span class="product-topping-copy"><strong>Thạch đào</strong><small>Đơn vị bán: phần</small></span>
+                        <b class="product-topping-price">7.000 ₫</b>
+                    </label>
+                                        <label class="product-topping-option" for="product-topping-1">
+                        <input id="product-topping-1" type="checkbox" name="toppings[]" value="1" data-product-topping >
+                                                <img src="./public/admin/images/topping-black-pearls.webp" alt="" loading="lazy">
+                                                <span class="product-topping-copy"><strong>Trân châu đen</strong><small>Đơn vị bán: phần</small></span>
+                        <b class="product-topping-price">8.000 ₫</b>
+                    </label>
+                                    </div>
+                            </section>
+
+        </div>
+
+        <aside
+            class="product-form-side"
+            aria-label="Ảnh và hướng dẫn tạo sản phẩm">
+            <section
+                class="product-side-card"
+                aria-labelledby="photo-title">
+                <div class="side-card-heading">
+                    <span class="side-icon"><i
+                            class="fa-regular fa-image"
+                            aria-hidden="true"></i></span>
+                    <div>
+                        <h2 id="photo-title">Ảnh sản phẩm</h2>
+                        <p>Ảnh rõ giúp món dễ nhận ra hơn.</p>
+                    </div>
+                </div>
+                <div class="product-upload" data-image-drop>
+                    <button class="product-upload-prompt" data-image-prompt type="button">
+                        <i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i>
+                        <strong>Chọn ảnh từ máy</strong><span>JPG, PNG hoặc WebP</span>
+                    </button>
+                    <button class="product-upload-view" data-image-view type="button" aria-label="Xem ảnh sản phẩm"  hidden >
+                        <img class="product-upload-preview" data-image-preview alt="Ảnh sản phẩm đã chọn" >
+                    </button>
+                    <button class="product-upload-change" data-image-change type="button"  hidden ><i class="fa-solid fa-pen" aria-hidden="true"></i> Đổi ảnh</button>
+                </div>
+                <input
+                    class="product-file-input"
+                    id="product-image"
+                    type="file"
+                    name="image"
+                    accept="image/png,image/jpeg,image/webp"
+                    data-image-picker />
+                <p class="upload-hint">
+                    Nên dùng ảnh vuông, đủ sáng và thấy rõ món.
+                </p>
+            </section>
+            <section
+                class="product-side-card product-help-card"
+                aria-labelledby="help-title">
+                <div class="side-card-heading">
+                    <span class="side-icon"><i
+                            class="fa-solid fa-list-check"
+                            aria-hidden="true"></i></span>
+                    <div>
+                        <h2 id="help-title">
+                            Trước khi đăng bán
+                        </h2>
+                        <p>
+                            Kiểm tra nhanh thông tin cần thiết.
+                        </p>
+                    </div>
+                </div>
+                <ul>
+                    <li>
+                        <i
+                            class="fa-solid fa-check"
+                            aria-hidden="true"></i>
+                        Tên món dễ hiểu, đúng thực đơn
+                    </li>
+                    <li>
+                        <i
+                            class="fa-solid fa-check"
+                            aria-hidden="true"></i>
+                        Chọn đúng danh mục
+                    </li>
+                    <li>
+                        <i
+                            class="fa-solid fa-check"
+                            aria-hidden="true"></i>
+                        Giá bán đã được kiểm tra
+                    </li>
+                    <li>
+                        <i
+                            class="fa-solid fa-check"
+                            aria-hidden="true"></i>
+                        Ảnh món rõ và phù hợp
+                    </li>
+                </ul>
+            </section>
+        </aside>
+
+        <div class="product-form-footer">
+            <div>
+                <a class="button-light" href="./products.html">Hủy</a><button
+                    class="button-primary"
+                    type="submit">
+                    <i
+                        class="fa-solid fa-check"
+                        aria-hidden="true"></i>
+                    Lưu sản phẩm
+                </button>
+            </div>
+        </div>
+    </form>
+</div>
+                    </main>
+    </div>
+        <script defer src="./public/admin/js/product-form.js?v=20261214-category-sale-type"></script>
+<script defer src="./public/admin/js/image-preview.js?v=20261116-image-viewer-v1"></script>
+    <script src="./public/admin/js/interface.js?v=20261203-mobile-drawer-v1" defer></script>
+    <script src="./public/admin/js/status-toggle.js?v=20261214-login-access-v1" defer></script>
+<span class="snowa-demo-label" title="Giao diện gốc Laravel · Dữ liệu mẫu">DEMO</span>
+</body>
 </html>

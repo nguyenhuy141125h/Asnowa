@@ -1,136 +1,309 @@
 <!doctype html>
 <html lang="vi">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>SNOWA · Cài đặt</title>
-        <link
-            rel="stylesheet"
-            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-        />
-        <link rel="stylesheet" href="./public/css/dashboard.css" />
-        <link rel="stylesheet" href="./public/css/pages.css" />
-        <link rel="stylesheet" href="./public/css/system-pages.css" />
-        <script defer src="./public/js/app.js"></script>
-        <link
-            rel="stylesheet"
-            href="./public/css/snowa-identity.css?v=20261105-management-forms-v2"
-        />
-        <link rel="stylesheet" href="./public/css/ui-refresh.css?v=20261109" />
-        <link
-            href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap"
-            rel="stylesheet"
-        />
-    <link rel="stylesheet" href="./public/css/page-heading.css?v=20261109" />
-        <link rel="stylesheet" href="./public/css/app-shell.css?v=20261109-v4" />
-            <link rel="stylesheet" href="./public/css/readable-type.css?v=20261109-v1" />
-      <link rel="stylesheet" href="./public/css/module-themes.css?v=20261109-v3" />
+<head>
+<script>window.snowaDemoSource="/admin/settings";window.snowaAssetBase='./public/admin';window.snowaRoutes={"index.html":"./index.html","sales.html":"./sales.html","orders.html":"./orders.html","order-detail.html":"./order-detail.html","reports.html":"./reports.html","products.html":"./products.html","create-product.html":"./create-product.html","product-categories.html":"./product-categories.html","create-category.html":"./create-category.html","toppings.html":"./toppings.html","create-topping.html":"./create-topping.html","inventory.html":"./inventory.html","create-inventory.html":"./create-inventory.html","inventory-alerts.html":"./inventory-alerts.html","inventory-receipt.html":"./inventory-receipt.html","inventory-receipts.html":"./inventory-receipts.html","inventory-issue.html":"./inventory-issue.html","inventory-transactions.html":"./inventory-transactions.html","customers.html":"./customers.html","promotions-admin.html":"./promotions-admin.html","create-promotion.html":"./create-promotion.html","staff.html":"./staff.html","create-staff.html":"./create-staff.html","managers.html":"./managers.html","team.html":"./team.html","roles.html":"./roles.html","create-role.html":"./create-role.html","pages.html":"./pages.html","create-page.html":"./create-page.html","contacts.html":"./contacts.html","activity-logs.html":"./activity-logs.html","settings.html":"./settings.html","profile.html":"./profile.html","login.html":"./login.html","edit-product.html":"./edit-product.html","edit-category.html":"./edit-category.html","edit-staff.html":"./edit-staff.html","edit-topping.html":"./edit-topping.html","edit-role.html":"./edit-role.html","edit-page.html":"./edit-page.html","inventory-detail.html":"./inventory-detail.html","promotion-detail.html":"./promotion-detail.html"};</script>
+<script src="./public/js/laravel-demo-data.js"></script>
+<script src="./public/js/laravel-demo.js"></script>
 
-        <link rel="stylesheet" href="./public/css/reference-palette.css?v=20261109-v6" />
-        <link rel="stylesheet" href="./public/css/settings-page.css?v=20261109-v2-simple" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#103c25">
+    <title>SNOWA · Cài đặt</title>
+    <link rel="icon" type="image/png" href="./public/admin/images/favicon.png">
+    
+    
+    <link href="./public/vendor/fonts.css" rel="stylesheet">
+    <link rel="stylesheet" href="./public/vendor/fontawesome/css/all.min.css">
+    
+    <link rel="stylesheet" href="./public/admin/css/admin-common.css?v=20261214-select-opens-down-v2">
+        <link rel="stylesheet" href="./public/admin/css/settings.css?v=20261125-about-settings-v4">
+    <link rel="stylesheet" href="./public/admin/css/admin-readability.css?v=20261209-search-focus-v2">
+    <link rel="stylesheet" href="./public/admin/css/mobile-responsive.css?v=20261203-helpdesk-drawer-v2">
+<link rel="stylesheet" href="./public/css/laravel-demo.css">
 </head>
-    <body class="page-settings">
-        <div class="dashboard-shell">
-            <aside class="sidebar">
-                <a class="brand" href="index.html"
-                    ><img
-                        class="brand-logo"
-                        src="./public/image/logo.webp"
-                        alt="SNOWA · Fresh Moments Cafe"
-                /></a>
-                <div class="sidebar-label">QUẢN LÝ CỬA HÀNG</div>
-                <nav class="side-nav">
-                    <a class="nav-link" href="index.html"
-                        ><i class="fa-solid fa-chart-pie"></i
-                        ><span>Tổng quan</span></a
-                    ><a class="nav-link" href="sales.html"
-                        ><i class="fa-solid fa-cash-register"></i
-                        ><span>Bán hàng (POS)</span></a
-                    ><a class="nav-link" href="orders.html"
-                        ><i class="fa-solid fa-receipt"></i
-                        ><span>Đơn hàng</span></a
-                    ><a class="nav-link" href="tables.html"
-                        ><i class="fa-solid fa-table-cells-large"></i
-                        ><span>Sơ đồ bàn</span></a
-                    ><a class="nav-link" href="products.html"
-                        ><i class="fa-solid fa-mug-hot"></i
-                        ><span>Sản phẩm</span></a
-                    ><a class="nav-link" href="product-categories.html"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span>Danh mục sản phẩm</span></a><a class="nav-link" href="inventory.html"
-                        ><i class="fa-solid fa-boxes-stacked"></i
-                        ><span>Kho hàng</span></a
-                    ><a class="nav-link" href="customers.html"
-                        ><i class="fa-solid fa-users"></i
-                        ><span>Khách hàng</span></a
-                    ><a class="nav-link" href="promotions-admin.html"
-                        ><i class="fa-solid fa-tags"></i
-                        ><span>Khuyến mãi</span></a
-                    ><a class="nav-link" href="reports.html"
-                        ><i class="fa-solid fa-chart-column"></i
-                        ><span>Báo cáo</span></a
-                    ><a class="nav-link" href="staff.html"
-                        ><i class="fa-solid fa-user-group"></i
-                        ><span>Nhân viên</span></a
-                    ><a class="nav-link active" href="settings.html"
-                        ><i class="fa-solid fa-gear"></i><span>Cài đặt</span></a
-                    >
-                </nav>
-                <div class="sidebar-bottom">
-                    <span>Fresh moments, every day</span>
-                </div>
-            </aside>
-            <main class="main-area">
-                <header class="topbar">
-                    <span class="breadcrumb"
-                        >Quản lý cửa hàng　›　<strong>Cài đặt</strong></span
-                    >
-                    <div class="topbar-actions">
-                        <span class="store-open"
-                            ><i class="fa-solid fa-circle"></i> Cửa hàng đang
-                            mở</span
-                        ><button class="icon-button" aria-label="Thông báo">
-                            <i class="fa-regular fa-bell"></i>
-                        </button>
-                        <div class="admin-profile">
-                            <span class="avatar">A</span
-                            ><span
-                                ><strong>Quản trị viên</strong
-                                ><small>SNOWA Cafe</small></span
-                            >
-                        </div>
-                    </div>
-                </header>
-                <div class="page-content">
+<body class="page-settings">
+    <div class="dashboard-shell ">
+        <aside class="sidebar" id="admin-sidebar" aria-label="Menu quản lý cửa hàng">
+    <button class="sidebar-drawer-close" type="button" data-sidebar-close aria-label="Đóng menu điều hướng" title="Đóng menu">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+    <a class="brand" href="./index.html" aria-label="SNOWA trang chủ">
+        <img class="brand-logo" src="./public/admin/images/logo.webp" alt="SNOWA · Fresh Moments Cafe">
+    </a>
+
+    <div class="sidebar-label">QUẢN LÝ CỬA HÀNG</div>
+
+    <nav class="side-nav" aria-label="Điều hướng chính">
+                <a class="nav-link "
+            href="./index.html" title="Tổng quan"
+            >
+            <i class="fa-solid fa-chart-pie" aria-hidden="true"></i>
+            <span>Tổng quan</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./sales.html" title="Bán hàng (POS)"
+            >
+            <i class="fa-solid fa-cash-register" aria-hidden="true"></i>
+            <span>Bán hàng (POS)</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./orders.html" title="Đơn hàng"
+            >
+            <i class="fa-solid fa-receipt" aria-hidden="true"></i>
+            <span>Đơn hàng</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./reports.html" title="Báo cáo"
+            >
+            <i class="fa-solid fa-chart-column" aria-hidden="true"></i>
+            <span>Báo cáo</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./products.html" title="Sản phẩm"
+            >
+            <i class="fa-solid fa-mug-hot" aria-hidden="true"></i>
+            <span>Sản phẩm</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./product-categories.html" title="Danh mục sản phẩm"
+            >
+            <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+            <span>Danh mục sản phẩm</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./toppings.html" title="Topping"
+            >
+            <i class="fa-solid fa-ice-cream" aria-hidden="true"></i>
+            <span>Topping</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./inventory.html" title="Kho hàng"
+            >
+            <i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i>
+            <span>Kho hàng</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./customers.html" title="Khách hàng"
+            >
+            <i class="fa-solid fa-users" aria-hidden="true"></i>
+            <span>Khách hàng</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./promotions-admin.html" title="Khuyến mãi"
+            >
+            <i class="fa-solid fa-tags" aria-hidden="true"></i>
+            <span>Khuyến mãi</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./contacts.html" title="Liên hệ từ khách"
+            >
+            <i class="fa-solid fa-envelope-open-text" aria-hidden="true"></i>
+            <span>Liên hệ</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./pages.html" title="Bài viết"
+            >
+            <i class="fa-solid fa-newspaper" aria-hidden="true"></i>
+            <span>Bài viết</span>
+        </a>
+        
+                        <details class="nav-group" >
+            <summary class="nav-link nav-group-toggle " >
+                <i class="fa-solid fa-people-group" aria-hidden="true"></i>
+                <span>Đội ngũ</span>
+                <i class="fa-solid fa-chevron-down nav-group-chevron" aria-hidden="true"></i>
+            </summary>
+            <div class="nav-submenu">
+                <a class="" href="./staff.html?team=employees">Nhân viên</a>
+                <a class="" href="./managers.html">Quản lý</a>
+            </div>
+        </details>
+        
+                <a class="nav-link "
+            href="./activity-logs.html" title="Lịch sử thao tác"
+            >
+            <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+            <span>Lịch sử thao tác</span>
+        </a>
+        
+                <a class="nav-link active"
+            href="./settings.html" title="Cài đặt"
+             aria-current="page" >
+            <i class="fa-solid fa-gear" aria-hidden="true"></i>
+            <span>Cài đặt</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./roles.html" title="Phân quyền"
+            >
+            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+            <span>Phân quyền</span>
+        </a>
+        
+        <a class="nav-link "
+            href="./profile.html" title="Thông tin cá nhân"
+            >
+            <i class="fa-solid fa-user-circle" aria-hidden="true"></i>
+            <span>Thông tin cá nhân</span>
+        </a>
+    </nav>
+
+    <footer class="sidebar-bottom">
+    <span>Fresh moments, every day</span>
+</footer>
+</aside>
+        <button class="sidebar-overlay" type="button" data-sidebar-overlay aria-label="Đóng menu điều hướng" hidden></button>
+        <main class="main-area">
+            <header class="topbar">
+    <button class="sidebar-toggle" type="button" data-sidebar-toggle aria-controls="admin-sidebar" aria-expanded="false" aria-label="Mở menu điều hướng" title="Mở menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+    </button>
+            <span class="breadcrumb">
+            <a href="./index.html">Quản lý cửa hàng</a>
+            <span aria-hidden="true">›</span>
+            <strong>Cài đặt</strong>
+        </span>
+    
+    <div class="topbar-actions">
+        <a class="admin-profile" href="./profile.html" aria-label="Thông tin cá nhân của Quản trị viên">
+                            <span class="avatar" aria-hidden="true">Q</span>
+                        <span class="admin-profile-copy">
+                <strong>Quản trị viên</strong>
+                <small>SNOWA Cafe</small>
+            </span>
+        </a>
+
+        <form class="topbar-logout-form" method="POST" action="./demo-api/admin/logout" data-server-form>
+            <input type="hidden" name="_token" value="demo-only" autocomplete="off">            <button class="topbar-logout-button" type="submit" aria-label="Đăng xuất" title="Đăng xuất">
+                <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
+                <span>Đăng xuất</span>
+            </button>
+        </form>
+    </div>
+</header>
+                            <div class="page-content">
 <section class="settings-page">
     <header class="settings-intro">
         <div>
             <div class="settings-title"><span class="settings-title-icon"><i class="fa-solid fa-gear" aria-hidden="true"></i></span><h1>Cài đặt cửa hàng</h1></div>
-            <p>Thông tin cơ bản và phương thức thanh toán.</p>
+            <p>Quản lý thông tin cửa hàng và nội dung giới thiệu hiển thị trên website SNOWA.</p>
         </div>
     </header>
     <section class="settings-panel" id="store-settings">
         <header class="settings-panel-heading panel-head">
             <span class="settings-panel-icon"><i class="fa-solid fa-store" aria-hidden="true"></i></span>
             <div><h2>Thông tin cửa hàng</h2><p>Cập nhật tên, liên hệ và giờ hoạt động của quán.</p></div>
-            <button class="button-light" type="button"><i class="fa-solid fa-pen" aria-hidden="true"></i> Chỉnh sửa</button>
         </header>
-        <form class="setting-form" action="#" method="get">
-            <div class="settings-info-grid">
-                <label class="settings-field">Tên cửa hàng<input type="text" value="SNOWA - Fresh Moments Cafe" /></label>
-                <label class="settings-field">Số điện thoại<input type="tel" value="028 1234 5678" /></label>
-                <label class="settings-field settings-info-wide">Địa chỉ<input type="text" value="123 Nguyễn Văn Linh, Phường Tân Phong, Quận 7, TP. Hồ Chí Minh" /></label>
-                <label class="settings-field">Giờ mở cửa<input type="text" value="08:00 - 22:00" /></label>
-                <label class="settings-field">Ngày hoạt động<input type="text" value="Thứ 2 - Chủ nhật" /></label>
+                        <form class="setting-form" action="./demo-api/admin/settings/site-info" method="POST" data-server-form>
+            <input type="hidden" name="_token" value="demo-only" autocomplete="off"> <input type="hidden" name="_method" value="PUT">            <div class="settings-info-grid">
+                <label class="settings-field"><span class="settings-field-label"><i class="fa-solid fa-store"></i>Tên cửa hàng</span><input name="name" type="text" maxlength="120" value="SNOWA – Fresh Moments Cafe" required /></label>
+                <label class="settings-field"><span class="settings-field-label"><i class="fa-solid fa-quote-left"></i>Dòng giới thiệu ngắn</span><input name="tagline" type="text" maxlength="180" value="Fresh Moments Cafe" /></label>
+                <label class="settings-field"><span class="settings-field-label"><i class="fa-solid fa-phone"></i>Số điện thoại</span><input name="phone" type="tel" maxlength="40" value="" /></label>
+                <label class="settings-field"><span class="settings-field-label"><i class="fa-solid fa-envelope"></i>Email</span><input name="email" type="email" maxlength="180" value="" /></label>
+                <label class="settings-field settings-info-wide"><span class="settings-field-label"><i class="fa-solid fa-location-dot"></i>Địa chỉ</span><input name="address" type="text" maxlength="500" value="" /></label>
+                <label class="settings-field"><span class="settings-field-label"><i class="fa-regular fa-clock"></i>Giờ mở cửa</span><input name="opening_hours" type="text" maxlength="180" value="" /></label>
+                <label class="settings-field"><span class="settings-field-label"><i class="fa-solid fa-map-location-dot"></i>Link Google Maps</span><input name="map_url" type="url" maxlength="1000" value="" placeholder="https://maps.google.com/..." /></label>
+                <label class="settings-field"><span class="settings-field-label"><i class="fa-brands fa-facebook-f"></i>Link Facebook</span><input name="facebook_url" type="url" maxlength="1000" value="" placeholder="https://facebook.com/..." /></label>
+                <label class="settings-field"><span class="settings-field-label"><i class="fa-solid fa-comment-dots"></i>Link Zalo</span><input name="zalo_url" type="url" maxlength="1000" value="" placeholder="https://zalo.me/..." /></label>
+                <label class="settings-field"><span class="settings-field-label"><i class="fa-brands fa-instagram"></i>Link Instagram</span><input name="instagram_url" type="url" maxlength="1000" value="" placeholder="https://instagram.com/..." /></label>
+                <label class="settings-field"><span class="settings-field-label"><i class="fa-brands fa-tiktok"></i>Link TikTok</span><input name="tiktok_url" type="url" maxlength="1000" value="" placeholder="https://tiktok.com/@..." /></label>
+                <label class="settings-field"><span class="settings-field-label"><i class="fa-solid fa-arrow-pointer"></i>Nhãn nút trên header</span><input name="header_cta_label" type="text" maxlength="60" value="ĐẶT BÀN / ORDER" /></label>
+                <label class="settings-field"><span class="settings-field-label"><i class="fa-solid fa-link"></i>Đường dẫn nút header</span><input name="header_cta_url" type="text" maxlength="500" value="contact.html#contact" /></label>
+                <label class="settings-field settings-info-wide"><span class="settings-field-label"><i class="fa-solid fa-align-left"></i>Nội dung giới thiệu ở footer</span><textarea name="footer_description" rows="3" maxlength="1000"></textarea></label>
             </div>
+            <label class="settings-field" for="loyalty-earn-percent">
+                <span class="settings-field-label"><i class="fa-solid fa-star"></i>Tỷ lệ tích điểm khách hàng (%)</span>
+                <input id="loyalty-earn-percent" name="loyalty_earn_percent" type="number" min="0" max="100" step="0.01" value="1" required />
+                <small class="settings-about-hint">Ví dụ: 2% nghĩa là đơn hàng 100.000đ được tích 2.000 điểm. 1 điểm hiện đổi được 1đ.</small>
+            </label>
             <div class="settings-payment-row">
                 <div><h3>Phương thức thanh toán</h3><p>Áp dụng tại màn hình bán hàng.</p></div>
-                <div class="settings-methods"><span><i class="fa-solid fa-money-bill-wave" aria-hidden="true"></i> Tiền mặt</span><span><i class="fa-solid fa-building-columns" aria-hidden="true"></i> Chuyển khoản</span></div>
+                <div class="settings-methods"><span><i class="fa-solid fa-money-bill-wave" aria-hidden="true"></i> Tiền mặt</span><span><i class="fa-solid fa-building-columns" aria-hidden="true"></i> Chuyển khoản / MoMo QR</span></div>
             </div>
-            <div class="settings-save-row"><button class="settings-save" type="button"><i class="fa-solid fa-check" aria-hidden="true"></i> Lưu thay đổi</button></div>
+            <div class="settings-save-row"><button class="settings-save" type="submit"><i class="fa-solid fa-check" aria-hidden="true"></i> Lưu thông tin cửa hàng</button></div>
+        </form>
+    </section>
+
+    <section class="settings-panel settings-about-panel" id="about-settings">
+        <header class="settings-panel-heading panel-head">
+            <span class="settings-panel-icon"><i class="fa-solid fa-book-open" aria-hidden="true"></i></span>
+            <div><h2>Nội dung trang giới thiệu</h2><p>Nội dung hiện tại đã được nạp từ trang giới thiệu của giao diện client.</p></div>
+        </header>
+        <form class="settings-about-form" action="./demo-api/admin/settings/about" method="POST" data-server-form>
+            <input type="hidden" name="_token" value="demo-only" autocomplete="off"> <input type="hidden" name="_method" value="PUT">            <label class="settings-field" for="about-content-editor">Bài giới thiệu SNOWA</label>
+            <textarea id="about-content-editor" name="about_content" rows="24" required data-about-rich-editor></textarea>
+            <small class="settings-about-hint">Có thể sửa tiêu đề, nội dung, hình ảnh, thông tin ghé thăm và các liên kết trong bài.</small>
+            <div class="settings-save-row"><button class="settings-save" type="submit"><i class="fa-solid fa-check" aria-hidden="true"></i> Lưu nội dung giới thiệu</button></div>
         </form>
     </section>
 </section>
 </div>
-            </main>
-        </div>
-    </body>
+                    </main>
+    </div>
+        <script defer src="./public/admin/js/app-main.js?v=20261202-settings-edit-v3"></script>
+<script src="./public/vendor/tinymce/tinymce.min.js" referrerpolicy="origin"></script>
+<script>
+tinymce.init({
+    selector: '[data-about-rich-editor]',
+    height: 560,
+    menubar: true,
+    document_base_url: new URL("./public/client/", document.baseURI).href,
+    content_css: [
+        new URL("./public/client/css/style.css", document.baseURI).href,
+        new URL('./public/vendor/fonts.css', document.baseURI).href,
+        'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css',
+    ],
+    relative_urls: false,
+    remove_script_host: false,
+    convert_urls: false,
+    plugins: 'advlist autolink lists link image charmap preview hr anchor pagebreak searchreplace wordcount visualblocks visualchars code fullscreen insertdatetime media nonbreaking table directionality emoticons textpattern',
+    toolbar: 'undo redo | styleselect | bold italic underline | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | link image media | code',
+    file_picker_types: 'image',
+    file_picker_callback: function (callback, value, meta) {
+        if (meta.filetype !== 'image') return;
+        const picker = document.createElement('input');
+        picker.type = 'file';
+        picker.accept = 'image/jpeg,image/png,image/webp,image/gif';
+        picker.addEventListener('change', async () => {
+            const file = picker.files?.[0];
+            if (!file) return;
+            const formData = new FormData();
+            formData.append('file', file);
+            try {
+                const response = await fetch("./demo-api/admin/pages/editor-images", {
+                    method: 'POST',
+                    headers: { 'X-CSRF-TOKEN': "qatX0oAuTatuRGibILg3Js1e3WjVZecVnLctWEKR", 'Accept': 'application/json' },
+                    body: formData,
+                    credentials: 'same-origin',
+                });
+                const result = await response.json();
+                if (!response.ok) throw new Error(result.message || 'Không thể tải ảnh lên.');
+                callback(result.location, { alt: file.name, title: file.name });
+            } catch (error) {
+                window.alert(error.message || 'Tải ảnh lên thất bại. Vui lòng thử lại.');
+            }
+        });
+        picker.click();
+    },
+    branding: true,
+    promotion: false,
+    content_style: 'body { min-height: 100%; background: #fbf9f4; font-family: Montserrat, Arial, sans-serif; } .story-article { max-width: 1320px; margin: 0 auto; } img { max-width: 100%; height: auto; }',
+    invalid_elements: 'script,iframe,object,embed,form,input,button,style',
+});
+</script>
+    <script src="./public/admin/js/interface.js?v=20261203-mobile-drawer-v1" defer></script>
+    <script src="./public/admin/js/status-toggle.js?v=20261214-login-access-v1" defer></script>
+<span class="snowa-demo-label" title="Giao diện gốc Laravel · Dữ liệu mẫu">DEMO</span>
+</body>
 </html>

@@ -1,102 +1,228 @@
 <!doctype html>
 <html lang="vi">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>SNOWA · Tạo phiếu nhập kho</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-  <link rel="stylesheet" href="./public/css/dashboard.css" />
-  <link rel="stylesheet" href="./public/css/pages.css" />
-  <link rel="stylesheet" href="./public/css/system-pages.css" />
-  <link rel="stylesheet" href="./public/css/snowa-identity.css?v=20261105-management-forms-v2" />
-  <link rel="stylesheet" href="./public/css/ui-refresh.css?v=20261109" />
-  <link rel="stylesheet" href="./public/css/page-heading.css?v=20261109" />
-  <link rel="stylesheet" href="./public/css/app-shell.css?v=20261109-v4" />
-  <link rel="stylesheet" href="./public/css/readable-type.css?v=20261109-v1" />
-  <link rel="stylesheet" href="./public/css/inventory.css?v=20261109-receipt-v1" />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./public/css/module-themes.css?v=20261109-v3" />
+<script>window.snowaDemoSource="/admin/inventory/receipt";window.snowaAssetBase='./public/admin';window.snowaRoutes={"index.html":"./index.html","sales.html":"./sales.html","orders.html":"./orders.html","order-detail.html":"./order-detail.html","reports.html":"./reports.html","products.html":"./products.html","create-product.html":"./create-product.html","product-categories.html":"./product-categories.html","create-category.html":"./create-category.html","toppings.html":"./toppings.html","create-topping.html":"./create-topping.html","inventory.html":"./inventory.html","create-inventory.html":"./create-inventory.html","inventory-alerts.html":"./inventory-alerts.html","inventory-receipt.html":"./inventory-receipt.html","inventory-receipts.html":"./inventory-receipts.html","inventory-issue.html":"./inventory-issue.html","inventory-transactions.html":"./inventory-transactions.html","customers.html":"./customers.html","promotions-admin.html":"./promotions-admin.html","create-promotion.html":"./create-promotion.html","staff.html":"./staff.html","create-staff.html":"./create-staff.html","managers.html":"./managers.html","team.html":"./team.html","roles.html":"./roles.html","create-role.html":"./create-role.html","pages.html":"./pages.html","create-page.html":"./create-page.html","contacts.html":"./contacts.html","activity-logs.html":"./activity-logs.html","settings.html":"./settings.html","profile.html":"./profile.html","login.html":"./login.html","edit-product.html":"./edit-product.html","edit-category.html":"./edit-category.html","edit-staff.html":"./edit-staff.html","edit-topping.html":"./edit-topping.html","edit-role.html":"./edit-role.html","edit-page.html":"./edit-page.html","inventory-detail.html":"./inventory-detail.html","promotion-detail.html":"./promotion-detail.html"};</script>
+<script src="./public/js/laravel-demo-data.js"></script>
+<script src="./public/js/laravel-demo.js"></script>
 
-        <link rel="stylesheet" href="./public/css/reference-palette.css?v=20261109-v6" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#103c25">
+    <title>SNOWA · Tạo phiếu nhập kho</title>
+    <link rel="icon" type="image/png" href="./public/admin/images/favicon.png">
+    
+    
+    <link href="./public/vendor/fonts.css" rel="stylesheet">
+    <link rel="stylesheet" href="./public/vendor/fontawesome/css/all.min.css">
+    
+    <link rel="stylesheet" href="./public/admin/css/admin-common.css?v=20261214-select-opens-down-v2">
+    <link rel="stylesheet" href="./public/admin/css/inventory.css?v=20261214-receipt-ui-v2">    <link rel="stylesheet" href="./public/admin/css/admin-readability.css?v=20261209-search-focus-v2">
+    <link rel="stylesheet" href="./public/admin/css/mobile-responsive.css?v=20261203-helpdesk-drawer-v2">
+<link rel="stylesheet" href="./public/css/laravel-demo.css">
 </head>
 <body class="page-inventory page-inventory-receipt">
-  <div class="dashboard-shell">
-    <aside class="sidebar">
-      <a class="brand" href="index.html"><img class="brand-logo" src="./public/image/logo.webp" alt="SNOWA Fresh Moments Cafe" /></a>
-      <div class="sidebar-label">QUẢN LÝ CỬA HÀNG</div>
-      <nav class="side-nav">
-        <a class="nav-link" href="index.html"><i class="fa-solid fa-chart-pie"></i><span>Tổng quan</span></a>
-        <a class="nav-link" href="sales.html"><i class="fa-solid fa-cash-register"></i><span>Bán hàng (POS)</span></a>
-        <a class="nav-link" href="orders.html"><i class="fa-solid fa-receipt"></i><span>Đơn hàng</span></a>
-        <a class="nav-link" href="tables.html"><i class="fa-solid fa-table-cells-large"></i><span>Sơ đồ bàn</span></a>
-        <a class="nav-link" href="products.html"><i class="fa-solid fa-mug-hot"></i><span>Sản phẩm</span></a>
-        <a class="nav-link" href="product-categories.html"><i class="fa-solid fa-layer-group"></i><span>Danh mục sản phẩm</span></a>
-        <a class="nav-link active" href="inventory.html"><i class="fa-solid fa-boxes-stacked"></i><span>Kho hàng</span></a>
-        <a class="nav-link" href="customers.html"><i class="fa-solid fa-users"></i><span>Khách hàng</span></a>
-        <a class="nav-link" href="promotions-admin.html"><i class="fa-solid fa-tags"></i><span>Khuyến mãi</span></a>
-        <a class="nav-link" href="reports.html"><i class="fa-solid fa-chart-column"></i><span>Báo cáo</span></a>
-        <a class="nav-link" href="staff.html"><i class="fa-solid fa-user-group"></i><span>Nhân viên</span></a>
-        <a class="nav-link" href="settings.html"><i class="fa-solid fa-gear"></i><span>Cài đặt</span></a>
-      </nav>
-      <div class="sidebar-bottom"><span>Fresh moments, every day</span></div>
-    </aside>
-    <main class="main-area">
-      <header class="topbar">
-        <span class="breadcrumb"><a href="inventory.html">Quản lý cửa hàng　›　Kho hàng</a>　›　<strong>Phiếu nhập kho</strong></span>
-        <div class="topbar-actions">
-          <span class="store-open"><i class="fa-solid fa-circle"></i> Cửa hàng đang mở</span>
-          <button class="icon-button" aria-label="Thông báo"><i class="fa-regular fa-bell"></i></button>
-          <div class="admin-profile"><span class="avatar">A</span><span><strong>Quản trị viên</strong><small>SNOWA Cafe</small></span></div>
-        </div>
-      </header>
-      <div class="page-content">
-        <div class="page-heading app-page-heading">
-          <div>
-            
-            <h1><i class="fa-solid fa-arrow-down-to-line" aria-hidden="true"></i><span>Tạo phiếu nhập kho</span></h1>
-            <p>Ghi nhận nguyên liệu nhận từ nhà cung cấp và số lượng nhập.</p>
-          </div>
-          <a class="button-light" href="inventory.html"><i class="fa-solid fa-arrow-left"></i> Quay lại kho hàng</a>
-        </div>
-        <div class="receipt-layout">
-          <section class="receipt-form panel" aria-labelledby="receipt-items-title">
-            <div class="receipt-section-head">
-              <div><span class="receipt-step">01</span><div><h2>Thông tin phiếu</h2><p>Nhập thông tin lô hàng và nhà cung cấp.</p></div></div>
-              <span class="receipt-code">Mã phiếu <strong>PN-20261109-006</strong></span>
+    <div class="dashboard-shell ">
+        <aside class="sidebar" id="admin-sidebar" aria-label="Menu quản lý cửa hàng">
+    <button class="sidebar-drawer-close" type="button" data-sidebar-close aria-label="Đóng menu điều hướng" title="Đóng menu">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+    <a class="brand" href="./index.html" aria-label="SNOWA trang chủ">
+        <img class="brand-logo" src="./public/admin/images/logo.webp" alt="SNOWA · Fresh Moments Cafe">
+    </a>
+
+    <div class="sidebar-label">QUẢN LÝ CỬA HÀNG</div>
+
+    <nav class="side-nav" aria-label="Điều hướng chính">
+                <a class="nav-link "
+            href="./index.html" title="Tổng quan"
+            >
+            <i class="fa-solid fa-chart-pie" aria-hidden="true"></i>
+            <span>Tổng quan</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./sales.html" title="Bán hàng (POS)"
+            >
+            <i class="fa-solid fa-cash-register" aria-hidden="true"></i>
+            <span>Bán hàng (POS)</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./orders.html" title="Đơn hàng"
+            >
+            <i class="fa-solid fa-receipt" aria-hidden="true"></i>
+            <span>Đơn hàng</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./reports.html" title="Báo cáo"
+            >
+            <i class="fa-solid fa-chart-column" aria-hidden="true"></i>
+            <span>Báo cáo</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./products.html" title="Sản phẩm"
+            >
+            <i class="fa-solid fa-mug-hot" aria-hidden="true"></i>
+            <span>Sản phẩm</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./product-categories.html" title="Danh mục sản phẩm"
+            >
+            <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+            <span>Danh mục sản phẩm</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./toppings.html" title="Topping"
+            >
+            <i class="fa-solid fa-ice-cream" aria-hidden="true"></i>
+            <span>Topping</span>
+        </a>
+        
+                <a class="nav-link active"
+            href="./inventory.html" title="Kho hàng"
+             aria-current="page" >
+            <i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i>
+            <span>Kho hàng</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./customers.html" title="Khách hàng"
+            >
+            <i class="fa-solid fa-users" aria-hidden="true"></i>
+            <span>Khách hàng</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./promotions-admin.html" title="Khuyến mãi"
+            >
+            <i class="fa-solid fa-tags" aria-hidden="true"></i>
+            <span>Khuyến mãi</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./contacts.html" title="Liên hệ từ khách"
+            >
+            <i class="fa-solid fa-envelope-open-text" aria-hidden="true"></i>
+            <span>Liên hệ</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./pages.html" title="Bài viết"
+            >
+            <i class="fa-solid fa-newspaper" aria-hidden="true"></i>
+            <span>Bài viết</span>
+        </a>
+        
+                        <details class="nav-group" >
+            <summary class="nav-link nav-group-toggle " >
+                <i class="fa-solid fa-people-group" aria-hidden="true"></i>
+                <span>Đội ngũ</span>
+                <i class="fa-solid fa-chevron-down nav-group-chevron" aria-hidden="true"></i>
+            </summary>
+            <div class="nav-submenu">
+                <a class="" href="./staff.html?team=employees">Nhân viên</a>
+                <a class="" href="./managers.html">Quản lý</a>
             </div>
-            <div class="receipt-fields">
-              <label>Nhà cung cấp<input type="text" placeholder="Tên nhà cung cấp" value="Công ty Nguyên liệu An Nhiên" /></label>
-              <label>Ngày nhập<input type="date" value="2026-11-09" /></label>
-              <label>Mã hóa đơn<input type="text" placeholder="Ví dụ: HD-00128" value="HD-00128" /></label>
-              <label>Người nhận<input type="text" value="Nguyễn Minh Anh" /></label>
-            </div>
-            <div class="receipt-section-head receipt-items-head">
-              <div><span class="receipt-step">02</span><div><h2 id="receipt-items-title">Nguyên liệu nhập</h2><p>Kiểm tra đơn vị và số lượng trước khi ghi nhận.</p></div></div>
-              <button class="button-light" type="button"><i class="fa-solid fa-plus"></i> Thêm nguyên liệu</button>
-            </div>
-            <div class="receipt-table-wrap">
-              <table class="receipt-table">
-                <thead><tr><th>Nguyên liệu</th><th>Đơn vị</th><th>Số lượng</th><th>Đơn giá</th><th>Thành tiền</th><th></th></tr></thead>
-                <tbody>
-                  <tr><td><strong>Bột matcha</strong><small>Tồn hiện tại: 1,2 kg</small></td><td>Kg</td><td><input aria-label="Số lượng bột matcha" type="number" value="2" /></td><td><input aria-label="Đơn giá bột matcha" value="420.000 ₫" /></td><td class="receipt-money">840.000 ₫</td><td><button class="receipt-remove" type="button" aria-label="Xóa bột matcha"><i class="fa-regular fa-trash-can"></i></button></td></tr>
-                  <tr><td><strong>Sữa tươi</strong><small>Tồn hiện tại: 18 lít</small></td><td>Lít</td><td><input aria-label="Số lượng sữa tươi" type="number" value="12" /></td><td><input aria-label="Đơn giá sữa tươi" value="32.000 ₫" /></td><td class="receipt-money">384.000 ₫</td><td><button class="receipt-remove" type="button" aria-label="Xóa sữa tươi"><i class="fa-regular fa-trash-can"></i></button></td></tr>
-                  <tr><td><strong>Trân châu đen</strong><small>Tồn hiện tại: 2 kg · Sắp hết</small></td><td>Kg</td><td><input aria-label="Số lượng trân châu đen" type="number" value="5" /></td><td><input aria-label="Đơn giá trân châu đen" value="85.000 ₫" /></td><td class="receipt-money">425.000 ₫</td><td><button class="receipt-remove" type="button" aria-label="Xóa trân châu đen"><i class="fa-regular fa-trash-can"></i></button></td></tr>
-                </tbody>
-              </table>
-            </div>
-            <label class="receipt-note">Ghi chú<textarea rows="3" placeholder="Thông tin lô hàng, hạn sử dụng hoặc lưu ý khi nhận..."></textarea></label>
-          </section>
-          <aside class="receipt-summary">
-            <div class="receipt-summary-top"><span class="receipt-step">03</span><div><h2>Tổng kết phiếu</h2><p>3 nguyên liệu trong phiếu nhập</p></div></div>
-            <div class="receipt-summary-lines"><div><span>Tổng số lượng</span><strong>19 đơn vị</strong></div><div><span>Tạm tính</span><strong>1.649.000 ₫</strong></div><div><span>Chi phí khác</span><strong>0 ₫</strong></div></div>
-            <div class="receipt-total"><span>Tổng giá trị nhập</span><strong>1.649.000 <small>₫</small></strong></div>
-            <div class="receipt-stock-note"><i class="fa-solid fa-circle-info"></i><span>Số tồn sẽ được cập nhật sau khi phiếu được xác nhận.</span></div>
-            <div class="receipt-actions"><button class="button-primary" type="button"><i class="fa-solid fa-check"></i> Xác nhận nhập kho</button><a class="button-light" href="inventory.html">Hủy phiếu</a></div>
-            <p class="receipt-demo-note">Bản xem trước giao diện · dữ liệu chưa được lưu.</p>
-          </aside>
-        </div>
-      </div>
-    </main>
-  </div>
+        </details>
+        
+                <a class="nav-link "
+            href="./activity-logs.html" title="Lịch sử thao tác"
+            >
+            <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+            <span>Lịch sử thao tác</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./settings.html" title="Cài đặt"
+            >
+            <i class="fa-solid fa-gear" aria-hidden="true"></i>
+            <span>Cài đặt</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./roles.html" title="Phân quyền"
+            >
+            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+            <span>Phân quyền</span>
+        </a>
+        
+        <a class="nav-link "
+            href="./profile.html" title="Thông tin cá nhân"
+            >
+            <i class="fa-solid fa-user-circle" aria-hidden="true"></i>
+            <span>Thông tin cá nhân</span>
+        </a>
+    </nav>
+
+    <footer class="sidebar-bottom">
+    <span>Fresh moments, every day</span>
+</footer>
+</aside>
+        <button class="sidebar-overlay" type="button" data-sidebar-overlay aria-label="Đóng menu điều hướng" hidden></button>
+        <main class="main-area">
+            <header class="topbar">
+    <button class="sidebar-toggle" type="button" data-sidebar-toggle aria-controls="admin-sidebar" aria-expanded="false" aria-label="Mở menu điều hướng" title="Mở menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+    </button>
+            <span class="breadcrumb">
+            <a href="./index.html">Quản lý cửa hàng</a>
+            <span aria-hidden="true">›</span>
+            <strong>Tạo phiếu nhập kho</strong>
+        </span>
+    
+    <div class="topbar-actions">
+        <a class="admin-profile" href="./profile.html" aria-label="Thông tin cá nhân của Quản trị viên">
+                            <span class="avatar" aria-hidden="true">Q</span>
+                        <span class="admin-profile-copy">
+                <strong>Quản trị viên</strong>
+                <small>SNOWA Cafe</small>
+            </span>
+        </a>
+
+        <form class="topbar-logout-form" method="POST" action="./demo-api/admin/logout" data-server-form>
+            <input type="hidden" name="_token" value="demo-only" autocomplete="off">            <button class="topbar-logout-button" type="submit" aria-label="Đăng xuất" title="Đăng xuất">
+                <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
+                <span>Đăng xuất</span>
+            </button>
+        </form>
+    </div>
+</header>
+                            <div class="page-content">
+    <div class="page-heading app-page-heading"><div><h1><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i><span>Tạo phiếu nhập kho</span></h1><p>Mỗi dòng là một lô, có số lượng, đơn giá và hạn dùng riêng.</p></div><a class="button-light admin-back-button" href="./inventory-receipts.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Danh sách phiếu nhập</a></div>
+            <form class="receipt-layout" method="POST" action="./inventory-receipts.html" data-server-form data-live-receipt-form><input type="hidden" name="_token" value="demo-only" autocomplete="off">        <section class="receipt-form panel">
+            <div class="receipt-section-head"><div><span class="receipt-step">01</span><div><h2>Thông tin phiếu</h2><p>Nhà cung cấp và thông tin chung của lần nhập.</p></div></div></div>
+            <div class="receipt-fields"><label><span>Nhà cung cấp <b>*</b></span><input type="text" name="supplier_name" value="" list="supplier-options" maxlength="150" required placeholder="Nhập hoặc chọn nhà cung cấp"></label><label><span>Người nhập kho</span><input type="text" value="Quản trị viên" readonly></label></div>
+            <datalist id="supplier-options"><option value="Nhà cung cấp nguyên liệu pha chế"></datalist>
+            <div class="receipt-section-head receipt-items-head"><div><span class="receipt-step">02</span><div><h2>Các lô nguyên liệu</h2><p>Nhập mã lô in trên bao bì nếu có. Không có mã thì để trống, SNOWA tự đặt Lô 1, Lô 2… Hạn dùng nhập theo bao bì để hệ thống ưu tiên xuất lô gần hết hạn trước.</p></div></div></div>
+            <div class="receipt-table-wrap"><table class="receipt-table receipt-batch-table">
+                <thead><tr><th>Nguyên liệu</th><th title="Mã lô trên bao bì, không bắt buộc">Mã lô</th><th>Hạn dùng</th><th>Đơn vị</th><th>Số lượng</th><th>Đơn giá</th><th>Thành tiền</th><th></th></tr></thead>
+                <tbody data-live-receipt-rows>
+                                            <tr>
+                            <td><select name="items[0][inventory_item_id]" data-live-item required><option value="">Chọn nguyên liệu</option><option value="2" data-unit="g" >Bột matcha</option><option value="3" data-unit="g" >Cà phê rang xay</option><option value="8" data-unit="g" >Kem cheese</option><option value="9" data-unit="phần" >Pudding trứng</option><option value="7" data-unit="g" >Thạch đào</option><option value="6" data-unit="g" >Trân châu đen</option><option value="5" data-unit="g" >Xoài tươi</option><option value="1" data-unit="ml" >sửa tươi</option><option value="4" data-unit="g" >Đào ngâm</option></select></td>
+                            <td><input name="items[0][batch_name]" type="text" maxlength="100" value="" placeholder="VD: LT-08" title="Không có mã trên bao bì thì để trống, SNOWA sẽ tự đặt tên lô." aria-label="Mã lô nhà cung cấp (không bắt buộc)"></td>
+                            <td><input name="items[0][expires_at]" type="date" min="2026-12-23" value="" data-live-expiry aria-label="Hạn sử dụng" required></td>
+                            <td data-live-unit>—</td>
+                            <td><input name="items[0][quantity]" type="number" min="0" step="any" value="1" data-live-quantity required></td>
+                            <td><input name="items[0][unit_price]" type="number" min="0.01" step="0.01" value="" data-live-price required></td>
+                            <td class="receipt-money" data-live-line-total>0 ₫</td>
+                            <td><button class="receipt-remove" type="button" data-live-remove aria-label="Bỏ lô"><i class="fa-regular fa-trash-can" aria-hidden="true"></i></button></td>
+                        </tr>
+                                    </tbody>
+            </table></div>
+            <button class="button-light" type="button" data-live-add style="margin-top:12px">＋ Thêm lô</button>
+            <label class="receipt-note">Ghi chú<textarea name="note" rows="3" maxlength="5000" placeholder="Thông tin bổ sung của phiếu nhập"></textarea></label>
+        </section>
+        <aside class="receipt-summary panel"><div class="receipt-summary-top"><span class="receipt-step">03</span><div><h2>Tổng kết phiếu</h2><p>Giá trị của tất cả các lô.</p></div></div><div class="receipt-summary-lines"><div><span>Số lô</span><strong data-live-count>0</strong></div></div><div class="receipt-total"><span>Tổng giá trị nhập</span><strong data-live-total>0 ₫</strong></div><div class="receipt-actions"><button class="button-primary" type="submit">Ghi nhận phiếu nhập</button><a class="button-light admin-back-button" href="./inventory-receipts.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Quay lại</a></div></aside>
+    </form>
+</div>
+                    </main>
+    </div>
+        <script defer src="./public/admin/js/inventory-receipt-items.js"></script>    <script src="./public/admin/js/interface.js?v=20261203-mobile-drawer-v1" defer></script>
+    <script src="./public/admin/js/status-toggle.js?v=20261214-login-access-v1" defer></script>
+<span class="snowa-demo-label" title="Giao diện gốc Laravel · Dữ liệu mẫu">DEMO</span>
 </body>
 </html>

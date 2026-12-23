@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<base href="../">
+<script>window.snowaDemoSource="/admin/sales?category_id=3&type=all";window.snowaAssetBase='./public/admin';window.snowaRoutes={"index.html":"./index.html","sales.html":"./sales.html","orders.html":"./orders.html","order-detail.html":"./order-detail.html","reports.html":"./reports.html","products.html":"./products.html","create-product.html":"./create-product.html","product-categories.html":"./product-categories.html","create-category.html":"./create-category.html","toppings.html":"./toppings.html","create-topping.html":"./create-topping.html","inventory.html":"./inventory.html","create-inventory.html":"./create-inventory.html","inventory-alerts.html":"./inventory-alerts.html","inventory-receipt.html":"./inventory-receipt.html","inventory-receipts.html":"./inventory-receipts.html","inventory-issue.html":"./inventory-issue.html","inventory-transactions.html":"./inventory-transactions.html","customers.html":"./customers.html","promotions-admin.html":"./promotions-admin.html","create-promotion.html":"./create-promotion.html","staff.html":"./staff.html","create-staff.html":"./create-staff.html","managers.html":"./managers.html","team.html":"./team.html","roles.html":"./roles.html","create-role.html":"./create-role.html","pages.html":"./pages.html","create-page.html":"./create-page.html","contacts.html":"./contacts.html","activity-logs.html":"./activity-logs.html","settings.html":"./settings.html","profile.html":"./profile.html","login.html":"./login.html","edit-product.html":"./edit-product.html","edit-category.html":"./edit-category.html","edit-staff.html":"./edit-staff.html","edit-topping.html":"./edit-topping.html","edit-role.html":"./edit-role.html","edit-page.html":"./edit-page.html","inventory-detail.html":"./inventory-detail.html","promotion-detail.html":"./promotion-detail.html"};</script>
+<script src="./public/js/laravel-demo-data.js"></script>
+<script src="./public/js/laravel-demo.js"></script>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#103c25">
+    <title>SNOWA · Bán hàng POS</title>
+    <link rel="icon" type="image/png" href="./public/admin/images/favicon.png">
+    
+    
+    <link href="./public/vendor/fonts.css" rel="stylesheet">
+    <link rel="stylesheet" href="./public/vendor/fontawesome/css/all.min.css">
+    
+    <link rel="stylesheet" href="./public/admin/css/admin-common.css?v=20261214-select-opens-down-v2">
+    <link rel="stylesheet" href="./public/admin/css/sales-pos.css?v=20261215-confirm-payment-lock-v1">
+<link rel="stylesheet" href="./public/admin/css/pos-cart-readability.css?v=20261201-edit-quantity-remove-v1">
+<link rel="stylesheet" href="./public/admin/css/pos-momo-payment.css?v=20261210-inline-checkout-v2">
+    <link rel="stylesheet" href="./public/admin/css/admin-readability.css?v=20261209-search-focus-v2">
+    <link rel="stylesheet" href="./public/admin/css/mobile-responsive.css?v=20261203-helpdesk-drawer-v2">
+<link rel="stylesheet" href="./public/css/laravel-demo.css">
+</head>
+<body class="page-sales">
+    <div class="dashboard-shell ">
+        <aside class="sidebar" id="admin-sidebar" aria-label="Menu quản lý cửa hàng">
+    <button class="sidebar-drawer-close" type="button" data-sidebar-close aria-label="Đóng menu điều hướng" title="Đóng menu">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+    <a class="brand" href="./index.html" aria-label="SNOWA trang chủ">
+        <img class="brand-logo" src="./public/admin/images/logo.webp" alt="SNOWA · Fresh Moments Cafe">
+    </a>
+
+    <div class="sidebar-label">QUẢN LÝ CỬA HÀNG</div>
+
+    <nav class="side-nav" aria-label="Điều hướng chính">
+                <a class="nav-link "
+            href="./index.html" title="Tổng quan"
+            >
+            <i class="fa-solid fa-chart-pie" aria-hidden="true"></i>
+            <span>Tổng quan</span>
+        </a>
+        
+                <a class="nav-link active"
+            href="./sales.html" title="Bán hàng (POS)"
+             aria-current="page" >
+            <i class="fa-solid fa-cash-register" aria-hidden="true"></i>
+            <span>Bán hàng (POS)</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./orders.html" title="Đơn hàng"
+            >
+            <i class="fa-solid fa-receipt" aria-hidden="true"></i>
+            <span>Đơn hàng</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./reports.html" title="Báo cáo"
+            >
+            <i class="fa-solid fa-chart-column" aria-hidden="true"></i>
+            <span>Báo cáo</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./products.html" title="Sản phẩm"
+            >
+            <i class="fa-solid fa-mug-hot" aria-hidden="true"></i>
+            <span>Sản phẩm</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./product-categories.html" title="Danh mục sản phẩm"
+            >
+            <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+            <span>Danh mục sản phẩm</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./toppings.html" title="Topping"
+            >
+            <i class="fa-solid fa-ice-cream" aria-hidden="true"></i>
+            <span>Topping</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./inventory.html" title="Kho hàng"
+            >
+            <i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i>
+            <span>Kho hàng</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./customers.html" title="Khách hàng"
+            >
+            <i class="fa-solid fa-users" aria-hidden="true"></i>
+            <span>Khách hàng</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./promotions-admin.html" title="Khuyến mãi"
+            >
+            <i class="fa-solid fa-tags" aria-hidden="true"></i>
+            <span>Khuyến mãi</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./contacts.html" title="Liên hệ từ khách"
+            >
+            <i class="fa-solid fa-envelope-open-text" aria-hidden="true"></i>
+            <span>Liên hệ</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./pages.html" title="Bài viết"
+            >
+            <i class="fa-solid fa-newspaper" aria-hidden="true"></i>
+            <span>Bài viết</span>
+        </a>
+        
+                        <details class="nav-group" >
+            <summary class="nav-link nav-group-toggle " >
+                <i class="fa-solid fa-people-group" aria-hidden="true"></i>
+                <span>Đội ngũ</span>
+                <i class="fa-solid fa-chevron-down nav-group-chevron" aria-hidden="true"></i>
+            </summary>
+            <div class="nav-submenu">
+                <a class="" href="./staff.html?team=employees">Nhân viên</a>
+                <a class="" href="./managers.html">Quản lý</a>
+            </div>
+        </details>
+        
+                <a class="nav-link "
+            href="./activity-logs.html" title="Lịch sử thao tác"
+            >
+            <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+            <span>Lịch sử thao tác</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./settings.html" title="Cài đặt"
+            >
+            <i class="fa-solid fa-gear" aria-hidden="true"></i>
+            <span>Cài đặt</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./roles.html" title="Phân quyền"
+            >
+            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+            <span>Phân quyền</span>
+        </a>
+        
+        <a class="nav-link "
+            href="./profile.html" title="Thông tin cá nhân"
+            >
+            <i class="fa-solid fa-user-circle" aria-hidden="true"></i>
+            <span>Thông tin cá nhân</span>
+        </a>
+    </nav>
+
+    <footer class="sidebar-bottom">
+    <span>Fresh moments, every day</span>
+</footer>
+</aside>
+        <button class="sidebar-overlay" type="button" data-sidebar-overlay aria-label="Đóng menu điều hướng" hidden></button>
+        <main class="main-area">
+            <header class="topbar">
+    <button class="sidebar-toggle" type="button" data-sidebar-toggle aria-controls="admin-sidebar" aria-expanded="false" aria-label="Mở menu điều hướng" title="Mở menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+    </button>
+            <span class="breadcrumb">
+            <a href="./index.html">Quản lý cửa hàng</a>
+            <span aria-hidden="true">›</span>
+            <strong>Bán hàng POS</strong>
+        </span>
+    
+    <div class="topbar-actions">
+        <a class="admin-profile" href="./profile.html" aria-label="Thông tin cá nhân của Quản trị viên">
+                            <span class="avatar" aria-hidden="true">Q</span>
+                        <span class="admin-profile-copy">
+                <strong>Quản trị viên</strong>
+                <small>SNOWA Cafe</small>
+            </span>
+        </a>
+
+        <form class="topbar-logout-form" method="POST" action="./demo-api/admin/logout" data-server-form>
+            <input type="hidden" name="_token" value="demo-only" autocomplete="off">            <button class="topbar-logout-button" type="submit" aria-label="Đăng xuất" title="Đăng xuất">
+                <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
+                <span>Đăng xuất</span>
+            </button>
+        </form>
+    </div>
+</header>
+                            <div class="page-content">
+    <section class="pos-screen" data-pos-user="1" data-pending-tab="0" data-completed-tab="0" data-promotions="[{&quot;id&quot;:1,&quot;name&quot;:&quot;Th\u00eam ch\u00fat ni\u1ec1m vui \u2013 gi\u1ea3m 10%&quot;,&quot;code&quot;:&quot;SNOWA10&quot;,&quot;discount_type&quot;:&quot;percent&quot;,&quot;discount_value&quot;:10,&quot;minimum_subtotal&quot;:80000,&quot;maximum_discount&quot;:20000,&quot;usage_limit&quot;:500,&quot;usages_count&quot;:0},{&quot;id&quot;:2,&quot;name&quot;:&quot;M\u00e1t l\u00e0nh ng\u00e0y n\u1eafng \u2013 gi\u1ea3m 15.000\u0111&quot;,&quot;code&quot;:&quot;MATLANH15&quot;,&quot;discount_type&quot;:&quot;fixed&quot;,&quot;discount_value&quot;:15000,&quot;minimum_subtotal&quot;:70000,&quot;maximum_discount&quot;:null,&quot;usage_limit&quot;:300,&quot;usages_count&quot;:0},{&quot;id&quot;:3,&quot;name&quot;:&quot;H\u1eb9n nhau gi\u1edd xanh \u2013 b\u1edbt 10.000\u0111&quot;,&quot;code&quot;:null,&quot;discount_type&quot;:&quot;fixed&quot;,&quot;discount_value&quot;:0,&quot;minimum_subtotal&quot;:0,&quot;maximum_discount&quot;:null,&quot;usage_limit&quot;:null,&quot;usages_count&quot;:0}]">
+                <div class="pos-titlebar app-page-heading">
+            <div>
+                <h1><i class="fa-solid fa-cash-register" aria-hidden="true"></i><span>Bán hàng (POS)</span></h1>
+                <p>Chọn món, tùy chỉnh từng phần và ghi nhận thanh toán.</p>
+            </div>
+            <div class="pos-title-actions"><span class="pos-shift"><i class="fa-regular fa-clock" aria-hidden="true"></i> 23/12/2026</span></div>
+        </div>
+
+        <div class="pos-ajax-filter" data-ajax-results="sales-filter" data-ajax-group="sales-catalog">
+        <form id="pos-catalog-filter" class="pos-toolbar" method="GET" action="./sales.html" data-server-form data-ajax-filter data-ajax-search>
+            <label class="pos-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" name="q" value="" placeholder="Tìm món theo tên hoặc mã SKU..." aria-label="Tìm sản phẩm"></label>
+            <input type="hidden" name="category_id" value="3">
+            <input type="hidden" name="type" value="all">
+            <details class="pos-filter-menu">
+                <summary aria-label="Lọc danh mục"><span>Trà (2)</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+                <div class="pos-filter-options">
+                    <a data-ajax-filter-link href="./sales.html?q=&category_id=all&type=all" class="">Tất cả danh mục</a>
+                                        <a data-ajax-filter-link href="./sales.html?q=&category_id=2&type=all" class="">Cà phê <span>3</span></a>
+                                        <a data-ajax-filter-link href="./sales.html?q=&category_id=3&type=all" class="is-selected">Trà <span>2</span></a>
+                                        <a data-ajax-filter-link href="./sales.html?q=&category_id=4&type=all" class="">Bingsu <span>1</span></a>
+                                        <a data-ajax-filter-link href="./sales.html?q=&category_id=5&type=all" class="">Bánh <span>2</span></a>
+                                        <a data-ajax-filter-link href="./sales.html?q=&category_id=1&type=all" class="">Khác <span>1</span></a>
+                                    </div>
+            </details>
+            <details class="pos-filter-menu">
+                <summary aria-label="Lọc loại sản phẩm"><span>Tất cả loại</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+                <div class="pos-filter-options">
+                                        <a data-ajax-filter-link href="./sales.html?q=&category_id=3&type=all" class="is-selected">Tất cả loại</a>
+                                        <a data-ajax-filter-link href="./sales.html?q=&category_id=3&type=drink" class="">Đồ uống</a>
+                                        <a data-ajax-filter-link href="./sales.html?q=&category_id=3&type=food" class="">Món ăn</a>
+                                    </div>
+            </details>
+            <button class="button-primary" type="submit"><i class="fa-solid fa-filter" aria-hidden="true"></i> Lọc</button>
+        </form>
+        </div>
+
+        <div class="pos-layout">
+            <section class="pos-catalog-panel">
+                <div class="pos-section-heading">
+                    <div>
+                        <h2>Thực đơn</h2>
+                        <p>2 sản phẩm đang bán phù hợp</p>
+                    </div><span class="pos-stock"><i class="fa-solid fa-circle" aria-hidden="true"></i> Đang phục vụ</span>
+                </div>
+                <div class="pos-product-grid" data-ajax-results="sales-products" data-ajax-group="sales-catalog">
+                                                            <button type="button" class="pos-product" data-product="5" data-product-type="drink" data-product-name="Trà đào cam sả" data-menu-key="" data-customizable="1" data-variants='[{"id":11,"name":"Ti\u00eau chu\u1ea9n","price":49000},{"id":12,"name":"Size M","price":59000},{"id":13,"name":"Size L","price":69000}]' data-toppings='[{"id":3,"name":"Kem cheese","price":12000},{"id":2,"name":"Th\u1ea1ch \u0111\u00e0o","price":7000},{"id":1,"name":"Tr\u00e2n ch\u00e2u \u0111en","price":8000}]'>
+                        <span class="pos-product-art"><img src="./public/admin/images/blueberry-smoothie.webp" alt="Trà đào cam sả"> </span>
+                        <span class="pos-product-info"><strong>Trà đào cam sả</strong><small>Trà · DRINK-003</small><b>49.000 ₫</b></span>
+                        <span class="pos-add"><i class="fa-solid fa-plus" aria-hidden="true"></i></span>
+                    </button>
+                                                            <button type="button" class="pos-product" data-product="6" data-product-type="drink" data-product-name="Trà dâu tươi" data-menu-key="" data-customizable="1" data-variants='[{"id":14,"name":"Ti\u00eau chu\u1ea9n","price":55000},{"id":15,"name":"Size M","price":65000},{"id":16,"name":"Size L","price":75000}]' data-toppings='[{"id":3,"name":"Kem cheese","price":12000},{"id":2,"name":"Th\u1ea1ch \u0111\u00e0o","price":7000},{"id":1,"name":"Tr\u00e2n ch\u00e2u \u0111en","price":8000}]'>
+                        <span class="pos-product-art"><img src="./public/admin/images/strawberry-yogurt.webp" alt="Trà dâu tươi"> </span>
+                        <span class="pos-product-info"><strong>Trà dâu tươi</strong><small>Trà · DRINK-004</small><b>55.000 ₫</b></span>
+                        <span class="pos-add"><i class="fa-solid fa-plus" aria-hidden="true"></i></span>
+                    </button>
+                                    </div>
+                                <section class="pos-addons-panel" aria-labelledby="pos-addons-title">
+                    <div class="pos-addons-heading">
+                        <div>
+                            <h3 id="pos-addons-title"><i class="fa-solid fa-cookie-bite" aria-hidden="true"></i> Topping</h3>
+                            <p>Gọi thêm topping riêng hoặc chọn cùng món khi tùy chỉnh sản phẩm.</p>
+                        </div>
+                        <span>3 topping</span>
+                    </div>
+                    <div class="pos-addons-grid">
+                                                <button type="button" class="pos-addon-card" data-topping-id="3" data-topping-name="Kem cheese" data-topping-price="12000">
+                            <span class="pos-addon-art">
+                                                                <img src="./public/admin/images/topping-cheese-foam.webp" alt="Kem cheese" loading="lazy">
+                                                            </span>
+                            <span class="pos-addon-copy">
+                                <strong>Kem cheese</strong>
+                                <small>Gọi thêm</small>
+                                <b>+12.000 ₫</b>
+                            </span>
+                            <span class="pos-addon-add" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
+                        </button>
+                                                <button type="button" class="pos-addon-card" data-topping-id="2" data-topping-name="Thạch đào" data-topping-price="7000">
+                            <span class="pos-addon-art">
+                                                                <img src="./public/admin/images/topping-peach-jelly.webp" alt="Thạch đào" loading="lazy">
+                                                            </span>
+                            <span class="pos-addon-copy">
+                                <strong>Thạch đào</strong>
+                                <small>Gọi thêm</small>
+                                <b>+7.000 ₫</b>
+                            </span>
+                            <span class="pos-addon-add" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
+                        </button>
+                                                <button type="button" class="pos-addon-card" data-topping-id="1" data-topping-name="Trân châu đen" data-topping-price="8000">
+                            <span class="pos-addon-art">
+                                                                <img src="./public/admin/images/topping-black-pearls.webp" alt="Trân châu đen" loading="lazy">
+                                                            </span>
+                            <span class="pos-addon-copy">
+                                <strong>Trân châu đen</strong>
+                                <small>Gọi thêm</small>
+                                <b>+8.000 ₫</b>
+                            </span>
+                            <span class="pos-addon-add" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
+                        </button>
+                                            </div>
+                </section>
+                            </section>
+
+            <aside class="pos-order-panel">
+                <div class="pos-order-tabs">
+                    <button class="pos-order-tab" type="button" data-pos-current-tab aria-label="Đơn hiện tại">Đơn 1</button>
+                    <div class="pos-order-picker">
+                        <button class="pos-order-picker-toggle" type="button" data-pos-picker-toggle aria-label="Chọn hoặc đóng đơn" aria-expanded="false" aria-controls="pos-order-picker-menu">
+                            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                        </button>
+                        <div class="pos-order-picker-menu" id="pos-order-picker-menu" data-pos-picker-menu hidden></div>
+                    </div>
+                    <button class="pos-order-add-tab" type="button" data-pos-add-tab aria-label="Tạo thêm hóa đơn" title="Tạo thêm hóa đơn"><i class="fa-solid fa-plus" aria-hidden="true"></i></button>
+                    <span class="pos-open-tab-count" data-pos-tab-count aria-live="polite">1 đơn đang mở</span>
+                </div>
+                <div class="pos-order-head">
+                    <div><span class="eyebrow" data-order-status hidden>ĐANG CHỜ MOMO</span>
+                        <h2><span data-order-title>Giỏ hàng</span></h2>
+                    </div>
+                </div>
+                                <div class="pos-order-draft" data-pos-order-draft>
+                <div class="pos-service-mode" role="group" aria-label="Hình thức phục vụ"><button type="button" class="selected" data-service-mode="dine-in" aria-pressed="true"><i class="fa-solid fa-chair" aria-hidden="true"></i> Tại quán</button><button type="button" data-service-mode="takeaway" aria-pressed="false"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Mang đi</button></div>
+                <div class="pos-order-meta"><span data-order-context><i class="fa-solid fa-chair" aria-hidden="true"></i> Tại quán</span><span><i class="fa-regular fa-clock" aria-hidden="true"></i> 06:48</span></div>
+                <div class="pos-cart-columns" aria-hidden="true"><span>Món</span><span>Số lượng</span><span>Thành tiền</span><span></span></div>
+                <div class="pos-cart-lines" data-cart-lines></div>
+                <p class="empty-note pos-empty-note">Đơn hàng chưa có món. Chọn món ở danh sách bên trái.</p>
+                <template id="pos-cart-line-template">
+                    <div class="pos-cart-line"><span class="pos-mini-art"></span><span class="pos-line-name"><strong></strong><small></small></span><span class="pos-qty"><button type="button" data-qty-minus aria-label="Giảm số lượng">−</button><input class="pos-qty-value" type="number" min="1" step="1" value="1" inputmode="numeric" data-qty-value aria-label="S&#7889; l&#432;&#7907;ng"><button type="button" data-qty-plus aria-label="Tăng số lượng">+</button></span><strong class="pos-line-price"></strong><button class="pos-remove" type="button" data-remove-item aria-label="Xóa món">×</button></div>
+                </template>
+                <button class="pos-note" type="button"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i><span>Thêm ghi chú cho đơn</span></button>
+                <button class="pos-customer-entry" type="button" aria-haspopup="dialog" aria-controls="pos-customer-dialog">
+                    <i class="fa-regular fa-user" aria-hidden="true"></i>
+                    <span class="pos-customer-copy"><strong>Khách lẻ</strong><small>Đơn chưa gắn hồ sơ khách hàng</small></span>
+                    <span class="pos-customer-action"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span data-customer-action>Tìm khách</span></span>
+                </button>
+                <section class="pos-points-redemption" data-points-panel hidden aria-label="Dùng điểm tích lũy">
+                    <div class="pos-points-heading">
+                        <span class="pos-points-title"><i class="fa-solid fa-star" aria-hidden="true"></i><span>Điểm tích lũy</span></span>
+                        <strong><span data-points-balance>0</span><small>điểm</small></strong>
+                    </div>
+                    <div class="pos-points-controls">
+                        <label for="pos-points-to-use">Số điểm muốn dùng</label>
+                        <div><input id="pos-points-to-use" type="number" min="0" step="1" value="0" inputmode="numeric" data-points-input><button type="button" data-points-max><i class="fa-solid fa-arrow-up" aria-hidden="true"></i> Dùng tối đa</button></div>
+                    </div>
+                    <small data-points-hint>1 điểm đổi 1đ · Điểm dùng không vượt số tiền còn lại sau ưu đãi.</small>
+                </section>
+                <div class="pos-totals">
+                    <div><span>Tạm tính</span><b>0 ₫</b></div>
+                    <div class="pos-discount-row"><span>Chiết khấu</span><strong data-discount-value>0 ₫</strong></div>
+                    <section class="pos-discount-manager" aria-label="Khuyến mãi và chiết khấu">
+                        <div class="pos-discount-manager-heading"><span><i class="fa-solid fa-tags" aria-hidden="true"></i> Chọn ưu đãi</span><small>Chọn mã hoặc món tặng</small></div>
+                        <div class="pos-discount-actions">
+                            <button type="button" data-coupon-toggle aria-expanded="false"><i class="fa-solid fa-ticket" aria-hidden="true"></i><span data-coupon-toggle-label>Mã giảm giá</span></button>
+                            <button type="button" data-discount-toggle aria-pressed="false"><i class="fa-solid fa-gift" aria-hidden="true"></i><span>Chiết khấu món tặng</span></button>
+                        </div>
+                        <div class="pos-coupon-panel" data-coupon-panel hidden>
+                            <div class="pos-coupon-panel-heading"><strong>Chọn một mã cho đơn hàng</strong><small>Mã sẽ tự tính theo điều kiện đã cài.</small></div>
+                            <div class="pos-coupon-list">
+                                                                    <button class="pos-coupon-option" type="button" data-apply-promotion="1" aria-pressed="false">
+                                        <span class="pos-coupon-icon"><i class="fa-solid fa-ticket" aria-hidden="true"></i></span>
+                                        <span class="pos-coupon-copy"><strong>SNOWA10 <small>Thêm chút niềm vui – giảm 10%</small></strong><em>10% giảm · đơn từ 80.000 ₫</em><small class="pos-coupon-selected-label" hidden>Đang áp dụng</small></span>
+                                        <i class="fa-solid fa-circle-check pos-coupon-check" aria-hidden="true"></i>
+                                    </button>
+                                                                    <button class="pos-coupon-option" type="button" data-apply-promotion="2" aria-pressed="false">
+                                        <span class="pos-coupon-icon"><i class="fa-solid fa-ticket" aria-hidden="true"></i></span>
+                                        <span class="pos-coupon-copy"><strong>MATLANH15 <small>Mát lành ngày nắng – giảm 15.000đ</small></strong><em>Giảm 15.000 ₫ · đơn từ 70.000 ₫</em><small class="pos-coupon-selected-label" hidden>Đang áp dụng</small></span>
+                                        <i class="fa-solid fa-circle-check pos-coupon-check" aria-hidden="true"></i>
+                                    </button>
+                                                            </div>
+                        </div>
+                        <div class="pos-manual-discount" data-discount-panel hidden>
+                            <label for="pos-discount-amount">Số tiền món tặng (₫)</label>
+                            <input id="pos-discount-amount" type="number" min="0" step="1" inputmode="numeric" value="0" data-discount-input placeholder="Nhập số tiền">
+                            <small>Ví dụ: 3 ly × 20.000 ₫ = 60.000 ₫; tặng 1 ly thì nhập 20.000 ₫.</small>
+                        </div>
+                    </section>
+                    <div class="pos-points-summary" data-points-summary hidden><span>Trừ điểm</span><b data-points-discount></b></div>
+                    <div class="pos-grand-total"><span>Tổng thanh toán</span><strong>0 ₫</strong></div>
+                </div>
+                <div class="pos-payment-label">Phương thức thanh toán</div>
+                <div class="pos-payment-options"><button type="button" class="chosen" data-payment-method="cash"><i class="fa-solid fa-money-bill-wave" aria-hidden="true"></i> Tiền mặt</button><button type="button" data-payment-method="momo"><i class="fa-solid fa-building-columns" aria-hidden="true"></i> Chuyển khoản / MoMo QR</button></div>
+                <p class="pos-pending-payment-warning" data-pending-payment-warning role="alert" aria-live="assertive" hidden></p>
+                <button class="pos-checkout" type="button"><span><i class="fa-solid fa-receipt" aria-hidden="true"></i> Thanh toán</span><strong>0 ₫</strong></button>
+                </div>
+                <div data-pos-payment-confirm-inline hidden></div>
+                <div class="pos-order-completed-inline" data-pos-completed-inline hidden></div>
+            </aside>
+        </div>
+    </section>
+</div>
+<form id="pos-order-submit" method="POST" action="./demo-api/admin/sales/orders" data-server-form hidden><input type="hidden" name="_token" value="demo-only" autocomplete="off"><input type="hidden" name="customer_id" value=""></form>
+                    </main>
+    </div>
+    <dialog class="static-dialog pos-payment-confirm-dialog" id="pos-payment-confirm-dialog" aria-labelledby="pos-payment-confirm-title">
+    <div class="pos-payment-confirm-content">
+        <div class="dialog-top">
+            <div><span class="eyebrow">XÁC NHẬN ĐƠN HÀNG</span>
+                <h2 id="pos-payment-confirm-title"><i class="fa-solid fa-receipt" aria-hidden="true"></i> Xác nhận thanh toán</h2>
+            </div><button class="dialog-close" type="button" data-cancel-payment aria-label="Đóng"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        </div>
+        <p class="dialog-hint">Kiểm tra số tiền và phương thức trước khi hoàn tất đơn.</p>
+        <dl class="pos-payment-confirm-details">
+            <div>
+                <dt>Tổng thanh toán</dt>
+                <dd data-payment-confirm-total>0 ₫</dd>
+            </div>
+            <div>
+                <dt>Phương thức</dt>
+                <dd data-payment-confirm-method>Tiền mặt</dd>
+            </div>
+            <div>
+                <dt>Khách hàng</dt>
+                <dd data-payment-confirm-customer>Khách lẻ · chưa tích điểm</dd>
+            </div>
+        </dl>
+        <div class="dialog-actions"><button class="button-light" type="button" data-cancel-payment>Quay lại đơn hàng</button><button class="button-primary" type="button" data-confirm-payment><i class="fa-solid fa-check" aria-hidden="true"></i> Xác nhận thanh toán</button></div>
+    </div>
+</dialog>
+<dialog class="static-dialog pos-modifier-dialog" id="pos-modifier-dialog" aria-labelledby="pos-modifier-title">
+    <form data-ephemeral-form="pos-modifier">
+        <div class="dialog-top">
+            <h2 id="pos-modifier-title"><i class="fa-solid fa-sliders" aria-hidden="true"></i> <span data-modifier-product-name>Tùy chỉnh món</span></h2><button class="dialog-close" type="button" data-dialog-close aria-label="Đóng"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        </div>
+        <p class="dialog-hint">Chọn size, lượng đá, độ ngọt và topping cho món này.</p>
+        <fieldset class="modifier-group modifier-size-group">
+            <legend>Chọn size</legend>
+            <div class="modifier-size-options" data-modifier-sizes></div>
+        </fieldset>
+        <div class="modifier-preference-grid">
+            <fieldset class="modifier-group modifier-ice-group">
+                <legend>Lượng đá</legend>
+                <div class="modifier-segment-options">
+                    <label class="modifier-segment"><input type="radio" name="ice_level" value="none" data-label="Không đá"><span>Không đá</span></label><label class="modifier-segment"><input type="radio" name="ice_level" value="light" data-label="Ít đá"><span>Ít đá</span></label><label class="modifier-segment"><input type="radio" name="ice_level" value="normal" data-label="Bình thường" checked><span>Bình thường</span></label><label class="modifier-segment"><input type="radio" name="ice_level" value="extra" data-label="Nhiều đá"><span>Nhiều đá</span></label>
+                </div>
+            </fieldset>
+            <fieldset class="modifier-group modifier-sweetness-group">
+                <legend>Độ ngọt</legend>
+                <div class="modifier-segment-options">
+                    <label class="modifier-segment"><input type="radio" name="sweetness_level" value="none" data-label="Không ngọt"><span>Không ngọt</span></label><label class="modifier-segment"><input type="radio" name="sweetness_level" value="light" data-label="Ít ngọt"><span>Ít ngọt</span></label><label class="modifier-segment"><input type="radio" name="sweetness_level" value="normal" data-label="Bình thường" checked><span>Bình thường</span></label><label class="modifier-segment"><input type="radio" name="sweetness_level" value="extra" data-label="Nhiều ngọt"><span>Nhiều ngọt</span></label>
+                </div>
+            </fieldset>
+        </div>
+        <fieldset class="modifier-group modifier-toppings-group">
+            <legend>Chọn topping <small>Có thể chọn nhiều</small></legend>
+            <div class="modifier-topping-options" data-modifier-toppings></div>
+        </fieldset>
+        <div class="modifier-item-note">
+            <label for="pos-item-note">Ghi chú riêng cho món</label>
+            <textarea id="pos-item-note" name="item_note" rows="2" maxlength="400" placeholder="Ví dụ: ít sữa, để riêng đá..."></textarea>
+            <small>Ghi chú này sẽ được lưu cùng ghi chú của món trong đơn hàng.</small>
+        </div>
+        <div class="modifier-total"><span>Phụ thu size và topping</span><strong data-modifier-extra>0 ₫</strong></div>
+        <div class="dialog-actions"><button class="button-light" type="button" data-dialog-close>Hủy</button><button class="button-primary" type="submit"><i class="fa-solid fa-check" aria-hidden="true"></i> Cập nhật món</button></div>
+    </form>
+</dialog>
+<dialog class="static-dialog" id="pos-note-dialog" aria-labelledby="pos-note-title">
+    <form data-ephemeral-form="pos-note">
+        <div class="dialog-top">
+            <h2 id="pos-note-title"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i> Ghi chú đơn hàng</h2><button class="dialog-close" type="button" data-dialog-close aria-label="Đóng"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        </div>
+        <p class="dialog-hint">Ghi chú dành cho toàn bộ đơn hàng.</p>
+        <div class="dialog-fields"><label>Nội dung<textarea name="note" rows="3" placeholder="Ví dụ: khách nhận hàng lúc 15 giờ"></textarea></label></div>
+        <div class="dialog-actions"><button class="button-light" type="button" data-dialog-close>Hủy</button><button class="button-primary" type="submit">Lưu ghi chú</button></div>
+    </form>
+</dialog>
+
+<dialog class="pos-customer-dialog" id="pos-customer-dialog" aria-labelledby="pos-customer-title" data-search-url="./demo-api/admin/sales/customers/search" data-create-url="./demo-api/admin/sales/customers">
+    <div class="pos-customer-dialog-content">
+        <div class="dialog-top">
+            <div><span class="eyebrow">HỒ SƠ KHÁCH HÀNG</span>
+                <h2 id="pos-customer-title"><i class="fa-solid fa-user-group" aria-hidden="true"></i> Tìm hoặc thêm khách hàng</h2>
+            </div>
+            <button class="dialog-close" type="button" data-dialog-close aria-label="Đóng"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        </div>
+        <p class="dialog-hint">Gắn hồ sơ khách vào đơn để lưu lịch sử mua hàng và tra cứu điểm hiện có.</p>
+        <form class="pos-customer-search">
+            <label for="pos-customer-query">Tên hoặc số điện thoại</label>
+            <div class="pos-customer-search-row"><input id="pos-customer-query" name="q" type="search" minlength="2" maxlength="100" placeholder="Nhập tên hoặc số điện thoại..." required><button class="button-primary" type="submit"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Tìm khách</button></div>
+        </form>
+        <p class="pos-customer-feedback" data-customer-feedback role="status">Nhập tên hoặc ít nhất 2 số điện thoại để tìm.</p>
+        <div class="pos-customer-results" data-customer-results hidden></div>
+        <div class="pos-customer-dialog-actions"><button class="pos-customer-create-toggle" type="button" data-new-customer-toggle><i class="fa-solid fa-plus" aria-hidden="true"></i> Thêm khách hàng mới</button><button class="button-light" type="button" data-clear-customer>Chọn khách lẻ</button></div>
+        <form class="pos-customer-create" data-customer-create-form hidden>
+            <input type="hidden" name="_token" value="demo-only" autocomplete="off">            <label for="pos-customer-name">Tên khách hàng<input id="pos-customer-name" name="name" maxlength="100" required></label>
+            <label for="pos-customer-phone">Số điện thoại<input id="pos-customer-phone" name="phone" type="tel" inputmode="tel" maxlength="20" required></label>
+            <div class="pos-customer-create-actions"><button class="button-primary" type="submit"><i class="fa-solid fa-user-plus" aria-hidden="true"></i> Lưu và chọn khách</button></div>
+        </form>
+    </div>
+</dialog>
+    <script defer src="./public/admin/js/app-main.js?v=20261215-preserve-open-tabs-v1"></script>
+<script defer src="./public/admin/js/ajax-filters.js?v=20261210-search-focus-fix"></script>
+<script defer src="./public/vendor/qrcode.min.js"></script>
+<script defer src="./public/admin/js/pos-momo-payment.js?v=20261210-inline-checkout-v2"></script>
+    <script src="./public/admin/js/interface.js?v=20261203-mobile-drawer-v1" defer></script>
+    <script src="./public/admin/js/status-toggle.js?v=20261214-login-access-v1" defer></script>
+<span class="snowa-demo-label" title="Giao diện gốc Laravel · Dữ liệu mẫu">DEMO</span>
+</body>
+</html>

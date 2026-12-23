@@ -1,0 +1,13 @@
+{
+  "name": "snowa-presentation",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Bản demo tĩnh đồng bộ giao diện desktop/mobile từ dự án Laravel Snowa.",
+  "scripts": {
+    "start": "node scripts/serve.cjs",
+    "build": "node scripts/package-site.cjs",
+    "sync": "node scripts/sync-interface.cjs",
+    "check": "node scripts/check-interface.cjs",
+    "test": "node scripts/verify-demo.cjs"
+  }
+}

@@ -1,555 +1,499 @@
 <!doctype html>
 <html lang="vi">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>SNOWA · Khách hàng</title>
-        <link
-            rel="stylesheet"
-            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-        />
-        <link rel="stylesheet" href="./public/css/dashboard.css" />
-        <link rel="stylesheet" href="./public/css/pages.css" />
-        <link rel="stylesheet" href="./public/css/system-pages.css" />
-        <script defer src="./public/js/app.js"></script>
-        <link
-            rel="stylesheet"
-            href="./public/css/snowa-identity.css?v=20261105-customers-redesign-v1"
-        />
-        <link rel="stylesheet" href="./public/css/ui-refresh.css?v=20261109" />
-        <link
-            href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap"
-            rel="stylesheet"
-        />
-    <link rel="stylesheet" href="./public/css/page-heading.css?v=20261109" />
-        <link rel="stylesheet" href="./public/css/app-shell.css?v=20261109-v4" />
-            <link rel="stylesheet" href="./public/css/readable-type.css?v=20261109-v1" />
-      <link rel="stylesheet" href="./public/css/module-themes.css?v=20261109-v3" />
+<head>
+<script>window.snowaDemoSource="/admin/customers";window.snowaAssetBase='./public/admin';window.snowaRoutes={"index.html":"./index.html","sales.html":"./sales.html","orders.html":"./orders.html","order-detail.html":"./order-detail.html","reports.html":"./reports.html","products.html":"./products.html","create-product.html":"./create-product.html","product-categories.html":"./product-categories.html","create-category.html":"./create-category.html","toppings.html":"./toppings.html","create-topping.html":"./create-topping.html","inventory.html":"./inventory.html","create-inventory.html":"./create-inventory.html","inventory-alerts.html":"./inventory-alerts.html","inventory-receipt.html":"./inventory-receipt.html","inventory-receipts.html":"./inventory-receipts.html","inventory-issue.html":"./inventory-issue.html","inventory-transactions.html":"./inventory-transactions.html","customers.html":"./customers.html","promotions-admin.html":"./promotions-admin.html","create-promotion.html":"./create-promotion.html","staff.html":"./staff.html","create-staff.html":"./create-staff.html","managers.html":"./managers.html","team.html":"./team.html","roles.html":"./roles.html","create-role.html":"./create-role.html","pages.html":"./pages.html","create-page.html":"./create-page.html","contacts.html":"./contacts.html","activity-logs.html":"./activity-logs.html","settings.html":"./settings.html","profile.html":"./profile.html","login.html":"./login.html","edit-product.html":"./edit-product.html","edit-category.html":"./edit-category.html","edit-staff.html":"./edit-staff.html","edit-topping.html":"./edit-topping.html","edit-role.html":"./edit-role.html","edit-page.html":"./edit-page.html","inventory-detail.html":"./inventory-detail.html","promotion-detail.html":"./promotion-detail.html"};</script>
+<script src="./public/js/laravel-demo-data.js"></script>
+<script src="./public/js/laravel-demo.js"></script>
 
-        <link rel="stylesheet" href="./public/css/reference-palette.css?v=20261109-v6" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#103c25">
+    <title>SNOWA · Khách hàng</title>
+    <link rel="icon" type="image/png" href="./public/admin/images/favicon.png">
+    
+    
+    <link href="./public/vendor/fonts.css" rel="stylesheet">
+    <link rel="stylesheet" href="./public/vendor/fontawesome/css/all.min.css">
+    
+    <link rel="stylesheet" href="./public/admin/css/admin-common.css?v=20261214-select-opens-down-v2">
+    <link rel="stylesheet" href="./public/admin/css/customers.css?v=20261207-spend-filter-v3">
+<link rel="stylesheet" href="./public/admin/css/list-row-edit.css?v=20261203-v1">
+    <link rel="stylesheet" href="./public/admin/css/admin-readability.css?v=20261209-search-focus-v2">
+    <link rel="stylesheet" href="./public/admin/css/mobile-responsive.css?v=20261203-helpdesk-drawer-v2">
+<link rel="stylesheet" href="./public/css/laravel-demo.css">
 </head>
-    <body class="page-customers">
-        <div class="dashboard-shell">
-            <aside class="sidebar">
-                <a class="brand" href="index.html"
-                    ><img
-                        class="brand-logo"
-                        src="./public/image/logo.webp"
-                        alt="SNOWA · Fresh Moments Cafe"
-                /></a>
-                <div class="sidebar-label">QUẢN LÝ CỬA HÀNG</div>
-                <nav class="side-nav">
-                    <a class="nav-link" href="index.html"
-                        ><i class="fa-solid fa-chart-pie"></i
-                        ><span>Tổng quan</span></a
-                    ><a class="nav-link" href="sales.html"
-                        ><i class="fa-solid fa-cash-register"></i
-                        ><span>Bán hàng (POS)</span></a
-                    ><a class="nav-link" href="orders.html"
-                        ><i class="fa-solid fa-receipt"></i
-                        ><span>Đơn hàng</span></a
-                    ><a class="nav-link" href="tables.html"
-                        ><i class="fa-solid fa-table-cells-large"></i
-                        ><span>Sơ đồ bàn</span></a
-                    ><a class="nav-link" href="products.html"
-                        ><i class="fa-solid fa-mug-hot"></i
-                        ><span>Sản phẩm</span></a
-                    ><a class="nav-link" href="product-categories.html"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span>Danh mục sản phẩm</span></a><a class="nav-link" href="inventory.html"
-                        ><i class="fa-solid fa-boxes-stacked"></i
-                        ><span>Kho hàng</span></a
-                    ><a class="nav-link active" href="customers.html"
-                        ><i class="fa-solid fa-users"></i
-                        ><span>Khách hàng</span></a
-                    ><a class="nav-link" href="promotions-admin.html"
-                        ><i class="fa-solid fa-tags"></i
-                        ><span>Khuyến mãi</span></a
-                    ><a class="nav-link" href="reports.html"
-                        ><i class="fa-solid fa-chart-column"></i
-                        ><span>Báo cáo</span></a
-                    ><a class="nav-link" href="staff.html"
-                        ><i class="fa-solid fa-user-group"></i
-                        ><span>Nhân viên</span></a
-                    ><a class="nav-link" href="settings.html"
-                        ><i class="fa-solid fa-gear"></i><span>Cài đặt</span></a
-                    >
-                </nav>
-                <div class="sidebar-bottom">
-                    <span>Fresh moments, every day</span>
-                </div>
-            </aside>
-            <main class="main-area">
-                <header class="topbar">
-                    <span class="breadcrumb"
-                        >Quản lý cửa hàng　›　<strong>Khách hàng</strong></span
-                    >
-                    <div class="topbar-actions">
-                        <span class="store-open"
-                            ><i class="fa-solid fa-circle"></i> Cửa hàng đang
-                            mở</span
-                        ><button class="icon-button" aria-label="Thông báo">
-                            <i class="fa-regular fa-bell"></i>
-                        </button>
-                        <div class="admin-profile">
-                            <span class="avatar">A</span
-                            ><span
-                                ><strong>Quản trị viên</strong
-                                ><small>SNOWA Cafe</small></span
-                            >
-                        </div>
-                    </div>
-                </header>
-                <div class="page-content customer-page">
-                    <section class="customer-intro app-page-heading">
-                        <div>
-                            </h1>
-                            <p>
-                                Chăm sóc thành viên và theo dõi mức độ gắn bó
-                                với cửa hàng.
-                            </p>
-                        </div>
-                        <button
-                            class="button-primary customer-add"
-                            type="button"
-                            data-open-dialog="customer-dialog"
-                        >
-                            <i class="fa-solid fa-user-plus"></i> Thêm khách
-                            hàng
-                        </button>
-                    </section>
-                    <section
-                        class="customer-metrics"
-                        aria-label="Tổng quan khách hàng"
-                    >
-                        <article
-                            class="customer-metric customer-metric-featured"
-                        >
-                            <span class="customer-metric-icon"
-                                ><i class="fa-solid fa-users"></i
-                            ></span>
-                            <div>
-                                <small>Tổng thành viên</small><strong>98</strong
-                                ><span
-                                    ><i class="fa-solid fa-arrow-up"></i> 8
-                                    khách mới trong tuần</span
-                                >
-                            </div>
-                        </article>
-                        <article class="customer-metric">
-                            <span class="customer-metric-icon"
-                                ><i class="fa-solid fa-star"></i
-                            ></span>
-                            <div>
-                                <small>Hạng Vàng</small><strong>24</strong
-                                ><span>Thành viên thân thiết</span>
-                            </div>
-                        </article>
-                        <article class="customer-metric">
-                            <span class="customer-metric-icon"
-                                ><i class="fa-solid fa-award"></i
-                            ></span>
-                            <div>
-                                <small>Điểm đã tích lũy</small
-                                ><strong>4.520</strong
-                                ><span>Đang chờ đổi ưu đãi</span>
-                            </div>
-                        </article>
-                        <article class="customer-metric">
-                            <span class="customer-metric-icon"
-                                ><i class="fa-solid fa-user-plus"></i
-                            ></span>
-                            <div>
-                                <small>Thành viên mới</small><strong>16</strong
-                                ><span>Trong tháng này</span>
-                            </div>
-                        </article>
-                    </section>
-                    <section class="customer-directory-layout">
-                        <article
-                            class="customer-panel customer-directory"
-                            id="customer-list"
-                        >
-                            <div class="customer-panel-head">
-                                <div>
-                                    <span class="customer-kicker"
-                                        >DANH BẠ THÀNH VIÊN</span
-                                    >
-                                    <h2>Danh sách khách hàng</h2>
-                                    <p>
-                                        Thông tin tích điểm và chi tiêu gần đây
-                                    </p>
-                                </div>
-                                <span class="customer-count">98 hồ sơ</span>
-                            </div>
-                            <div class="customer-toolbar">
-                                <label class="inline-search customer-search"
-                                    ><i class="fa-solid fa-magnifying-glass"></i
-                                    ><input
-                                        placeholder="Tìm tên hoặc số điện thoại..."
-                                        aria-label="Tìm khách hàng"
-                                /></label>
-                                <div
-                                    class="customer-tier-tabs"
-                                    aria-label="Lọc theo hạng"
-                                >
-                                    <button class="active" type="button">
-                                        Tất cả</button
-                                    ><button type="button">Vàng</button
-                                    ><button type="button">Bạc</button
-                                    ><button type="button">Đồng</button>
-                                </div>
-                            </div>
-                            <div class="customer-table-wrap">
-                                <table class="data-table customer-table">
-                                    <thead>
-                                        <tr>
-                                            <th>Khách hàng</th>
-                                            <th>Hạng</th>
-                                            <th>Điểm</th>
-                                            <th>Tổng chi tiêu</th>
-                                            <th>Hoạt động</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr data-tier="Vàng">
-                                            <td>
-                                                <div class="customer-person">
-                                                    <span
-                                                        class="customer-initials"
-                                                        >MA</span
-                                                    ><span
-                                                        ><strong
-                                                            >Nguyễn Minh
-                                                            Anh</strong
-                                                        ><small
-                                                            >0901 234 567</small
-                                                        ></span
-                                                    >
-                                                </div>
-                                            </td>
-                                            <td>
-                                                <span
-                                                    class="customer-tier tier-gold"
-                                                    ><i
-                                                        class="fa-solid fa-crown"
-                                                    ></i>
-                                                    Vàng</span
-                                                >
-                                            </td>
-                                            <td>
-                                                <b class="customer-points"
-                                                    >5.230</b
-                                                ><small class="points-label">
-                                                    điểm</small
-                                                >
-                                            </td>
-                                            <td>
-                                                <strong class="customer-spend"
-                                                    >5.230.000 ₫</strong
-                                                >
-                                            </td>
-                                            <td>
-                                                <span class="customer-activity"
-                                                    ><i></i> Hôm nay</span
-                                                >
-                                            </td>
-                                        </tr>
-                                        <tr data-tier="Bạc">
-                                            <td>
-                                                <div class="customer-person">
-                                                    <span
-                                                        class="customer-initials initials-silver"
-                                                        >GB</span
-                                                    ><span
-                                                        ><strong
-                                                            >Trần Gia
-                                                            Bảo</strong
-                                                        ><small
-                                                            >0932 456 789</small
-                                                        ></span
-                                                    >
-                                                </div>
-                                            </td>
-                                            <td>
-                                                <span
-                                                    class="customer-tier tier-silver"
-                                                    ><i
-                                                        class="fa-solid fa-medal"
-                                                    ></i>
-                                                    Bạc</span
-                                                >
-                                            </td>
-                                            <td>
-                                                <b class="customer-points"
-                                                    >2.980</b
-                                                ><small class="points-label">
-                                                    điểm</small
-                                                >
-                                            </td>
-                                            <td>
-                                                <strong class="customer-spend"
-                                                    >2.980.000 ₫</strong
-                                                >
-                                            </td>
-                                            <td>
-                                                <span class="customer-activity"
-                                                    ><i></i> Hôm qua</span
-                                                >
-                                            </td>
-                                        </tr>
-                                        <tr data-tier="Bạc">
-                                            <td>
-                                                <div class="customer-person">
-                                                    <span
-                                                        class="customer-initials initials-rose"
-                                                        >HY</span
-                                                    ><span
-                                                        ><strong
-                                                            >Lê Hoàng
-                                                            Yến</strong
-                                                        ><small
-                                                            >0987 654 321</small
-                                                        ></span
-                                                    >
-                                                </div>
-                                            </td>
-                                            <td>
-                                                <span
-                                                    class="customer-tier tier-silver"
-                                                    ><i
-                                                        class="fa-solid fa-medal"
-                                                    ></i>
-                                                    Bạc</span
-                                                >
-                                            </td>
-                                            <td>
-                                                <b class="customer-points"
-                                                    >2.120</b
-                                                ><small class="points-label">
-                                                    điểm</small
-                                                >
-                                            </td>
-                                            <td>
-                                                <strong class="customer-spend"
-                                                    >2.120.000 ₫</strong
-                                                >
-                                            </td>
-                                            <td>
-                                                <span class="customer-activity"
-                                                    ><i></i> 2 ngày trước</span
-                                                >
-                                            </td>
-                                        </tr>
-                                        <tr data-tier="Đồng">
-                                            <td>
-                                                <div class="customer-person">
-                                                    <span
-                                                        class="customer-initials initials-mint"
-                                                        >QN</span
-                                                    ><span
-                                                        ><strong
-                                                            >Phạm Quỳnh
-                                                            Như</strong
-                                                        ><small
-                                                            >0912 345 678</small
-                                                        ></span
-                                                    >
-                                                </div>
-                                            </td>
-                                            <td>
-                                                <span
-                                                    class="customer-tier tier-bronze"
-                                                    ><i
-                                                        class="fa-solid fa-award"
-                                                    ></i>
-                                                    Đồng</span
-                                                >
-                                            </td>
-                                            <td>
-                                                <b class="customer-points"
-                                                    >980</b
-                                                ><small class="points-label">
-                                                    điểm</small
-                                                >
-                                            </td>
-                                            <td>
-                                                <strong class="customer-spend"
-                                                    >980.000 ₫</strong
-                                                >
-                                            </td>
-                                            <td>
-                                                <span class="customer-activity"
-                                                    ><i></i> 4 ngày trước</span
-                                                >
-                                            </td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                            <div class="customer-table-footer">
-                                <span>Đang xem 4 hồ sơ mẫu</span>
-                                <div>
-                                    <button
-                                        type="button"
-                                        aria-label="Trang trước"
-                                    >
-                                        <i
-                                            class="fa-solid fa-chevron-left"
-                                        ></i></button
-                                    ><button class="current" type="button">
-                                        1</button
-                                    ><button type="button">2</button
-                                    ><button type="button">3</button
-                                    ><button
-                                        type="button"
-                                        aria-label="Trang sau"
-                                    >
-                                        <i
-                                            class="fa-solid fa-chevron-right"
-                                        ></i>
-                                    </button>
-                                </div>
-                            </div>
-                        </article>
-                        <aside class="customer-side-column">
-                            <article class="customer-panel tier-panel">
-                                <div class="customer-panel-head">
-                                    <div>
-                                        <span class="customer-kicker"
-                                            >CHƯƠNG TRÌNH THÀNH VIÊN</span
-                                        >
-                                        <h2>Cơ cấu hạng</h2>
-                                    </div>
-                                    <span class="customer-round-icon"
-                                        ><i class="fa-solid fa-layer-group"></i
-                                    ></span>
-                                </div>
-                                <div class="tier-summary">
-                                    <strong>98</strong
-                                    ><span>thành viên<br />đang hoạt động</span>
-                                </div>
-                                <div class="tier-breakdown">
-                                    <div>
-                                        <span
-                                            ><i class="tier-mark tier-gold fa-solid fa-crown" aria-hidden="true"></i
-                                            >Vàng</span
-                                        ><b>24 <small>· 24%</small></b
-                                        ><span class="tier-track"
-                                            ><i style="width: 24%"></i
-                                        ></span>
-                                    </div>
-                                    <div>
-                                        <span
-                                            ><i class="tier-mark tier-silver fa-solid fa-medal" aria-hidden="true"></i
-                                            >Bạc</span
-                                        ><b>51 <small>· 52%</small></b
-                                        ><span class="tier-track"
-                                            ><i style="width: 52%"></i
-                                        ></span>
-                                    </div>
-                                    <div>
-                                        <span
-                                            ><i class="tier-mark tier-bronze fa-solid fa-award" aria-hidden="true"></i
-                                            >Đồng</span
-                                        ><b>23 <small>· 24%</small></b
-                                        ><span class="tier-track"
-                                            ><i style="width: 24%"></i
-                                        ></span>
-                                    </div>
-                                </div>
-                                <div class="tier-note">
-                                    <i class="fa-solid fa-circle-info"></i>
-                                    Thành viên Vàng nhận ưu đãi tích điểm x2 vào
-                                    cuối tuần.
-                                </div>
-                            </article>
-                            <article class="customer-panel loyal-panel">
-                                <div class="customer-panel-head">
-                                    <div>
-                                        <span class="customer-kicker"
-                                            >GẮN BÓ NHẤT</span
-                                        >
-                                        <h2>Khách thân thiết</h2>
-                                    </div>
-                                    <a href="#customer-list">Xem danh sách</a>
-                                </div>
-                                <div class="loyal-customer">
-                                    <span class="customer-initials">MA</span
-                                    ><span
-                                        ><strong>Nguyễn Minh Anh</strong
-                                        ><small
-                                            >5.230 điểm · Hạng Vàng</small
-                                        ></span
-                                    ><i class="fa-solid fa-star"></i>
-                                </div>
-                                <div class="loyal-customer">
-                                    <span
-                                        class="customer-initials initials-silver"
-                                        >GB</span
-                                    ><span
-                                        ><strong>Trần Gia Bảo</strong
-                                        ><small
-                                            >2.980 điểm · Hạng Bạc</small
-                                        ></span
-                                    ><i class="fa-solid fa-medal"></i>
-                                </div>
-                                <div class="loyal-customer">
-                                    <span
-                                        class="customer-initials initials-rose"
-                                        >HY</span
-                                    ><span
-                                        ><strong>Lê Hoàng Yến</strong
-                                        ><small
-                                            >2.120 điểm · Hạng Bạc</small
-                                        ></span
-                                    ><i class="fa-solid fa-medal"></i>
-                                </div>
-                            </article>
-                        </aside>
-                    </section>
-                </div>
-            </main>
+<body class="page-customers">
+    <div class="dashboard-shell ">
+        <aside class="sidebar" id="admin-sidebar" aria-label="Menu quản lý cửa hàng">
+    <button class="sidebar-drawer-close" type="button" data-sidebar-close aria-label="Đóng menu điều hướng" title="Đóng menu">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+    <a class="brand" href="./index.html" aria-label="SNOWA trang chủ">
+        <img class="brand-logo" src="./public/admin/images/logo.webp" alt="SNOWA · Fresh Moments Cafe">
+    </a>
+
+    <div class="sidebar-label">QUẢN LÝ CỬA HÀNG</div>
+
+    <nav class="side-nav" aria-label="Điều hướng chính">
+                <a class="nav-link "
+            href="./index.html" title="Tổng quan"
+            >
+            <i class="fa-solid fa-chart-pie" aria-hidden="true"></i>
+            <span>Tổng quan</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./sales.html" title="Bán hàng (POS)"
+            >
+            <i class="fa-solid fa-cash-register" aria-hidden="true"></i>
+            <span>Bán hàng (POS)</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./orders.html" title="Đơn hàng"
+            >
+            <i class="fa-solid fa-receipt" aria-hidden="true"></i>
+            <span>Đơn hàng</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./reports.html" title="Báo cáo"
+            >
+            <i class="fa-solid fa-chart-column" aria-hidden="true"></i>
+            <span>Báo cáo</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./products.html" title="Sản phẩm"
+            >
+            <i class="fa-solid fa-mug-hot" aria-hidden="true"></i>
+            <span>Sản phẩm</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./product-categories.html" title="Danh mục sản phẩm"
+            >
+            <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+            <span>Danh mục sản phẩm</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./toppings.html" title="Topping"
+            >
+            <i class="fa-solid fa-ice-cream" aria-hidden="true"></i>
+            <span>Topping</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./inventory.html" title="Kho hàng"
+            >
+            <i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i>
+            <span>Kho hàng</span>
+        </a>
+        
+                <a class="nav-link active"
+            href="./customers.html" title="Khách hàng"
+             aria-current="page" >
+            <i class="fa-solid fa-users" aria-hidden="true"></i>
+            <span>Khách hàng</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./promotions-admin.html" title="Khuyến mãi"
+            >
+            <i class="fa-solid fa-tags" aria-hidden="true"></i>
+            <span>Khuyến mãi</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./contacts.html" title="Liên hệ từ khách"
+            >
+            <i class="fa-solid fa-envelope-open-text" aria-hidden="true"></i>
+            <span>Liên hệ</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./pages.html" title="Bài viết"
+            >
+            <i class="fa-solid fa-newspaper" aria-hidden="true"></i>
+            <span>Bài viết</span>
+        </a>
+        
+                        <details class="nav-group" >
+            <summary class="nav-link nav-group-toggle " >
+                <i class="fa-solid fa-people-group" aria-hidden="true"></i>
+                <span>Đội ngũ</span>
+                <i class="fa-solid fa-chevron-down nav-group-chevron" aria-hidden="true"></i>
+            </summary>
+            <div class="nav-submenu">
+                <a class="" href="./staff.html?team=employees">Nhân viên</a>
+                <a class="" href="./managers.html">Quản lý</a>
+            </div>
+        </details>
+        
+                <a class="nav-link "
+            href="./activity-logs.html" title="Lịch sử thao tác"
+            >
+            <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+            <span>Lịch sử thao tác</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./settings.html" title="Cài đặt"
+            >
+            <i class="fa-solid fa-gear" aria-hidden="true"></i>
+            <span>Cài đặt</span>
+        </a>
+        
+                <a class="nav-link "
+            href="./roles.html" title="Phân quyền"
+            >
+            <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+            <span>Phân quyền</span>
+        </a>
+        
+        <a class="nav-link "
+            href="./profile.html" title="Thông tin cá nhân"
+            >
+            <i class="fa-solid fa-user-circle" aria-hidden="true"></i>
+            <span>Thông tin cá nhân</span>
+        </a>
+    </nav>
+
+    <footer class="sidebar-bottom">
+    <span>Fresh moments, every day</span>
+</footer>
+</aside>
+        <button class="sidebar-overlay" type="button" data-sidebar-overlay aria-label="Đóng menu điều hướng" hidden></button>
+        <main class="main-area">
+            <header class="topbar">
+    <button class="sidebar-toggle" type="button" data-sidebar-toggle aria-controls="admin-sidebar" aria-expanded="false" aria-label="Mở menu điều hướng" title="Mở menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+    </button>
+            <span class="breadcrumb">
+            <a href="./index.html">Quản lý cửa hàng</a>
+            <span aria-hidden="true">›</span>
+            <strong>Khách hàng</strong>
+        </span>
+    
+    <div class="topbar-actions">
+        <a class="admin-profile" href="./profile.html" aria-label="Thông tin cá nhân của Quản trị viên">
+                            <span class="avatar" aria-hidden="true">Q</span>
+                        <span class="admin-profile-copy">
+                <strong>Quản trị viên</strong>
+                <small>SNOWA Cafe</small>
+            </span>
+        </a>
+
+        <form class="topbar-logout-form" method="POST" action="./demo-api/admin/logout" data-server-form>
+            <input type="hidden" name="_token" value="demo-only" autocomplete="off">            <button class="topbar-logout-button" type="submit" aria-label="Đăng xuất" title="Đăng xuất">
+                <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
+                <span>Đăng xuất</span>
+            </button>
+        </form>
+    </div>
+</header>
+                            <div class="page-content customer-page">
+    <section class="customer-intro app-page-heading">
+        <div>
+            <h1><i class="fa-solid fa-users" aria-hidden="true"></i> Khách hàng</h1>
+            <p>Quản lý hồ sơ, lịch sử mua hàng và điểm tích lũy bằng 1% chi tiêu đã thanh toán.</p>
         </div>
-        <dialog
-            class="static-dialog"
-            id="customer-dialog"
-            aria-labelledby="customer-dialog-title"
-        >
-            <form method="dialog">
-                <div class="dialog-top">
-                    <h2 id="customer-dialog-title">
-                        <i class="fa-solid fa-user-plus" aria-hidden="true"></i
-                        >Thêm khách hàng
-                    </h2>
-                    <button
-                        class="dialog-close"
-                        type="button"
-                        data-dialog-close
-                        aria-label="Đóng"
-                    >
-                        <i class="fa-solid fa-xmark"></i>
-                    </button>
-                </div>
-                <p class="dialog-hint">
-                    Biểu mẫu giao diện. Thông tin chưa được lưu vào hệ thống.
-                </p>
-                <div class="dialog-fields">
-                    <label>Họ và tên<input name="name" required /></label
-                    ><label
-                        >Số điện thoại<input name="phone" type="tel" required
-                    /></label>
-                </div>
-                <div class="dialog-actions">
-                    <button
-                        class="button-light"
-                        type="button"
-                        data-dialog-close
-                    >
-                        Hủy</button
-                    ><button class="button-primary" type="submit">
-                        <i class="fa-solid fa-check"></i> Xong
-                    </button>
-                </div>
+        <a class="button-primary customer-add" href="./customers.html#customer-form">
+            <i class="fa-solid fa-user-plus" aria-hidden="true"></i> Thêm khách hàng
+        </a>
+    </section>
+
+        
+    <section class="customer-metrics" aria-label="Tổng quan khách hàng">
+        <article class="customer-metric customer-metric-featured"><span class="customer-metric-icon"><i class="fa-solid fa-users" aria-hidden="true"></i></span><div><small>Tổng hồ sơ</small><strong>10</strong><span>10 đang hoạt động</span></div></article>
+        <article class="customer-metric"><span class="customer-metric-icon"><i class="fa-solid fa-user-plus" aria-hidden="true"></i></span><div><small>Khách mới tháng này</small><strong>5</strong><span>Hồ sơ được tạo trong tháng</span></div></article>
+        <article class="customer-metric"><span class="customer-metric-icon"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i></span><div><small>Đơn đã hoàn tất</small><strong>115</strong><span>Đơn có gắn hồ sơ khách</span></div></article>
+        <article class="customer-metric"><span class="customer-metric-icon"><i class="fa-solid fa-receipt" aria-hidden="true"></i></span><div><small>Doanh thu gắn khách</small><strong>32.062.000 ₫</strong><span>Đơn đã thanh toán và hoàn tất</span></div></article>
+    </section>
+
+    <section class="customer-directory-layout">
+        <article class="customer-panel customer-directory" id="customer-list">
+            <div class="customer-panel-head">
+                <div><span class="customer-kicker">DANH BẠ KHÁCH HÀNG</span><h2>Danh sách khách hàng</h2><p>Tìm hồ sơ, xem số đơn và tổng chi tiêu đã ghi nhận.</p></div>
+                <span class="customer-count">10 hồ sơ</span>
+            </div>
+
+            <form class="customer-toolbar" method="GET" action="./customers.html" data-server-form>
+                <label class="inline-search customer-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" name="q" value="" placeholder="Tìm tên hoặc số điện thoại..." aria-label="Tìm khách hàng"></label>
+                <label class="customer-status-filter"><span>Lọc trạng thái</span><select name="status" aria-label="Lọc trạng thái"><option value="all" selected>Tất cả trạng thái</option><option value="active" >Đang hoạt động</option><option value="inactive" >Tạm ngưng</option></select></label>
+                <label class="customer-spend-filter"><span>Chi tiêu từ (₫)</span><input type="number" name="spend_min" min="0" max="999999999999.99" step="1000" value="" placeholder="Không giới hạn" aria-label="Chi tiêu tối thiểu"></label>
+                <label class="customer-spend-filter"><span>Đến (₫)</span><input type="number" name="spend_max" min="0" max="999999999999.99" step="1000" value="" placeholder="Không giới hạn" aria-label="Chi tiêu tối đa"></label>
+                <button class="button-light" type="submit">Lọc</button>
             </form>
-        </dialog>
-    </body>
+
+            <div class="customer-table-wrap">
+                <table class="data-table customer-table">
+                    <thead><tr><th>Khách hàng</th><th>Đơn hoàn tất</th><th>Tổng chi tiêu</th><th>Điểm (1% chi tiêu)</th><th>Mua gần nhất</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+                    <tbody>
+                                                    <tr>
+                                <td><a class="customer-person customer-row-primary-link" href="./customers.html?edit=10#customer-form" aria-label="Sửa khách hàng Bảo Trân"><span class="customer-initials">B</span><span><strong>Bảo Trân</strong><small>0888000205</small></span></a></td>
+                                <td><b class="customer-points">23</b></td>
+                                <td><strong class="customer-spend">6.242.000 ₫</strong></td>
+                                <td><b class="customer-points">62.420</b></td>
+                                <td>21/12/2026</td>
+                                <td><div class="admin-status-control" data-status-control data-active="1"
+    data-active-label="Hoạt động" data-inactive-label="Tạm ngưng"
+    data-deactivate-label="Tạm ngưng" data-activate-label="Kích hoạt"
+    data-active-icon="fa-circle-check" data-inactive-icon="fa-circle-pause">
+        <form method="POST" action="./demo-api/admin/status/customer/10" data-ajax-status>
+        <input type="hidden" name="_token" value="demo-only" autocomplete="off">        <input type="hidden" name="_method" value="PATCH">        <button class="admin-status-badge is-clickable is-active" type="submit"
+            data-status-indicator data-status-button
+                        aria-label="Hoạt động. Nhấn để tạm ngưng"
+            title="Tạm ngưng">
+            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+            <span data-status-label>Hoạt động</span>
+        </button>
+    </form>
+        <span class="admin-status-feedback" data-status-feedback role="status" aria-live="polite"></span>
+</div>
+</td>
+                                <td><div class="customer-row-actions"><a class="customer-edit-link" href="./customers.html?edit=10#customer-form">Sửa</a></div></td>
+                            </tr>
+                                                    <tr>
+                                <td><a class="customer-person customer-row-primary-link" href="./customers.html?edit=9#customer-form" aria-label="Sửa khách hàng Hoàng Long"><span class="customer-initials">H</span><span><strong>Hoàng Long</strong><small>0888000204</small></span></a></td>
+                                <td><b class="customer-points">22</b></td>
+                                <td><strong class="customer-spend">6.290.000 ₫</strong></td>
+                                <td><b class="customer-points">62.900</b></td>
+                                <td>23/12/2026</td>
+                                <td><div class="admin-status-control" data-status-control data-active="1"
+    data-active-label="Hoạt động" data-inactive-label="Tạm ngưng"
+    data-deactivate-label="Tạm ngưng" data-activate-label="Kích hoạt"
+    data-active-icon="fa-circle-check" data-inactive-icon="fa-circle-pause">
+        <form method="POST" action="./demo-api/admin/status/customer/9" data-ajax-status>
+        <input type="hidden" name="_token" value="demo-only" autocomplete="off">        <input type="hidden" name="_method" value="PATCH">        <button class="admin-status-badge is-clickable is-active" type="submit"
+            data-status-indicator data-status-button
+                        aria-label="Hoạt động. Nhấn để tạm ngưng"
+            title="Tạm ngưng">
+            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+            <span data-status-label>Hoạt động</span>
+        </button>
+    </form>
+        <span class="admin-status-feedback" data-status-feedback role="status" aria-live="polite"></span>
+</div>
+</td>
+                                <td><div class="customer-row-actions"><a class="customer-edit-link" href="./customers.html?edit=9#customer-form">Sửa</a></div></td>
+                            </tr>
+                                                    <tr>
+                                <td><a class="customer-person customer-row-primary-link" href="./customers.html?edit=8#customer-form" aria-label="Sửa khách hàng Khánh Linh"><span class="customer-initials">K</span><span><strong>Khánh Linh</strong><small>0888000203</small></span></a></td>
+                                <td><b class="customer-points">23</b></td>
+                                <td><strong class="customer-spend">6.360.000 ₫</strong></td>
+                                <td><b class="customer-points">63.600</b></td>
+                                <td>22/12/2026</td>
+                                <td><div class="admin-status-control" data-status-control data-active="1"
+    data-active-label="Hoạt động" data-inactive-label="Tạm ngưng"
+    data-deactivate-label="Tạm ngưng" data-activate-label="Kích hoạt"
+    data-active-icon="fa-circle-check" data-inactive-icon="fa-circle-pause">
+        <form method="POST" action="./demo-api/admin/status/customer/8" data-ajax-status>
+        <input type="hidden" name="_token" value="demo-only" autocomplete="off">        <input type="hidden" name="_method" value="PATCH">        <button class="admin-status-badge is-clickable is-active" type="submit"
+            data-status-indicator data-status-button
+                        aria-label="Hoạt động. Nhấn để tạm ngưng"
+            title="Tạm ngưng">
+            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+            <span data-status-label>Hoạt động</span>
+        </button>
+    </form>
+        <span class="admin-status-feedback" data-status-feedback role="status" aria-live="polite"></span>
+</div>
+</td>
+                                <td><div class="customer-row-actions"><a class="customer-edit-link" href="./customers.html?edit=8#customer-form">Sửa</a></div></td>
+                            </tr>
+                                                    <tr>
+                                <td><a class="customer-person customer-row-primary-link" href="./customers.html?edit=7#customer-form" aria-label="Sửa khách hàng Minh Nhật"><span class="customer-initials">M</span><span><strong>Minh Nhật</strong><small>0888000202</small></span></a></td>
+                                <td><b class="customer-points">23</b></td>
+                                <td><strong class="customer-spend">6.617.000 ₫</strong></td>
+                                <td><b class="customer-points">66.170</b></td>
+                                <td>22/12/2026</td>
+                                <td><div class="admin-status-control" data-status-control data-active="1"
+    data-active-label="Hoạt động" data-inactive-label="Tạm ngưng"
+    data-deactivate-label="Tạm ngưng" data-activate-label="Kích hoạt"
+    data-active-icon="fa-circle-check" data-inactive-icon="fa-circle-pause">
+        <form method="POST" action="./demo-api/admin/status/customer/7" data-ajax-status>
+        <input type="hidden" name="_token" value="demo-only" autocomplete="off">        <input type="hidden" name="_method" value="PATCH">        <button class="admin-status-badge is-clickable is-active" type="submit"
+            data-status-indicator data-status-button
+                        aria-label="Hoạt động. Nhấn để tạm ngưng"
+            title="Tạm ngưng">
+            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+            <span data-status-label>Hoạt động</span>
+        </button>
+    </form>
+        <span class="admin-status-feedback" data-status-feedback role="status" aria-live="polite"></span>
+</div>
+</td>
+                                <td><div class="customer-row-actions"><a class="customer-edit-link" href="./customers.html?edit=7#customer-form">Sửa</a></div></td>
+                            </tr>
+                                                    <tr>
+                                <td><a class="customer-person customer-row-primary-link" href="./customers.html?edit=6#customer-form" aria-label="Sửa khách hàng An Nhiên"><span class="customer-initials">A</span><span><strong>An Nhiên</strong><small>0888000201</small></span></a></td>
+                                <td><b class="customer-points">22</b></td>
+                                <td><strong class="customer-spend">6.218.000 ₫</strong></td>
+                                <td><b class="customer-points">62.180</b></td>
+                                <td>19/12/2026</td>
+                                <td><div class="admin-status-control" data-status-control data-active="1"
+    data-active-label="Hoạt động" data-inactive-label="Tạm ngưng"
+    data-deactivate-label="Tạm ngưng" data-activate-label="Kích hoạt"
+    data-active-icon="fa-circle-check" data-inactive-icon="fa-circle-pause">
+        <form method="POST" action="./demo-api/admin/status/customer/6" data-ajax-status>
+        <input type="hidden" name="_token" value="demo-only" autocomplete="off">        <input type="hidden" name="_method" value="PATCH">        <button class="admin-status-badge is-clickable is-active" type="submit"
+            data-status-indicator data-status-button
+                        aria-label="Hoạt động. Nhấn để tạm ngưng"
+            title="Tạm ngưng">
+            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+            <span data-status-label>Hoạt động</span>
+        </button>
+    </form>
+        <span class="admin-status-feedback" data-status-feedback role="status" aria-live="polite"></span>
+</div>
+</td>
+                                <td><div class="customer-row-actions"><a class="customer-edit-link" href="./customers.html?edit=6#customer-form">Sửa</a></div></td>
+                            </tr>
+                                                    <tr>
+                                <td><a class="customer-person customer-row-primary-link" href="./customers.html?edit=5#customer-form" aria-label="Sửa khách hàng Thu Trang"><span class="customer-initials">T</span><span><strong>Thu Trang</strong><small>0999000105</small></span></a></td>
+                                <td><b class="customer-points">0</b></td>
+                                <td><strong class="customer-spend">0 ₫</strong></td>
+                                <td><b class="customer-points">0</b></td>
+                                <td>Chưa có đơn</td>
+                                <td><div class="admin-status-control" data-status-control data-active="1"
+    data-active-label="Hoạt động" data-inactive-label="Tạm ngưng"
+    data-deactivate-label="Tạm ngưng" data-activate-label="Kích hoạt"
+    data-active-icon="fa-circle-check" data-inactive-icon="fa-circle-pause">
+        <form method="POST" action="./demo-api/admin/status/customer/5" data-ajax-status>
+        <input type="hidden" name="_token" value="demo-only" autocomplete="off">        <input type="hidden" name="_method" value="PATCH">        <button class="admin-status-badge is-clickable is-active" type="submit"
+            data-status-indicator data-status-button
+                        aria-label="Hoạt động. Nhấn để tạm ngưng"
+            title="Tạm ngưng">
+            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+            <span data-status-label>Hoạt động</span>
+        </button>
+    </form>
+        <span class="admin-status-feedback" data-status-feedback role="status" aria-live="polite"></span>
+</div>
+</td>
+                                <td><div class="customer-row-actions"><a class="customer-edit-link" href="./customers.html?edit=5#customer-form">Sửa</a></div></td>
+                            </tr>
+                                                    <tr>
+                                <td><a class="customer-person customer-row-primary-link" href="./customers.html?edit=4#customer-form" aria-label="Sửa khách hàng Minh Khang"><span class="customer-initials">M</span><span><strong>Minh Khang</strong><small>0999000104</small></span></a></td>
+                                <td><b class="customer-points">0</b></td>
+                                <td><strong class="customer-spend">0 ₫</strong></td>
+                                <td><b class="customer-points">0</b></td>
+                                <td>Chưa có đơn</td>
+                                <td><div class="admin-status-control" data-status-control data-active="1"
+    data-active-label="Hoạt động" data-inactive-label="Tạm ngưng"
+    data-deactivate-label="Tạm ngưng" data-activate-label="Kích hoạt"
+    data-active-icon="fa-circle-check" data-inactive-icon="fa-circle-pause">
+        <form method="POST" action="./demo-api/admin/status/customer/4" data-ajax-status>
+        <input type="hidden" name="_token" value="demo-only" autocomplete="off">        <input type="hidden" name="_method" value="PATCH">        <button class="admin-status-badge is-clickable is-active" type="submit"
+            data-status-indicator data-status-button
+                        aria-label="Hoạt động. Nhấn để tạm ngưng"
+            title="Tạm ngưng">
+            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+            <span data-status-label>Hoạt động</span>
+        </button>
+    </form>
+        <span class="admin-status-feedback" data-status-feedback role="status" aria-live="polite"></span>
+</div>
+</td>
+                                <td><div class="customer-row-actions"><a class="customer-edit-link" href="./customers.html?edit=4#customer-form">Sửa</a></div></td>
+                            </tr>
+                                                    <tr>
+                                <td><a class="customer-person customer-row-primary-link" href="./customers.html?edit=3#customer-form" aria-label="Sửa khách hàng Gia Hân"><span class="customer-initials">G</span><span><strong>Gia Hân</strong><small>0999000103</small></span></a></td>
+                                <td><b class="customer-points">0</b></td>
+                                <td><strong class="customer-spend">0 ₫</strong></td>
+                                <td><b class="customer-points">0</b></td>
+                                <td>Chưa có đơn</td>
+                                <td><div class="admin-status-control" data-status-control data-active="1"
+    data-active-label="Hoạt động" data-inactive-label="Tạm ngưng"
+    data-deactivate-label="Tạm ngưng" data-activate-label="Kích hoạt"
+    data-active-icon="fa-circle-check" data-inactive-icon="fa-circle-pause">
+        <form method="POST" action="./demo-api/admin/status/customer/3" data-ajax-status>
+        <input type="hidden" name="_token" value="demo-only" autocomplete="off">        <input type="hidden" name="_method" value="PATCH">        <button class="admin-status-badge is-clickable is-active" type="submit"
+            data-status-indicator data-status-button
+                        aria-label="Hoạt động. Nhấn để tạm ngưng"
+            title="Tạm ngưng">
+            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+            <span data-status-label>Hoạt động</span>
+        </button>
+    </form>
+        <span class="admin-status-feedback" data-status-feedback role="status" aria-live="polite"></span>
+</div>
+</td>
+                                <td><div class="customer-row-actions"><a class="customer-edit-link" href="./customers.html?edit=3#customer-form">Sửa</a></div></td>
+                            </tr>
+                                                    <tr>
+                                <td><a class="customer-person customer-row-primary-link" href="./customers.html?edit=2#customer-form" aria-label="Sửa khách hàng Hoàng Nam"><span class="customer-initials">H</span><span><strong>Hoàng Nam</strong><small>0999000102</small></span></a></td>
+                                <td><b class="customer-points">1</b></td>
+                                <td><strong class="customer-spend">217.000 ₫</strong></td>
+                                <td><b class="customer-points">2.170</b></td>
+                                <td>23/12/2026</td>
+                                <td><div class="admin-status-control" data-status-control data-active="1"
+    data-active-label="Hoạt động" data-inactive-label="Tạm ngưng"
+    data-deactivate-label="Tạm ngưng" data-activate-label="Kích hoạt"
+    data-active-icon="fa-circle-check" data-inactive-icon="fa-circle-pause">
+        <form method="POST" action="./demo-api/admin/status/customer/2" data-ajax-status>
+        <input type="hidden" name="_token" value="demo-only" autocomplete="off">        <input type="hidden" name="_method" value="PATCH">        <button class="admin-status-badge is-clickable is-active" type="submit"
+            data-status-indicator data-status-button
+                        aria-label="Hoạt động. Nhấn để tạm ngưng"
+            title="Tạm ngưng">
+            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+            <span data-status-label>Hoạt động</span>
+        </button>
+    </form>
+        <span class="admin-status-feedback" data-status-feedback role="status" aria-live="polite"></span>
+</div>
+</td>
+                                <td><div class="customer-row-actions"><a class="customer-edit-link" href="./customers.html?edit=2#customer-form">Sửa</a></div></td>
+                            </tr>
+                                                    <tr>
+                                <td><a class="customer-person customer-row-primary-link" href="./customers.html?edit=1#customer-form" aria-label="Sửa khách hàng Mai Anh"><span class="customer-initials">M</span><span><strong>Mai Anh</strong><small>0999000101</small></span></a></td>
+                                <td><b class="customer-points">1</b></td>
+                                <td><strong class="customer-spend">118.000 ₫</strong></td>
+                                <td><b class="customer-points">1.180</b></td>
+                                <td>23/12/2026</td>
+                                <td><div class="admin-status-control" data-status-control data-active="1"
+    data-active-label="Hoạt động" data-inactive-label="Tạm ngưng"
+    data-deactivate-label="Tạm ngưng" data-activate-label="Kích hoạt"
+    data-active-icon="fa-circle-check" data-inactive-icon="fa-circle-pause">
+        <form method="POST" action="./demo-api/admin/status/customer/1" data-ajax-status>
+        <input type="hidden" name="_token" value="demo-only" autocomplete="off">        <input type="hidden" name="_method" value="PATCH">        <button class="admin-status-badge is-clickable is-active" type="submit"
+            data-status-indicator data-status-button
+                        aria-label="Hoạt động. Nhấn để tạm ngưng"
+            title="Tạm ngưng">
+            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+            <span data-status-label>Hoạt động</span>
+        </button>
+    </form>
+        <span class="admin-status-feedback" data-status-feedback role="status" aria-live="polite"></span>
+</div>
+</td>
+                                <td><div class="customer-row-actions"><a class="customer-edit-link" href="./customers.html?edit=1#customer-form">Sửa</a></div></td>
+                            </tr>
+                                            </tbody>
+                </table>
+            </div>
+            <div class="customer-table-footer"><span>Hiển thị 1–10 / 10 hồ sơ</span></div>
+        </article>
+
+        <aside class="customer-panel customer-form-panel" id="customer-form">
+            <div class="customer-panel-head"><div><span class="customer-kicker">HỒ SƠ KHÁCH HÀNG</span><h2>Thêm khách hàng</h2><p>Thông tin liên hệ được lưu để tra cứu và gắn vào đơn hàng.</p></div></div>
+            <form class="customer-profile-form" method="POST" action="./customers.html" data-server-form>
+                <input type="hidden" name="_token" value="demo-only" autocomplete="off">                                <label>Họ và tên<input type="text" name="name" maxlength="100" value="" required></label>
+                <label>Số điện thoại<input type="tel" name="phone" inputmode="tel" maxlength="20" value="" required></label>
+                <label>Ngày sinh <span>(không bắt buộc)</span><input type="date" name="birthday" max="2026-12-23" value=""></label>
+                <label>Giới tính <span>(không bắt buộc)</span><select name="gender"><option value="">Chưa cung cấp</option><option value="female" >Nữ</option><option value="male" >Nam</option><option value="other" >Khác</option></select></label>
+                <label>Địa chỉ <span>(không bắt buộc)</span><textarea name="address" maxlength="255" rows="3"></textarea></label>
+                <div class="customer-profile-actions"><button class="button-primary" type="submit"><i class="fa-solid fa-check" aria-hidden="true"></i> Thêm khách hàng</button></div>
+            </form>
+        </aside>
+    </section>
+</div>
+                    </main>
+    </div>
+            <script src="./public/admin/js/interface.js?v=20261203-mobile-drawer-v1" defer></script>
+    <script src="./public/admin/js/status-toggle.js?v=20261214-login-access-v1" defer></script>
+<span class="snowa-demo-label" title="Giao diện gốc Laravel · Dữ liệu mẫu">DEMO</span>
+</body>
 </html>
